@@ -201,11 +201,6 @@ body{padding-bottom:84px}
 html[data-fsz=l] .topbtns{zoom:.92}html[data-fsz=xl] .topbtns{zoom:.82}html[data-fsz=xl] .mods{zoom:.92}
 #updBar{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:80;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border:1.5px solid var(--brand);border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:560px;margin:0 auto}
 #updBar span{flex:1;font-size:15px;line-height:1.35}
-.lgpdhi{display:flex;gap:10px;align-items:flex-start;margin:-14px 0 0;position:relative;box-shadow:0 6px 20px rgba(0,0,0,.06);padding:12px 14px;border-radius:14px;background:var(--card);border:1.5px solid var(--brand)}
-.lgpdhi>svg{flex:none;color:var(--brand);margin-top:2px}
-:root:not([data-theme=light]) .lgpdhi>svg{color:light-dark(var(--brand),#7fd0c3)}
-.lgpdhi p{margin:0 0 8px;font-size:15px;line-height:1.4}
-.lgpdhi .acts{justify-content:flex-start}
 .fstop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:#fff;color:#10544b}
 .fstop>svg{flex:none}.fstop p{margin:0;flex:1 1 200px;font-size:16px;color:#13201d}
 .fstop .fsbtns{display:flex;gap:8px;margin-left:auto}
@@ -294,7 +289,6 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
 </header>
 
 <main class="wrap">
-  <div class="lgpdhi" id="lgpdHi" hidden role="status"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><p><b>Seus dados ficam só neste celular.</b> Nada é enviado para fora: nem nomes, nem números.</p><div class="acts"><button type="button" class="pri" id="lgpdHiOk">Entendi</button><button type="button" class="ghost" id="lgpdHiMore">Ler o aviso (LGPD)</button></div></div></div>
   <details class="priv" id="priv">
     <summary>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
@@ -2148,8 +2142,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.12';
+const APP_VERSION='1.13';
 const CHANGELOG=[
+  {v:'1.13',d:'2026-11-28',itens:['Removido o aviso extra de privacidade abaixo do resumo. O aviso completo continua no botão LGPD, no topo, e no fim da página.']},
   {v:'1.12',d:'2026-11-28',itens:['A pergunta sobre aumentar a letra agora aparece no topo da tela.']},
   {v:'1.11',d:'2026-11-28',itens:['O app começa sempre com a letra no tamanho Normal e pergunta uma vez se você quer aumentar.']},
   {v:'1.10',d:'2026-11-28',itens:['Na primeira abertura, o aviso de privacidade agora é curto, no topo da tela, com o link para ler o aviso completo.']},
@@ -2178,14 +2173,13 @@ const lgpdOpen=()=>{const d=$('lgpdDlg');if(d.open)return;
   $('lgpdOkNote').hidden=!SECS.lgpdOk;if(SECS.lgpdOk)$('lgpdOkNote').textContent='Você confirmou a leitura deste aviso em '+dBR(SECS.lgpdOk)+'.';
   d.showModal();d.scrollTop=0};
 /* Primeira abertura: um aviso curto no topo (não bloqueia a tela) até a pessoa tocar em "Entendi". */
-const lgpdAck=()=>{if(!SECS.lgpdOk){SECS.lgpdOk=new Date().toLocaleDateString('sv');secSave()}lgpdFirst()};
+const lgpdAck=()=>{if(!SECS.lgpdOk){SECS.lgpdOk=new Date().toLocaleDateString('sv');secSave()}};
 /* Depois do aviso de privacidade, pergunta uma vez se a pessoa quer a letra maior. */
 const fsAskShow=()=>!SECS.fsAsk2;
-const lgpdFirst=()=>{$('lgpdHi').hidden=!!SECS.lgpdOk;$('fsHi').hidden=!fsAskShow();$('priv').hidden=!SECS.lgpdOk&&canStore};
+const lgpdFirst=()=>{$('fsHi').hidden=!fsAskShow()};
 const fsAskDone=()=>{SECS.fsAsk2=1;secSave();lgpdFirst()};
 $('fsHiYes').onclick=()=>{fsAskDone();$('fsBtn').click()};$('fsHiNo').onclick=fsAskDone;
-$('lgpdBtn').onclick=$('lgpdLink').onclick=$('lgpdHiMore').onclick=()=>lgpdOpen();
-$('lgpdHiOk').onclick=lgpdAck;
+$('lgpdBtn').onclick=$('lgpdLink').onclick=()=>lgpdOpen();
 $('lgpdClose').onclick=()=>{lgpdAck();$('lgpdDlg').close()};
 /* ================= TAMANHO DO TEXTO ================= */
 const FS_NAMES={auto:'Automático','1':'Normal','1.15':'Grande','1.3':'Muito grande'};

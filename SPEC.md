@@ -64,7 +64,7 @@ Um aplicativo web (PWA) para celular que ajuda pais e mães em separação, guar
 - Abaixo da grade, o resumo do módulo: título, número principal e caixas de resumo.
 - Aviso de privacidade expansível: "Seus dados não saem deste celular".
 - **LGPD:** botão pequeno "LGPD" (escudo com check) no cabeçalho e linha "Privacidade (LGPD)… Saiba mais" acima da versão, no fim da página (visível também no modo discreto). Ambos abrem a janela "Privacidade e LGPD": o que fica no aparelho (inclusive PDFs e backup), o que o app não faz, transparência (GitHub e Google Fonts veem só o endereço de internet; Amazon e WhatsApp têm regras próprias) e direitos na prática (Apagar tudo, Salvar backup).
-- **Primeira abertura:** no lugar do quadro "Seus dados não saem deste celular", aparece um aviso curto (`#lgpdHi`): "Seus dados ficam só neste celular. Nada é enviado para fora: nem nomes, nem números." com **Entendi** e **Ler o aviso (LGPD)**. Não bloqueia a tela. Some ao tocar em Entendi (no aviso ou na janela completa); a data fica em `ldc.sec.lgpdOk` e aparece na janela ("Você confirmou a leitura… em dd/mm/aaaa"). "Apagar tudo" faz o aviso voltar.
+- **Aviso de LGPD:** não há aviso automático na primeira abertura (o cartão foi removido na 1.13, a pedido do autor). O aviso completo fica no botão **LGPD** do topo e no link "Saiba mais" do fim da página; tocar em Entendi grava a data em `ldc.sec.lgpdOk`, mostrada depois na janela.
 - Rodapé do autor: informa que os livros estão à venda na Amazon (com link) e aponta o botão da tela principal.
 - Abas internas por módulo, fixas no topo ao rolar.
 - Botão vermelho fixo **Esconder** (saída rápida, ícone de olho riscado), no canto inferior esquerdo. Não se chama "Sair" porque não fecha o app: só o esconde.
