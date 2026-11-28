@@ -1730,7 +1730,7 @@ function openWhat(d){
   if(callPlan)pl.push(`Chamada de vídeo ou telefone prevista${R.callTime?' às '+R.callTime:''}.`);
   $('whatPlan').textContent=pl.length?pl.join(' '):'Nada previsto pelas regras neste dia.';
   const rs=sortRecs(C.recs.filter(r=>r.date===d||(p&&r.type==='conv'&&r.date===p.date)));
-  $('whatRecs').innerHTML=rs.length?'<h3 style="margin:4px 0 0">Já registrado (toque para editar)</h3>'+rs.map(r=>cRow(r)+`<div class="acts" style="margin:-4px 0 6px"><button type="button" class="ghost dng" style="border-color:transparent" data-delrec="${h(r.id)}">🗑 Apagar este registro</button></div>`).join(''):'';
+  $('whatRecs').innerHTML=rs.length?'<h3 style="margin:4px 0 0">Já registrado (toque para editar)</h3>'+rs.map(r=>cRow(r)+`<div class="acts" style="margin:-4px 0 6px"><button type="button" class="ghost dng" style="border-color:transparent;color:var(--acc)" data-delrec="${h(r.id)}">🗑 Apagar este registro</button></div>`).join(''):'';
   const pres=p?(p.date<=T?['nao','cancel','ok','atraso','troca']:['cancel','troca']):(d<=T?['extra']:[]);
   const callHoje=R.call==='dias'?callPlan:!!R.call,call=(callHoje&&!callDone&&d<=T)?['cnao','cok','cint']:[];
   const grp=(t,ks)=>ks.length?`<div class="wgrp">${t}</div><div class="wgrid">${ks.map(k=>`<button type="button" class="wt${['ocor','nao','cancel','cnao'].includes(k)?' ocor':''}" data-w="${k}" aria-pressed="false"><span class="wi" aria-hidden="true">${WOPT[k][0]}</span>${h(WOPT[k][1])}</button>`).join('')}</div>`:'';
