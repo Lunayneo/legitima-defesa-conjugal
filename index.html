@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10544b">
-<meta name="description" content="Legítima Defesa Conjugal, de Lunay Costa: registros de despesas dos filhos, pensão, convívio, relações de risco e patrimônio. Os dados ficam só no aparelho.">
+<meta name="description" content="Legítima Defesa Conjugal, de Lunay Costa: registros de despesas dos filhos, pensão, convivência, sinais de perigo e patrimônio. Os dados ficam só no aparelho.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Legítima Defesa">
@@ -226,6 +226,12 @@ nav.tabs button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pend1{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 0;border-top:1px solid var(--line)}
 .pend1>div:first-child{flex:1 1 180px}.pend1 .acts{margin-left:auto}
 #rgCard.first{border:2px solid var(--brand)}#rgSum{font-size:16px}#rgSum small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+#tabsConv{grid-template-columns:repeat(3,minmax(0,1fr))}
+.whatopts{display:grid;gap:8px;margin:12px 0}
+.whatopts button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;min-height:56px;padding:10px 14px;font-size:16px;border-radius:12px;white-space:normal}
+.whatopts button small{font-weight:400;font-size:13px;color:var(--muted)}
+.whatopts button.pri small{color:#d5ebe6}.whatopts button.dng small{color:inherit;opacity:.85}
+.hist summary{font:600 16px Outfit,Inter,sans-serif}
 .brandrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1 1 auto}
 .fsbtn{flex:none;min-width:44px;min-height:44px;padding:0 10px!important;justify-content:center;font:700 16px Outfit,Inter,sans-serif!important}
 .fsbtn small{font-size:12px;margin-right:1px}
@@ -287,7 +293,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       </button>
       </div>
     </div>
-    <nav class="mods" aria-label="Módulos"><button type="button" class="mod" data-mod="desp" aria-selected="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg><span>Gastos dos filhos</span></button><button type="button" class="mod" data-mod="conv" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg><span>Agenda de Convivência</span></button><button type="button" class="mod alerta" data-mod="rel" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/></svg><span>Relações de risco</span></button><button type="button" class="mod" data-mod="pat" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Patrimônio</span></button><button type="button" class="mod" data-mod="dos" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/></svg><span>Dossiê</span></button><button type="button" class="mod" data-mod="seg" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Configurações</span></button><a class="livros credit" href="https://www.amazon.com.br/dp/B0H6T42QDC?binding=kindle_edition" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg><span>Livros de Lunay Costa na Amazon</span></a></nav>
+    <nav class="mods" aria-label="Módulos"><button type="button" class="mod" data-mod="desp" aria-selected="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg><span>Gastos dos filhos</span></button><button type="button" class="mod" data-mod="conv" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg><span>Agenda de Convivência</span></button><button type="button" class="mod alerta" data-mod="rel" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span>Sinais de perigo</span></button><button type="button" class="mod" data-mod="pat" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Patrimônio</span></button><button type="button" class="mod" data-mod="dos" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/></svg><span>Dossiê</span></button><button type="button" class="mod" data-mod="seg" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Configurações</span></button><a class="livros credit" href="https://www.amazon.com.br/dp/B0H6T42QDC?binding=kindle_edition" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg><span>Livros de Lunay Costa na Amazon</span></a></nav>
     <div id="h-desp">
     <h1>Gastos dos filhos</h1>
     <div class="big">
@@ -301,7 +307,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       <div class="big"><div><div class="num" id="cvBig">0</div><div class="lbl" id="cvBigLbl"></div></div></div>
       <div class="chips" id="cvChips"></div>
     </div>
-    <div id="h-rel" hidden><h1>Relações de risco</h1><div class="big"><div><div class="num" id="rBig">0</div><div class="lbl" id="rBigLbl"></div></div></div><div class="chips" id="rChips"></div></div>
+    <div id="h-rel" hidden><h1>Sinais de perigo</h1><div class="big"><div><div class="num" id="rBig">0</div><div class="lbl" id="rBigLbl"></div></div></div><div class="chips" id="rChips"></div></div>
     <div id="h-pat" hidden><h1>Patrimônio e finanças</h1><div class="big"><div><div class="num" id="pBig">0</div><div class="lbl" id="pBigLbl"></div></div></div><div class="chips" id="pChips"></div></div>
     <div id="h-dos" hidden><h1>Dossiê</h1><div class="big"><div><div class="num" id="dBig">0</div><div class="lbl" id="dBigLbl"></div></div></div><div class="chips" id="dChips"></div></div>
     <div id="h-seg" hidden><h1>Configurações e privacidade</h1><div class="big"><div><div class="num" id="sBig"></div><div class="lbl" id="sBigLbl"></div></div></div><div class="chips" id="sChips"></div></div>
@@ -441,8 +447,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
   </div>
 <div id="m-conv" hidden>
   <nav class="tabs" id="tabsConv" role="tablist">
-    <button role="tab" data-tab="reg" aria-selected="true">Registros</button>
-    <button role="tab" data-tab="cal" aria-selected="false">Agenda</button>
+    <button role="tab" data-tab="reg" aria-selected="true">Convívio</button>
     <button role="tab" data-tab="res" aria-selected="false">Relatório</button>
     <button role="tab" data-tab="prat" aria-selected="false" class="alrt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.5"/></svg> Cuidados</button>
   </nav>
@@ -454,7 +459,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
         <p class="note" style="margin-top:0">Informe o que foi combinado ou decidido judicialmente. Com datas fixas, o app monta o calendário sozinho e, depois de cada período, pede só uma confirmação.</p>
             <label>Os períodos de convivência são<select id="rgWith"><option value="outro">com o outro genitor</option><option value="eu">comigo</option></select></label>
       <label><b>Como é o regime</b><select id="rgModel"><option value="">Escolha uma opção</option><option value="alt">Fins de semana alternados</option><option value="todo">Todo fim de semana</option><option value="alt_dia">Fins de semana alternados + dia(s) na semana</option><option value="semanas">Semanas alternadas (7 dias com cada um)</option><option value="livre">Sem data certa (combinado a cada vez)</option><option value="sem_dec">Ainda não há decisão judicial nem acordo</option><option value="custom">Personalizado</option></select></label>
-      <p class="note" id="rgNoPlan" hidden>Sem datas fixas, o app não monta o calendário sozinho. Registre cada convivência quando ela acontecer, pelo botão <b>+ Convívio</b>.</p>
+      <p class="note" id="rgNoPlan" hidden>Sem datas fixas, o app não monta o calendário sozinho. Quando uma convivência acontecer, toque no dia, no calendário abaixo, e registre.</p>
       <label class="chk" id="rgAltWrap"><input type="checkbox" id="rgAlt"> Fins de semana alternados</label>
       <div class="g2" id="rgAltBox">
         <label><span id="rgStartLbl">Data de um fim de semana de convivência (dia da busca)</span><input type="date" id="rgAltStart"></label>
@@ -467,34 +472,30 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       <div class="dows" id="rgDays"></div>
       <div class="g2"><label>Busca<input type="time" id="rgDayFrom"></label><label>Entrega<input type="time" id="rgDayTo"></label></div>
       </div>
+      <h3 style="margin:16px 0 4px">Chamadas de vídeo ou telefone</h3>
+      <label>Como são as chamadas com os filhos<select id="rgCall"><option value="">Não informado</option><option value="livre">Livres, a qualquer momento</option><option value="dias">Em dias e horários combinados</option><option value="minimo">Um mínimo por semana</option></select></label>
+      <div id="rgCallDiasBox"><div class="dows" id="rgCallDays"></div><label style="max-width:200px">Horário<input type="time" id="rgCallTime"></label></div>
+      <label id="rgCallMinBox" style="max-width:240px">Quantas vezes por semana, no mínimo<input type="number" id="rgCallMin" min="1" max="21" inputmode="numeric"></label>
+      <p class="note">Não é preciso registrar cada chamada. Registre só quando houver problema: não atendeu, foi impedida ou interrompida.</p>
       <label>Outras regras (férias, feriados, aniversários, Dia das Mães/Pais)<textarea id="rgOther" maxlength="600"></textarea></label>
       </details>
     </div>
     <div class="card" id="cvPend" hidden></div>
-    <div class="row" style="margin-bottom:12px">
-      <select id="cvFilter" aria-label="Filtrar registros" style="width:auto;margin:0">
-        <option value="">Todos os registros</option><option value="conv">Convívios</option><option value="contato">Contatos</option><option value="comb">Combinados</option><option value="ocor">Ocorrências</option>
-      </select>
-      <div class="acts push">
-      <button type="button" data-new="contato"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Contato</button>
-      <button type="button" data-new="comb"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Combinado</button>
-      <button type="button" data-new="ocor" class="dng"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ocorrência</button>
-      <button class="pri add" type="button" data-new="conv"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Convívio</button>
-      </div>
-    </div>
-    <button type="button" class="alertBar" data-goto="prat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.5"/></svg><span><b>Cuidados em situações de conflito</b><br>Ciúmes, discussões, descontrole emocional, violência, acusações falsas. Emergência: 190 · Mulher: 180 · Crianças: Disque 100</span></button>
-    <div class="card"><div id="cvList"></div></div>
-    <p class="note">Registre só fatos: horários, o que foi dito, quem estava presente. Evite opiniões e adjetivos. Registros feitos no mesmo dia do fato têm mais credibilidade, e o app guarda quando cada um foi feito e editado.</p>
-  </section>
-
-  <section class="panel" id="c-cal" hidden>
     <div class="card">
       <div class="row"><button class="ghost" type="button" id="calPrev" aria-label="Mês anterior">‹</button><h3 id="calTitle" class="sp" style="text-align:center;margin:0"></h3><button class="ghost" type="button" id="calNext" aria-label="Próximo mês">›</button></div>
       <div class="cal" id="cal"></div>
       <div class="legend"><span><i class="lg ok"></i>Realizado</span><span><i class="lg atraso"></i>Com atraso</span><span><i class="lg nao"></i>Não realizado</span><span><i class="lg troca"></i>Trocado</span><span><i class="lg pend"></i>Previsto sem registro</span><span><i class="lg prev"></i>Previsto</span></div>
+      <p class="note" style="margin:10px 0 0">Toque num dia para registrar o que aconteceu.</p>
+      <div class="acts" style="margin-top:10px"><button class="pri add" type="button" id="whatToday"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar algo de hoje</button></div>
     </div>
-    <div class="card" id="calDay"></div>
-    <div class="card"><p class="note" style="margin:0">O calendário é montado pelo regime informado no primeiro passo da aba <b>Registros</b>.</p><div class="acts" style="margin-top:8px"><button type="button" id="rgEdit">Ver ou alterar o regime</button></div></div>
+    <button type="button" class="alertBar" data-goto="prat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.5"/></svg><span><b>Cuidados em situações de conflito</b><br>Ciúmes, discussões, descontrole emocional, violência, acusações falsas. Emergência: 190 · Mulher: 180 · Crianças: Disque 100</span></button>
+    <details class="card hist" id="cvHist"><summary id="cvHistSum">Histórico de registros</summary>
+      <select id="cvFilter" aria-label="Filtrar registros" style="width:auto;margin:10px 0 0">
+        <option value="">Todos os registros</option><option value="conv">Convivências</option><option value="contato">Chamadas</option><option value="comb">Combinados</option><option value="ocor">Ocorrências</option>
+      </select>
+      <div id="cvList"></div>
+    </details>
+    <p class="note">Registre só fatos: horários, o que foi dito, quem estava presente. Evite opiniões e adjetivos. Registros feitos no mesmo dia do fato têm mais credibilidade, e o app guarda quando cada um foi feito e editado.</p>
   </section>
 
   <section class="panel" id="c-res" hidden>
@@ -507,7 +508,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       <h2>Relatório em PDF</h2>
       <p class="note">O PDF do período escolhido acima é montado aqui no celular, com o regime, o resumo e cada registro com a data e a hora em que foi feito.</p>
       <label class="chk"><input type="checkbox" id="opPend" checked> Incluir datas previstas sem registro</label>
-      <label class="chk"><input type="checkbox" id="opCont" checked> Incluir contatos (ligações e vídeo)</label>
+      <label class="chk"><input type="checkbox" id="opCont" checked> Incluir chamadas de vídeo ou telefone</label>
       <label class="chk"><input type="checkbox" id="opComb" checked> Incluir combinados</label>
       <label class="chk"><input type="checkbox" id="opOcor" checked> Incluir ocorrências</label>
       <label class="chk"><input type="checkbox" id="opPrat"> Incluir as boas práticas que adotei</label>
@@ -788,7 +789,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <label class="chk"><input type="checkbox" id="dsConv" checked> Agenda de Convivência (atrasos, não realizados, trocas, contatos e combinados)</label>
     <label class="chk"><input type="checkbox" id="dsConvOk"> Incluir também os convívios realizados normalmente</label>
     <label class="chk"><input type="checkbox" id="dsOcor" checked> Ocorrências</label>
-    <label class="chk"><input type="checkbox" id="dsRel" checked> Relações de risco (comportamentos e episódios)</label>
+    <label class="chk"><input type="checkbox" id="dsRel" checked> Sinais de perigo (comportamentos e episódios)</label>
     <label class="chk"><input type="checkbox" id="dsPat" checked> Patrimônio (compras, dívidas e outros fatos)</label>
     <div class="acts"><button class="pri rep" type="button" id="dsPdf"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M12.5 11v6M9.5 14.5l3 3 3-3"/></svg>Gerar dossiê</button></div>
     <p class="note warn" id="dsMsg" hidden></p>
@@ -907,6 +908,21 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
   </form>
 </dialog>
 
+<dialog id="whatDlg">
+  <div style="padding:20px 18px">
+    <h2 id="whatT">O que aconteceu?</h2>
+    <p class="note" id="whatPlan" style="margin-top:0"></p>
+    <div id="whatRecs"></div>
+    <div class="whatopts">
+      <button type="button" class="pri" data-what="ok">✓ A convivência aconteceu normalmente<small>Registra no horário previsto</small></button>
+      <button type="button" data-what="prob">⚠ Teve problema na convivência<small>Atraso, não veio buscar, não entregou, troca de data</small></button>
+      <button type="button" data-what="contato">📞 Problema na chamada de vídeo ou telefone<small>Não atendeu, foi impedida ou interrompida</small></button>
+      <button type="button" data-what="comb">🤝 Combinado ou troca de data<small>Algo acertado com o outro genitor</small></button>
+      <button type="button" class="dng" data-what="ocor">🚨 Ocorrência<small>Ofensa, ameaça, discussão na frente dos filhos…</small></button>
+    </div>
+    <div class="row"><span class="sp"></span><button type="button" id="whatClose">Fechar</button></div>
+  </div>
+</dialog>
 <dialog id="ask">
   <form method="dialog" style="padding:20px 18px">
     <h2 id="askT">Confirmar</h2>
@@ -1449,7 +1465,7 @@ if(!canStore){$('priv').hidden=false;$('priv').open=true}
 
 /* ================= MÓDULO: REGISTRO DE CONVÍVIO ================= */
 const CKEY='ldc.convivio.v1';
-const cBlank=()=>({recs:[],regime:{with:'outro',modelo:'',alt:false,altStart:'',altFrom:'18:00',altToDow:'0',altTo:'18:00',days:[],dayFrom:'',dayTo:'',other:''},prat:{},mala:''});
+const cBlank=()=>({recs:[],regime:{with:'outro',modelo:'',call:'',callDays:[],callTime:'',callMin:'',alt:false,altStart:'',altFrom:'18:00',altToDow:'0',altTo:'18:00',days:[],dayFrom:'',dayTo:'',other:''},prat:{},mala:''});
 let C=cBlank();
 const cLoad=j=>{C=Object.assign(cBlank(),j||{});C.regime=Object.assign(cBlank().regime,(j||{}).regime);if(!Array.isArray(C.recs))C.recs=[]};
 try{const r=localStorage.getItem(CKEY);if(r)cLoad(JSON.parse(r))}catch(e){}
@@ -1467,7 +1483,7 @@ const MOT={nao_comp:'Outro genitor não compareceu',canc_outro:'Cancelado pelo o
 const CST={ok:'Realizado',nao_atendeu:'Não atendido',negado:'Negado / impedido',interrompido:'Interrompido'};
 const BY={outro:'outro genitor',eu:'eu',crianca:'a criança'};
 const ITENS={ok:'mala completa',falta:'faltaram itens na ida',volta:'voltou com itens faltando'};
-const TYPE={conv:'Convívio',contato:'Contato',comb:'Combinado',ocor:'Ocorrência'};
+const TYPE={conv:'Convívio',contato:'Chamada',comb:'Combinado',ocor:'Ocorrência'};
 const OCAT={ofensa:'Ofensas ou xingamentos',ameaca:'Ameaça',violencia:'Agressão física',perseg:'Mensagens insistentes / perseguição',ciumes:'Ciúmes / perguntas sobre vida pessoal',alegacao:'Acusação ou alegação falsa',escala:'Discussão na frente dos filhos',descontrole:'Descontrole emocional (raiva, surto)',filhos:'Sinais ou mudanças nos filhos',outro:'Outra ocorrência'};
 const OSEV=['violencia','ameaca','perseg','descontrole'];
 const childLbl=id=>!id||id==='all'?'Todos os filhos':kidName(id);
@@ -1489,13 +1505,14 @@ function planned(from,to){
 }
 const planOn=s=>planned(s,s)[0];
 const periodOn=s=>{const d=pd(s);d.setDate(d.getDate()-8);return planned(ymd(d),s).filter(p=>p.date<=s&&p.end>=s).pop()};
+const callTxt=R=>R.call==='livre'?'livres, a qualquer momento':R.call==='dias'?`${(R.callDays||[]).length?(R.callDays||[]).map(d=>DOW[d]).join(', '):'dias a combinar'}${R.callTime?' às '+R.callTime:''}`:R.call==='minimo'?`no mínimo ${R.callMin||'?'} por semana`:'';
 function rgSummary(){
   const R=C.regime,md=rModel(R),card=$('rgCard');if(!card)return;
   const ok=!!md;card.classList.toggle('first',!ok);
   let det='';
   if(['alt','todo','alt_dia','semanas'].includes(md)||(md==='custom'&&R.alt))det=R.altStart?(md==='semanas'?`começa ${DOW[pd(R.altStart).getDay()]} às ${R.altFrom||'—'}`:`busca ${DOW[pd(R.altStart).getDay()]} ${R.altFrom||''}, entrega ${DOW[+R.altToDow]} ${R.altTo||''}`):'falta informar a data de um período';
   if((md==='alt_dia'||md==='custom')&&R.days.length)det+=(det?' · ':'')+'toda '+R.days.map(d=>DOW[d]).join(', ');
-  $('rgSum').innerHTML=ok?`<span>Regime: ${h(RMODEL[md])}<small>${h(det||'Toque para ver ou alterar')}</small></span>`:`<span>Primeiro passo: como é o regime de convivência?<small>Escolha uma opção abaixo.</small></span>`;
+  const ct=callTxt(R);$('rgSum').innerHTML=ok?`<span>Regras da convivência<small>${h(RMODEL[md])}${det?' · '+h(det):''}${ct?' · chamadas: '+h(ct):''}</small></span>`:`<span>Primeiro passo: regras da convivência<small>Como é o regime? Escolha uma opção abaixo.</small></span>`;
 }
 const perLabel=p=>p.end&&p.end!==p.date?`${dLong(p.date)} a ${dLong(p.end)}`:dLong(p.date);
 /* Períodos que já começaram e ainda não têm registro (últimos 60 dias). */
@@ -1540,7 +1557,7 @@ function cRender(){
   const T=today(),m0=T.slice(0,8)+'01',st=cstats(m0,T);
   $('cvBig').textContent=st.prev?`${st.done} de ${st.prev}`:String(st.done);
   $('cvBigLbl').textContent=st.prev?`convívios previstos realizados em ${MES[new Date().getMonth()]}`:`convívios registrados em ${MES[new Date().getMonth()]}`;
-  $('cvChips').innerHTML=[['Com atraso',st.atraso],['Não realizados',st.nao],['Para confirmar',st.pend.length],['Contatos',st.cTot]].map(([l,v])=>`<div class="chip">${l}<b>${v}</b></div>`).join('');
+  $('cvChips').innerHTML=[['Com atraso',st.atraso],['Não realizados',st.nao],['Para confirmar',st.pend.length],['Chamadas',st.cTot]].map(([l,v])=>`<div class="chip">${l}<b>${v}</b></div>`).join('');
   // pendentes (últimos 60 dias)
   const pend=cPendList().slice().reverse();
   $('cvPend').hidden=!pend.length;
@@ -1548,8 +1565,8 @@ function cRender(){
     +(pend.length>1?`<div class="acts" style="margin-bottom:6px"><button type="button" class="pri" data-okall>✓ Todos aconteceram normalmente</button></div>`:'')
     +pend.map(p=>`<div class="pend1"><div><b>${h(perLabel(p))}</b><div class="note">${h(p.kind)}${p.from?' · busca '+h(p.from):''}${p.to?' · entrega '+h(p.to):''}</div></div><div class="acts"><button type="button" data-prob="${h(p.date)}">Teve problema</button><button type="button" class="pri" data-okp="${h(p.date)}">✓ Normal</button></div></div>`).join('');
   cBadge();
-  const f=$('cvFilter').value,list=sortRecs(C.recs.filter(r=>!f||r.type===f));
-  $('cvList').innerHTML=list.length?list.map(cRow).join(''):`<div class="empty"><p>Nenhum registro ainda.</p><p>Comece pelo primeiro passo, logo acima: como é o regime de convivência.</p><button type="button" class="ghost" id="cvDemo">Ver com dados de exemplo</button></div>`;
+  const f=$('cvFilter').value,list=sortRecs(C.recs.filter(r=>!f||r.type===f));$('cvHistSum').textContent=`Histórico de registros (${C.recs.length})`;if(!C.recs.length)$('cvHist').open=true;
+  $('cvList').innerHTML=list.length?list.map(cRow).join(''):`<div class="empty"><p>Nenhum registro ainda.</p><p>Comece pelo primeiro passo, no topo: as regras da convivência. Depois, toque num dia do calendário para registrar.</p><button type="button" class="ghost" id="cvDemo">Ver com dados de exemplo</button></div>`;
   if($('cvDemo'))$('cvDemo').onclick=cDemo;
   renderCal();renderRes();renderPrat();
 }
@@ -1565,9 +1582,6 @@ function renderCal(){
     html+=`<button type="button" class="cd ${cls}${s===calSel?' sel':''}${s===T?' hoje':''}" data-d="${s}" aria-label="${h(dLong(s))}">${d}${other?'<i></i>':''}</button>`;
   }
   $('cal').innerHTML=html;
-  const p=periodOn(calSel),rs=sortRecs(C.recs.filter(r=>r.date===calSel||(p&&r.type==='conv'&&r.date===p.date&&p.date!==calSel)));
-  $('calDay').innerHTML=`<h3>${h(dLong(calSel))}</h3>${p?`<p class="note" style="margin-top:0">Previsto: ${h(p.kind.toLowerCase())}, de ${h(dLong(p.date))}${p.from?' às '+h(p.from):''} até ${h(dLong(p.end))}${p.to?' às '+h(p.to):''}.</p>`:'<p class="note" style="margin-top:0">Sem convivência prevista pelo regime.</p>'}
-  ${rs.map(cRow).join('')}<div class="row" style="margin-top:8px"><button type="button" class="pri" data-newd="conv">+ Convívio</button><button type="button" data-newd="contato">+ Contato</button><button type="button" data-newd="comb">+ Combinado</button><button type="button" class="dng" data-newd="ocor">+ Ocorrência</button></div>`;
 }
 function renderRes(){
   const T=today();if(!$('rsFrom').value)$('rsFrom').value=T.slice(0,8)+'01';if(!$('rsTo').value)$('rsTo').value=T;
@@ -1579,7 +1593,7 @@ function renderRes(){
    +kv('Não realizados',st.nao,st.nao>0)+(st.semAviso?kv('Não realizados sem aviso prévio',st.semAviso,1):'')+kv('Trocados em comum acordo',st.troca)
    +kv('Datas previstas sem registro',st.pend.length,st.pend.length>0)+(st.extra.length?kv('Convívios fora do regime (extras)',st.extra.length):'')
    +(st.itensFalta?kv('Problemas com a mala de convívio',st.itensFalta,1):'')
-   +kv('Contatos: realizados / não atendidos / negados',`${st.cOk} / ${st.cNa} / ${st.cNeg}`)+kv('Combinados registrados (confirmados por escrito)',`${st.comb} (${st.combConf})`)+kv('Ocorrências registradas (com BO)',`${st.ocor.length} (${st.ocor.filter(r=>r.oBO==='sim').length})`,st.ocor.length>0)
+   +kv('Chamadas: realizadas / não atendidas / impedidas',`${st.cOk} / ${st.cNa} / ${st.cNeg}`)+kv('Combinados registrados (confirmados por escrito)',`${st.comb} (${st.combConf})`)+kv('Ocorrências registradas (com BO)',`${st.ocor.length} (${st.ocor.filter(r=>r.oBO==='sim').length})`,st.ocor.length>0)
    +(mots.length?`<h3 style="margin-top:14px">Motivos dos não realizados</h3><div class="bars">${mots.map(([k,v])=>`<div class="b" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 2.5em"><span>${h(MOT[k]||k)}</span><span class="t"><i style="width:${(v/mx*100).toFixed(1)}%;background:var(--acc)"></i></span><span class="v">${v}</span></div>`).join('')}</div>`:'');
 }
 
@@ -1613,26 +1627,25 @@ $('tpl').innerHTML=TPL.map(([t,m],i)=>`<div class="kv" style="display:block"><b 
 $('tpl').onclick=async ev=>{const b=ev.target.closest('[data-tpl]');if(!b)return;try{await navigator.clipboard.writeText(TPL[+b.dataset.tpl][1]);toast('Mensagem copiada')}catch(e){toast('Não foi possível copiar. Selecione e copie o texto.')}};
 
 /* ---- regime ---- */
+$('rgCallDays').innerHTML=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map((d,i)=>`<label class="dw"><input type="checkbox" value="${i}"><span>${d}</span></label>`).join('');
 $('rgDays').innerHTML=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map((d,i)=>`<label class="dw"><input type="checkbox" value="${i}"><span>${d}</span></label>`).join('');
 function cBind(){
   const R=C.regime;$('rgWith').value=R.with;$('rgAlt').checked=R.alt;$('rgAltStart').value=R.altStart;$('rgAltFrom').value=R.altFrom;$('rgAltToDow').value=R.altToDow;$('rgAltTo').value=R.altTo;
-  $('rgDayFrom').value=R.dayFrom;$('rgDayTo').value=R.dayTo;$('rgOther').value=R.other;$('rgModel').value=rModel(R);rgVis();rgSummary();if(!rModel(R))$('rgDet').open=true;
+  $('rgDayFrom').value=R.dayFrom;$('rgDayTo').value=R.dayTo;$('rgOther').value=R.other;$('rgModel').value=rModel(R);$('rgCall').value=R.call||'';$('rgCallTime').value=R.callTime||'';$('rgCallMin').value=R.callMin||'';$('rgCallDays').querySelectorAll('input').forEach(c=>c.checked=(R.callDays||[]).includes(+c.value));rgVis();rgSummary();if(!rModel(R))$('rgDet').open=true;
   $('rgDays').querySelectorAll('input').forEach(c=>c.checked=R.days.includes(+c.value));
 }
-const rgVis=()=>{const md=$('rgModel').value,wk=['alt','todo','alt_dia','semanas'].includes(md)||(md==='custom'&&$('rgAlt').checked);$('rgNoPlan').hidden=!(md==='livre'||md==='sem_dec');
+const rgVis=()=>{const cm=$('rgCall').value;$('rgCallDiasBox').hidden=cm!=='dias';$('rgCallMinBox').hidden=cm!=='minimo';const md=$('rgModel').value,wk=['alt','todo','alt_dia','semanas'].includes(md)||(md==='custom'&&$('rgAlt').checked);$('rgNoPlan').hidden=!(md==='livre'||md==='sem_dec');
   $('rgAltWrap').hidden=md!=='custom';$('rgAltBox').hidden=!wk;$('rgDaysBox').hidden=!(md==='alt_dia'||md==='custom');$('rgToDowWrap').hidden=md==='semanas';
   $('rgStartLbl').textContent=md==='semanas'?'Dia em que começa uma semana de convivência':'Data de um fim de semana de convivência (dia da busca)'};
 const rgSave=()=>{const R=C.regime;R.with=$('rgWith').value;R.modelo=$('rgModel').value;R.alt=R.modelo==='custom'?$('rgAlt').checked:(R.modelo==='alt'||R.modelo==='alt_dia');R.altStart=$('rgAltStart').value;R.altFrom=$('rgAltFrom').value;R.altToDow=$('rgAltToDow').value;R.altTo=$('rgAltTo').value;
-  R.dayFrom=$('rgDayFrom').value;R.dayTo=$('rgDayTo').value;R.other=$('rgOther').value.trim();R.days=[...$('rgDays').querySelectorAll('input:checked')].map(c=>+c.value);rgVis();rgSummary();csave();cRender()};
-['rgWith','rgModel','rgAlt','rgAltStart','rgAltFrom','rgAltToDow','rgAltTo','rgDayFrom','rgDayTo','rgOther'].forEach(id=>$(id).addEventListener('change',rgSave));
-$('rgDays').onchange=rgSave;
+  R.dayFrom=$('rgDayFrom').value;R.dayTo=$('rgDayTo').value;R.other=$('rgOther').value.trim();R.days=[...$('rgDays').querySelectorAll('input:checked')].map(c=>+c.value);R.call=$('rgCall').value;R.callTime=$('rgCallTime').value;R.callMin=$('rgCallMin').value;R.callDays=[...$('rgCallDays').querySelectorAll('input:checked')].map(c=>+c.value);rgVis();rgSummary();csave();cRender()};
+['rgCall','rgCallTime','rgCallMin','rgWith','rgModel','rgAlt','rgAltStart','rgAltFrom','rgAltToDow','rgAltTo','rgDayFrom','rgDayTo','rgOther'].forEach(id=>$(id).addEventListener('change',rgSave));
+$('rgDays').onchange=rgSave;$('rgCallDays').onchange=rgSave;
 
 /* ---- calendário ---- */
 $('calPrev').onclick=()=>{calM.setMonth(calM.getMonth()-1);renderCal()};
-$('rgEdit').onclick=()=>{document.querySelector('#tabsConv [data-tab=reg]').click();$('rgDet').open=true;$('rgCard').scrollIntoView({behavior:'smooth',block:'start'})};
 $('calNext').onclick=()=>{calM.setMonth(calM.getMonth()+1);renderCal()};
-$('cal').onclick=ev=>{const b=ev.target.closest('[data-d]');if(!b)return;calSel=b.dataset.d;renderCal()};
-$('calDay').onclick=ev=>{const n=ev.target.closest('[data-newd]');if(n){const p=periodOn(calSel);openRec(null,n.dataset.newd,n.dataset.newd==='conv'&&p?p.date:calSel);return}cPick(ev)};
+$('cal').onclick=ev=>{const b=ev.target.closest('[data-d]');if(!b)return;calSel=b.dataset.d;renderCal();openWhat(calSel)};
 $('rsFrom').onchange=$('rsTo').onchange=renderRes;
 $('cvFilter').onchange=cRender;
 
@@ -1648,7 +1661,7 @@ $('fOCat').innerHTML=Object.entries(OCAT).map(([k,v])=>`<option value="${k}">${v
 $('fPlanFrom').onchange=$('fRealFrom').onchange=lateCalc;
 function openRec(r,type,date){
   cEdit=r?r.id:null;cType=r?r.type:type;
-  $('cvT').textContent=(r?'Editar ':'Novo registro: ')+TYPE[cType].toLowerCase();if(!r)$('cvT').textContent='Novo registro de '+(cType==='conv'?'convívio':cType==='contato'?'contato':cType==='ocor'?'ocorrência':'combinado');
+  $('cvT').textContent=(r?'Editar ':'Novo registro: ')+TYPE[cType].toLowerCase();if(!r)$('cvT').textContent='Novo registro de '+(cType==='conv'?'convívio':cType==='contato'?'chamada de vídeo ou telefone':cType==='ocor'?'ocorrência':'combinado');
   $('fKid').innerHTML=`<option value="all">Todos os filhos</option>`+S.children.map(k=>`<option value="${h(k.id)}">${h(k.name)}</option>`).join('');
   const v=(k,d='')=>r&&r[k]!=null?r[k]:d,dt=v('date',date||today()),p=planOn(dt);
   $('fDate').value=dt;$('fKid').value=S.children.some(k=>k.id===v('child'))?v('child'):'all';
@@ -1675,6 +1688,27 @@ $('cvForm').addEventListener('submit',ev=>{
   csave();$('cvDlg').close();cRender();toast(old?'Registro atualizado':'Registro salvo neste aparelho');
 });
 $('fDel').onclick=()=>{const i=C.recs.findIndex(x=>x.id===cEdit);if(i<0)return;const [r]=C.recs.splice(i,1);csave();$('cvDlg').close();cRender();toast('Registro excluído',()=>{C.recs.splice(i,0,r);csave();cRender()})};
+/* Janela "O que aconteceu?" */
+let whatDate=null;
+function openWhat(d){
+  whatDate=d;const p=periodOn(d),T=today(),done=p&&C.recs.some(r=>r.type==='conv'&&r.date===p.date);
+  $('whatT').textContent='O que aconteceu em '+dLong(d)+'?';
+  $('whatPlan').textContent=p?`Previsto: ${p.kind.toLowerCase()}, de ${dLong(p.date)}${p.from?' às '+p.from:''} até ${dLong(p.end)}${p.to?' às '+p.to:''}.`:'Sem convivência prevista pelo regime neste dia.';
+  const rs=sortRecs(C.recs.filter(r=>r.date===d||(p&&r.type==='conv'&&r.date===p.date)));
+  $('whatRecs').innerHTML=rs.length?'<h3 style="margin:4px 0 0">Já registrado</h3>'+rs.map(cRow).join(''):'';
+  $('whatDlg').querySelector('[data-what=ok]').hidden=!(p&&!done&&p.date<=T);
+  const dl=$('whatDlg');dl.showModal();dl.scrollTop=0;
+}
+$('whatClose').onclick=()=>$('whatDlg').close();
+$('whatToday').onclick=()=>{calSel=today();renderCal();openWhat(calSel)};
+$('whatDlg').onclick=ev=>{
+  const it=ev.target.closest('[data-cid]');if(it){const r=C.recs.find(x=>x.id===it.dataset.cid);$('whatDlg').close();if(r)openRec(r);return}
+  const b=ev.target.closest('[data-what]');if(!b)return;const w=b.dataset.what,d=whatDate,p=periodOn(d);$('whatDlg').close();
+  if(w==='ok'&&p){const r=okRec(p);C.recs.push(r);csave();cRender();toast('Confirmado: aconteceu normalmente',()=>{C.recs=C.recs.filter(x=>x.id!==r.id);csave();cRender()});return}
+  if(w==='prob'){openRec(null,'conv',p?p.date:d);$('fStatus').value='atraso';fSync();return}
+  if(w==='contato'){openRec(null,'contato',d);$('fCStatus').value='nao_atendeu';return}
+  openRec(null,w,d);
+};
 const cPick=ev=>{const it=ev.target.closest('[data-cid]');if(it){const r=C.recs.find(x=>x.id===it.dataset.cid);if(r)openRec(r)}};
 $('cvList').onclick=cPick;$('cvList').onkeydown=ev=>{if(ev.key==='Enter')cPick(ev)};
 document.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>openRec(null,b.dataset.new));
@@ -1691,7 +1725,7 @@ $('cvPend').onclick=ev=>{
 function cDemo(){
   const T=new Date(),D=n=>{const d=new Date(T);d.setDate(d.getDate()-n);return ymd(d)};
   let fri=new Date(T);fri.setDate(fri.getDate()-((fri.getDay()+2)%7)-7);// sexta de duas semanas atrás
-  C.regime=Object.assign(cBlank().regime,{modelo:'alt_dia',alt:true,altStart:ymd(fri),altFrom:'18:00',altToDow:'0',altTo:'18:00',days:[3],dayFrom:'18:00',dayTo:'20:30',other:'Férias escolares divididas pela metade. Aniversário das crianças alternado a cada ano.'});
+  C.regime=Object.assign(cBlank().regime,{call:'dias',callDays:[2,4],callTime:'19:30',modelo:'alt_dia',alt:true,altStart:ymd(fri),altFrom:'18:00',altToDow:'0',altTo:'18:00',days:[3],dayFrom:'18:00',dayTo:'20:30',other:'Férias escolares divididas pela metade. Aniversário das crianças alternado a cada ano.'});
   const pl=planned(D(45),D(1)),now=new Date().toISOString(),R=[];
   pl.forEach((p,i)=>{if(i===pl.length-2)return;const k=i%5;
     R.push(Object.assign({id:uid()+i,type:'conv',date:p.date,child:'all',planFrom:p.from,planTo:p.to,createdAt:now,updatedAt:'',note:'',itens:'ok'},
@@ -1732,6 +1766,7 @@ function makeConvPDF(from,to){
   const md=rModel(Rg);if(md)rl.push('Modelo: '+RMODEL[md]+'.');
   if(Rg.altStart&&(['alt','todo','alt_dia','semanas'].includes(md)||(md==='custom'&&Rg.alt)))rl.push(md==='semanas'?`Semanas alternadas, a partir de ${dBR(Rg.altStart)}: começa ${DOW[pd(Rg.altStart).getDay()]} às ${Rg.altFrom||'—'} e termina no mesmo dia da semana seguinte às ${Rg.altTo||'—'}.`:`${md==='todo'?'Todos os fins de semana':'Fins de semana alternados'}, a partir de ${dBR(Rg.altStart)}: busca ${DOW[pd(Rg.altStart).getDay()]} às ${Rg.altFrom||'—'}, entrega ${DOW[+Rg.altToDow]} às ${Rg.altTo||'—'}.`);
   if(Rg.days.length&&(md==='alt_dia'||md==='custom'))rl.push(`Toda ${Rg.days.map(d=>DOW[d]).join(', ')}: das ${Rg.dayFrom||'—'} às ${Rg.dayTo||'—'}.`);
+  if(callTxt(Rg))rl.push('Chamadas de vídeo ou telefone: '+callTxt(Rg)+'.');
   if(Rg.other)rl.push('Outras regras: '+Rg.other);
   if(rl.length===1)rl.push('Regime não informado no app.');
   rl.forEach(l=>{para('•  '+l);y+=2});
@@ -1759,7 +1794,7 @@ function makeConvPDF(from,to){
     const r=it.r,det=recDetail(r),nl=r.note?wrapT('Obs.: '+r.note,W-2*M-110,9):[],dl=wrapT(det,W-2*M-110,9);
     need(18+dl.length*12+nl.length*12+12);
     T(M,y+11,dLong(r.date),10,true);
-    const lab=r.type==='conv'?'Convívio · '+ST[r.status]:r.type==='contato'?'Contato · '+CST[r.cStatus]:r.type==='ocor'?'Ocorrência · '+(OCAT[r.oCat]||''):'Combinado';
+    const lab=r.type==='conv'?'Convívio · '+ST[r.status]:r.type==='contato'?'Chamada · '+CST[r.cStatus]:r.type==='ocor'?'Ocorrência · '+(OCAT[r.oCat]||''):'Combinado';
     T(M+110,y+11,fit(lab,W-2*M-240,10,true),10,true,r.type==='conv'?SC[r.status]:(r.type==='contato'&&r.cStatus!=='ok')||r.type==='ocor'?ACC:INK);
     T(W-M,y+11,fit(childLbl(r.child),120,8.5),8.5,false,MUT,'r');y+=15;
     dl.forEach(l=>{T(M+110,y+9,l,9);y+=12});
@@ -1976,7 +2011,7 @@ $('rxDel').onclick=()=>{const i=RL.eps.findIndex(x=>x.id===rxEdit);if(i<0)return
 const epPick=ev=>{const it=ev.target.closest('[data-ep]');if(it){const e=RL.eps.find(x=>x.id===it.dataset.ep);if(e)openEp(e)}};
 $('rList').onclick=epPick;$('rList').onkeydown=ev=>{if(ev.key==='Enter')epPick(ev)};
 function makeRelPDF(from,to){
-  const o=PDFDoc(pdfName()+' · Relações de risco'),eps=RL.eps.filter(e=>e.date>=from&&e.date<=to).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+  const o=PDFDoc(pdfName()+' · Sinais de perigo'),eps=RL.eps.filter(e=>e.date>=from&&e.date<=to).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
   o.cover('Registro de comportamentos',`Período: ${dBR(from)} a ${dBR(to)}  ·  Gerado em ${new Date().toLocaleDateString('pt-BR')}`,`Episódios no período: ${eps.length} (graves: ${eps.filter(e=>e.grav==='grave').length})`);
   if(S.settings.nMe){o.T(o.M,o.y,'Registrado por: '+S.settings.nMe,10,false,PC.MUT);o.y+=16}
   if($('opRSin').checked){o.head('Comportamentos observados');const mk=Object.keys(RL.marks).filter(k=>RBEH[k]);
@@ -2111,10 +2146,10 @@ function timeline(from,to){
   const it=[],inR=d=>d&&d>=from&&d<=to,o=id=>$(id).checked;
   if(o('dsConv'))C.recs.filter(r=>inR(r.date)).forEach(r=>{
     if(r.type==='conv'&&(r.status!=='ok'||o('dsConvOk')))it.push({d:r.date,t:r.planFrom||'',src:'Convivência',title:'Convívio · '+ST[r.status],c:r.status==='nao'?PC.ACC:r.status==='atraso'?PC.AMB:r.status==='troca'?PC.BLU:PC.TEAL,det:recDetail(r),note:r.note,at:r.createdAt});
-    if(r.type==='contato'&&r.cStatus!=='ok')it.push({d:r.date,t:r.cTime||'',src:'Convivência',title:'Contato · '+CST[r.cStatus],c:PC.ACC,det:recDetail(r),note:r.note,at:r.createdAt});
+    if(r.type==='contato'&&r.cStatus!=='ok')it.push({d:r.date,t:r.cTime||'',src:'Convivência',title:'Chamada · '+CST[r.cStatus],c:PC.ACC,det:recDetail(r),note:r.note,at:r.createdAt});
     if(r.type==='comb')it.push({d:r.date,t:r.mTime||'',src:'Convivência',title:'Combinado',c:PC.INK,det:recDetail(r),note:r.note,at:r.createdAt})});
   if(o('dsOcor'))C.recs.filter(r=>r.type==='ocor'&&inR(r.date)).forEach(r=>it.push({d:r.date,t:r.oTime||'',src:'Ocorrência',title:'Ocorrência · '+(OCAT[r.oCat]||''),c:PC.ACC,det:recDetail(r),note:r.note,at:r.createdAt}));
-  if(o('dsRel'))RL.eps.filter(e=>inR(e.date)).forEach(e=>it.push({d:e.date,t:e.time||'',src:'Relações',title:(RCL[e.cat]||'')+' · '+GRAV[e.grav],c:e.grav==='grave'?PC.ACC:e.grav==='moderado'?PC.AMB:PC.TEAL,det:[e.kids?'filhos presentes':'',e.test?'testemunhas: '+e.test:'',e.prova?'provas: '+e.prova:'',e.bo==='sim'?'BO registrado'+(e.boNum?' nº '+e.boNum:''):''].filter(Boolean).join(' · '),note:e.desc,at:e.createdAt}));
+  if(o('dsRel'))RL.eps.filter(e=>inR(e.date)).forEach(e=>it.push({d:e.date,t:e.time||'',src:'Sinais de perigo',title:(RCL[e.cat]||'')+' · '+GRAV[e.grav],c:e.grav==='grave'?PC.ACC:e.grav==='moderado'?PC.AMB:PC.TEAL,det:[e.kids?'filhos presentes':'',e.test?'testemunhas: '+e.test:'',e.prova?'provas: '+e.prova:'',e.bo==='sim'?'BO registrado'+(e.boNum?' nº '+e.boNum:''):''].filter(Boolean).join(' · '),note:e.desc,at:e.createdAt}));
   if(o('dsDesp'))S.gastos.filter(g=>inR(g.date)).forEach(g=>it.push({d:g.date,t:'',src:'Gastos',title:'Gasto · '+g.desc+' · '+fmt(g.amount),c:PC.INK,det:[g.cat,kidOf(g.childId),'pagou: '+(GPAID[g.paid]||''),g.proof?'':'sem comprovante'].filter(Boolean).join(' · '),note:g.note,at:g.createdAt}));
   if(o('dsPay')){S.pay.filter(p=>inR(p.date)).forEach(p=>it.push({d:p.date,t:'',src:'Pensão',title:'Pensão recebida · '+fmt(p.amount),c:PC.TEAL,det:`referente a ${ymLabel(p.ref)} · ${p.forma}${p.proof?'':' · sem comprovante'}`,note:p.note}));
     payMonths().filter(x=>inR(x.due)&&x.cls&&x.cls!=='s-ok'&&x.due<today()).forEach(x=>it.push({d:x.due,t:'',src:'Pensão',title:'Pensão de '+ymLabel(x.ym)+' · '+x.s,c:x.cls==='s-nao'?PC.ACC:PC.AMB,det:`devido ${fmt(x.dueVal)} · recebido ${fmt(x.paid)}`}))}
@@ -2244,7 +2279,7 @@ $('bkSave').onclick=()=>backupSave('dlMsg');
 $('cvBk').onclick=()=>backupSave('cvMsg');
 $('sgSave').onclick=()=>backupSave('sgMsg');
 [['bkLoad'],['sgLoad'],['lockLoad']].forEach(([id])=>$(id).onchange=ev=>{const f=ev.target.files[0];ev.target.value='';if(f)backupLoad(f)});
-const askWipe=async()=>{if(!await ask('Apagar todos os dados?','Tudo o que está no app (despesas, pensão, convívio, relações, patrimônio e o PIN) será apagado deste aparelho. Isso não pode ser desfeito. Se quiser, salve um backup antes.','Apagar tudo'))return;wipeAll()};
+const askWipe=async()=>{if(!await ask('Apagar todos os dados?','Tudo o que está no app (gastos, pensão, convivência, sinais de perigo, patrimônio e o PIN) será apagado deste aparelho. Isso não pode ser desfeito. Se quiser, salve um backup antes.','Apagar tudo'))return;wipeAll()};
 $('wipe').onclick=askWipe;$('cvWipe').onclick=askWipe;$('sgWipe').onclick=askWipe;
 
 
@@ -2259,8 +2294,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.17';
+const APP_VERSION='1.18';
 const CHANGELOG=[
+  {v:'1.18',d:'2026-11-28',itens:['Agenda de Convivência mais simples: as abas Registros e Agenda viraram uma só, Convívio.','Relações de risco passa a se chamar Sinais de perigo, com o ícone de uma mão (basta).','Toque num dia do calendário e diga o que aconteceu. Um único botão: Registrar algo de hoje.','Nas Regras da convivência, agora dá para informar como são as chamadas de vídeo ou telefone.','O histórico de registros fica recolhido no fim da aba.']},
   {v:'1.17',d:'2026-11-28',itens:['Na Agenda de Convivência, o primeiro passo agora é dizer como é o regime, no topo da aba Registros.','Novas opções de regime: Sem data certa e Ainda não há decisão judicial nem acordo.']},
   {v:'1.16',d:'2026-11-28',itens:['O módulo Convívio passa a se chamar Agenda de Convivência.','Modelos prontos de regime: fins de semana alternados, todo fim de semana, alternados com dia na semana, semanas alternadas ou personalizado.','O calendário marca o período inteiro, de sexta a domingo.','Depois de cada período, basta confirmar com um toque, ou tocar em Todos aconteceram normalmente.']},
   {v:'1.15',d:'2026-11-28',itens:['O módulo passa a se chamar Gastos dos filhos.','Nova aba Do mês: lance os gastos ocasionais e veja quanto foi gasto em cada mês, com gráfico dos últimos 12 meses e média mensal.','Novo PDF mês a mês na aba Relatório, para levar ao(à) advogado(a).','Novas categorias: Mesada, Celular e internet, Festas e passeios.']},

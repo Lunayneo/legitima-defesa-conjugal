@@ -42,7 +42,7 @@ Um aplicativo web (PWA) para celular que ajuda pais e mães em separação, guar
 5. Módulo Convívio: estado `C`, `planned()`, `cstats()`, `cRender()`, `makeConvPDF()`
 6. Utilitários comuns: `wireTabs()`, `PDFDoc(label)` (construtor de PDF de alto nível)
 7. Pensão recebida: `payMonths()`, `payTotals()`, `renderPay()`
-8. Relações de risco: estado `RL`, `rRender()`, `makeRelPDF()`
+8. Sinais de perigo: estado `RL`, `rRender()`, `makeRelPDF()`
 9. Patrimônio: estado `P`, `pRender()`, `makePatPDF()`
 10. Dossiê: `timeline()`, `dRender()`, `makeDossie()`
 11. Segurança: cofre, PIN, bloqueio, saída rápida, backup, apagar tudo
@@ -57,9 +57,9 @@ Um aplicativo web (PWA) para celular que ajuda pais e mães em separação, guar
 - **Compartilhar:** janela com a mensagem pronta e o link fixo `APP_URL`; botões "Enviar pelo WhatsApp" (`wa.me/?text=`), "Outros apps" (Web Share, quando existe) e "Copiar mensagem". Tem a classe `.credit`, então some no modo discreto. Avisa para pensar se o celular de quem recebe é visto por outra pessoa.
 - **Versão:** abaixo do rodapé, "Versão X · O que mudou" abre o histórico (`APP_VERSION` e `CHANGELOG` no JS). Fica visível também no modo discreto, por isso os textos do histórico não citam o nome do app nem do autor.
 - **Grade de módulos com ícones:** 3 colunas no celular, 6 no desktop. Todos sempre visíveis, sem rolagem lateral.
-  - Gastos dos filhos (carteira; antes "Despesas e pensão") · Agenda de Convivência (calendário; antes "Convívio") · **Relações de risco** (triângulo) · Patrimônio (casa) · Dossiê (documento) · **Configurações** (engrenagem; é o módulo de segurança e privacidade)
+  - Gastos dos filhos (carteira; antes "Despesas e pensão") · Agenda de Convivência (calendário; antes "Convívio") · **Sinais de perigo** (mão aberta, "basta"; antes "Relações de risco") · Patrimônio (casa) · Dossiê (documento) · **Configurações** (engrenagem; é o módulo de segurança e privacidade)
   - Abaixo dos módulos, um botão em largura total **Livros de Lunay Costa na Amazon** (ícone de livro aberto) abre a coleção na Amazon em nova aba. Tem a classe `.credit`, então some no modo discreto.
-  - Só Relações de risco fica em **alerta**: borda e fundo coral e um ponto coral que pulsa (sem pulsar quando o sistema pede menos movimento). Quando abertos, coral sólido.
+  - Só Sinais de perigo fica em **alerta**: borda e fundo coral e um ponto coral que pulsa (sem pulsar quando o sistema pede menos movimento). Quando abertos, coral sólido.
 - Botões de ação (adicionar, gerar PDF, Salvar) ficam **à direita**, com ícone (+ para adicionar, documento com seta para relatório). Filtros ficam à esquerda. Nas janelas de cadastro: Excluir à esquerda, Cancelar e Salvar à direita.
 - Abaixo da grade, o resumo do módulo: título, número principal e caixas de resumo.
 - Quadro "Seus dados não saem deste celular" (`#priv`): fica **escondido**; só aparece, aberto, quando o navegador não consegue salvar (`canStore` falso), para mostrar o alerta `#storeWarn`. Removido da tela normal na 1.14, a pedido do autor.
@@ -129,7 +129,9 @@ Situação de cada mês, de `payStart` até o mês atual:
 
 ### 4.2 Agenda de Convivência (antes "Convívio")
 
-**Abas:** Registros · Agenda · Relatório · **Cuidados** (aba em destaque coral)
+**Abas:** **Convívio** · Relatório · **Cuidados** (aba em destaque coral). A aba Convívio reúne, de cima para baixo: o cartão **Regras da convivência** (regime + chamadas de vídeo ou telefone + outras regras), o cartão **Para confirmar**, o **calendário** (tocar num dia abre a janela "O que aconteceu em …?" com: ✓ a convivência aconteceu normalmente — só em dia previsto e ainda sem registro —, ⚠ teve problema na convivência, 📞 problema na chamada de vídeo ou telefone, 🤝 combinado ou troca de data, 🚨 ocorrência; a janela também lista o que já foi registrado no dia), o botão único **Registrar algo de hoje**, o atalho para Cuidados e o **Histórico de registros** recolhido (aberto quando ainda não há registros).
+
+**Chamadas de vídeo ou telefone** (nas Regras): não informado, livres, em dias e horários combinados (`callDays`, `callTime`) ou um mínimo por semana (`callMin`). Registra-se só o que deu errado. No app, o tipo de registro "contato" aparece como "Chamada".
 
 **Tipos de registro:**
 1. **Convívio:** situação (realizado no horário, com atraso, não realizado, trocado em comum acordo), busca e entrega previstas e reais, minutos de atraso (calculados quando possível) e quem atrasou; motivo do não realizado (outro genitor não compareceu, cancelado pelo outro, convívio impedido/criança não entregue, cancelado por mim, criança doente, desmarcado em comum acordo, outro), aviso prévio e com quantas horas; mala de convívio (completa, faltaram itens, voltou faltando).
@@ -164,7 +166,7 @@ Todos têm data, filho(s), observação (só fatos), `createdAt` e `updatedAt`.
 - Mala mínima de convívio (texto).
 - Cinco mensagens prontas, breves e neutras, com botão Copiar.
 
-### 4.3 Relações de risco
+### 4.3 Sinais de perigo
 
 **Abas:** Sinais · Episódios · **Proteção** (coral) · Relatório
 

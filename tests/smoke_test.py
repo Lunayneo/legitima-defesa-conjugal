@@ -95,16 +95,22 @@ async def main():
         assert await pg.locator('#cvPend [data-okp]').count() == pend - 1, 'confirmar com um toque não registrou'
         await pg.evaluate("document.getElementById('rgDet').open=true")
         await pg.select_option('#rgModel', 'todo')
-        await pg.click('#tabsConv [data-tab=cal]')
         n = await pg.evaluate("document.querySelectorAll('#cal .cd.prev, #cal .cd.pend, #cal .cd.ok, #cal .cd.atraso, #cal .cd.nao, #cal .cd.troca').length")
         assert n >= 8, f'todo fim de semana marcou poucos dias ({n})'
-        await pg.click('#tabsConv [data-tab=reg]')
         await pg.select_option('#rgModel', 'alt_dia')
+        await pg.click('#whatToday')
+        assert await pg.is_visible('#whatDlg'), 'a janela O que aconteceu não abriu'
+        await pg.click('#whatDlg [data-what=ocor]')
+        assert await pg.is_visible('#cvDlg') and await pg.is_visible('#fsOcor'), 'a opção Ocorrência não abriu o formulário certo'
+        await pg.click('#fCancel')
+        await pg.click('#cal [data-d]')
+        assert await pg.is_visible('#whatDlg'), 'tocar no dia não abriu a janela'
+        await pg.click('#whatClose')
         print('  ok confirmar com um toque e modelos de regime')
         await pg.click('#tabsConv [data-tab=res]')
         await save_download(pg, '#cvPdf', 'convivio.pdf')
 
-        print('Relações de risco')
+        print('Sinais de perigo')
         await pg.click('[data-mod=rel]')
         for k in ['l2', 'd2', 'p1', 'v3']:
             await pg.check(f'[data-mk={k}]')
