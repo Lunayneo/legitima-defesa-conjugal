@@ -1,0 +1,117 @@
+"""Teste de fumaça do app Legítima Defesa Conjugal.
+
+Requisitos:  pip install playwright  &&  python -m playwright install chromium
+Uso:         python tests/smoke_test.py
+Sobe um servidor local na pasta do projeto, abre o app num celular simulado
+(390 px), percorre os módulos com dados de exemplo, gera os PDFs, ativa o PIN,
+confere que os dados ficam criptografados e que o PIN errado é recusado.
+"""
+import asyncio, functools, http.server, os, sys, threading
+from playwright.async_api import async_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'test-output')
+PORT = 8765
+
+
+def serve():
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    handler = functools.partial(Quiet, directory=ROOT)
+    httpd = http.server.ThreadingHTTPServer(('127.0.0.1', PORT), handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd
+
+
+async def save_download(pg, selector, name):
+    async with pg.expect_download() as d:
+        await pg.click(selector)
+    dl = await d.value
+    path = os.path.join(OUT, name)
+    await dl.save_as(path)
+    assert os.path.getsize(path) > 1000, f'{name} vazio'
+    with open(path, 'rb') as f:
+        head = f.read(5)
+    if name.endswith('.pdf'):
+        assert head == b'%PDF-', f'{name} não é PDF'
+    print('  ok', name)
+
+
+async def main():
+    os.makedirs(OUT, exist_ok=True)
+    httpd = serve()
+    errors = []
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=os.environ.get('CHROME') or None)
+        ctx = await b.new_context(viewport={'width': 390, 'height': 844}, accept_downloads=True)
+        pg = await ctx.new_page()
+        pg.on('pageerror', lambda e: errors.append(str(e)))
+        await pg.goto(f'http://localhost:{PORT}/index.html')
+
+        print('Despesas e pensão')
+        await pg.click('#demo')
+        await pg.click('#tabsDesp [data-tab=div]')
+        await pg.fill('#pFixed', '1000'); await pg.dispatch_event('#pFixed', 'change')
+        await pg.fill('#pStart', '2026-08'); await pg.dispatch_event('#pStart', 'change')
+        await pg.click('#addPay'); await pg.fill('#pyDate', '2026-08-09'); await pg.fill('#pyRef', '2026-08')
+        await pg.click('#pyForm button[type=submit]')
+        await pg.click('#tabsDesp [data-tab=rel]')
+        await save_download(pg, '#pdfBtn', 'despesas.pdf')
+
+        print('Convívio')
+        await pg.click('[data-mod=conv]'); await pg.click('#cvDemo')
+        await pg.click('#tabsConv [data-tab=res]')
+        await save_download(pg, '#cvPdf', 'convivio.pdf')
+
+        print('Relações de risco')
+        await pg.click('[data-mod=rel]')
+        for k in ['l2', 'd2', 'p1', 'v3']:
+            await pg.check(f'[data-mk={k}]')
+        assert await pg.is_visible('#rRisk'), 'alerta de risco grave não apareceu'
+        await pg.click('#tabsRel [data-tab=epi]'); await pg.click('#rAdd')
+        await pg.fill('#rxDesc', 'Fato de teste.'); await pg.click('#rxForm button[type=submit]')
+        await pg.click('#tabsRel [data-tab=rel]')
+        await save_download(pg, '#rPdf', 'relacoes.pdf')
+
+        print('Patrimônio')
+        await pg.click('[data-mod=pat]'); await pg.click('#pDemo')
+        await pg.click('#tabsPat [data-tab=rel]')
+        await save_download(pg, '#paPdf', 'patrimonio.pdf')
+
+        print('Dossiê')
+        await pg.click('[data-mod=dos]')
+        await save_download(pg, '#dsPdf', 'dossie.pdf')
+
+        print('Segurança')
+        await pg.click('[data-mod=seg]')
+        await pg.fill('#pin1', '2468'); await pg.fill('#pin2', '2468'); await pg.click('#pinOn')
+        await pg.wait_for_timeout(1500)
+        keys = await pg.evaluate('Object.keys(localStorage)')
+        assert 'ldc.vault' in keys and 'ldc.despesasFilhos.v1' not in keys, f'dados não criptografados: {keys}'
+        await save_download(pg, '#sgSave', 'backup.json')
+        await pg.reload(); await pg.wait_for_timeout(500)
+        assert await pg.is_visible('#lockScr'), 'tela de PIN não apareceu'
+        await pg.fill('#lockPin', '1111'); await pg.click('#lockForm button'); await pg.wait_for_timeout(1500)
+        assert await pg.is_visible('#lockScr'), 'PIN errado abriu o app'
+        await pg.fill('#lockPin', '2468'); await pg.click('#lockForm button'); await pg.wait_for_timeout(1500)
+        assert await pg.is_hidden('#lockScr'), 'PIN certo não abriu o app'
+        print('  ok PIN e criptografia')
+
+        print('Larguras de tela')
+        for w in (320, 360, 412, 1024):
+            await pg.set_viewport_size({'width': w, 'height': 800})
+            for m in ['desp', 'conv', 'rel', 'pat', 'dos', 'seg']:
+                await pg.click(f'[data-mod={m}]')
+                sw = await pg.evaluate('document.documentElement.scrollWidth')
+                assert sw <= w, f'rolagem lateral em {w}px no módulo {m}'
+        print('  ok sem rolagem lateral')
+        await b.close()
+    httpd.shutdown()
+    if errors:
+        print('ERROS DE JAVASCRIPT:', *errors, sep='\n  ')
+        sys.exit(1)
+    print('Tudo certo.')
+
+
+asyncio.run(main())
