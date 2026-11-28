@@ -49,6 +49,15 @@ async def main():
         pg.on('pageerror', lambda e: errors.append(str(e)))
         await pg.goto(f'http://localhost:{PORT}/index.html')
 
+        print('Aviso de LGPD na primeira abertura')
+        await pg.wait_for_timeout(300)
+        assert await pg.is_visible('#lgpdDlg'), 'aviso de LGPD não apareceu na primeira abertura'
+        await pg.click('#lgpdClose')
+        assert await pg.is_hidden('#lgpdDlg'), 'aviso de LGPD não fechou'
+        await pg.reload(); await pg.wait_for_timeout(300)
+        assert await pg.is_hidden('#lgpdDlg'), 'aviso de LGPD apareceu de novo depois de Entendi'
+        print('  ok')
+
         print('Despesas e pensão')
         await pg.click('#demo')
         await pg.click('#tabsDesp [data-tab=div]')
@@ -83,7 +92,7 @@ async def main():
         await pg.click('[data-mod=dos]')
         await save_download(pg, '#dsPdf', 'dossie.pdf')
 
-        print('Segurança')
+        print('Configurações (PIN)')
         await pg.click('[data-mod=seg]')
         await pg.fill('#pin1', '2468'); await pg.fill('#pin2', '2468'); await pg.click('#pinOn')
         await pg.wait_for_timeout(1500)
@@ -101,11 +110,14 @@ async def main():
         print('Larguras de tela')
         for w in (320, 360, 412, 1024):
             await pg.set_viewport_size({'width': w, 'height': 800})
-            for m in ['desp', 'conv', 'rel', 'pat', 'dos', 'seg']:
-                await pg.click(f'[data-mod={m}]')
-                sw = await pg.evaluate('document.documentElement.scrollWidth')
-                assert sw <= w, f'rolagem lateral em {w}px no módulo {m}'
-        print('  ok sem rolagem lateral')
+            for z in ('1', '1.3'):
+                await pg.evaluate(f"fsZoom('{z}')")
+                for m in ['desp', 'conv', 'rel', 'pat', 'dos', 'seg']:
+                    await pg.click(f'[data-mod={m}]')
+                    sw = await pg.evaluate('document.documentElement.scrollWidth')
+                    assert sw <= w, f'rolagem lateral em {w}px no módulo {m} (texto {z})'
+            await pg.evaluate("fsZoom('1')")
+        print('  ok sem rolagem lateral (texto normal e muito grande)')
         await b.close()
     httpd.shutdown()
     if errors:

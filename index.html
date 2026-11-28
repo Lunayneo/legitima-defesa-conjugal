@@ -1015,7 +1015,8 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
 </dialog>
 <dialog id="lgpdDlg">
   <div style="padding:20px 18px">
-    <h2>Privacidade e LGPD</h2>
+    <h2 id="lgpdT">Privacidade e LGPD</h2>
+    <p class="note" id="lgpdFirstNote" hidden><b>Bem-vindo(a)!</b> Antes de começar, leia com calma como seus dados são tratados. Você pode rever este aviso quando quiser no botão <b>LGPD</b>, no topo.</p>
     <p class="note">Este app foi feito para que os seus dados fiquem só com você, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
     <h3>O que fica no seu aparelho</h3>
     <ul>
@@ -1040,6 +1041,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       <li><b>Apagar:</b> Configurações → Apagar tudo remove todos os dados deste aparelho.</li>
       <li><b>Levar com você:</b> Configurações → Salvar backup gera um arquivo com todos os seus registros.</li>
     </ul>
+    <p class="note" id="lgpdOkNote" hidden></p>
     <div class="row"><span class="sp"></span><button type="button" class="pri" id="lgpdClose">Entendi</button></div>
   </div>
 </dialog>
@@ -2083,7 +2085,7 @@ let fails=0,waitUntil=0;
 $('lockForm').addEventListener('submit',async ev=>{ev.preventDefault();
   if(Date.now()<waitUntil){$('lockMsg').textContent='Muitas tentativas. Aguarde alguns segundos.';$('lockMsg').hidden=false;return}
   const pin=$('lockPin').value;
-  try{const r=await openVault(JSON.parse(localStorage.getItem(VKEY)),pin);fails=0;vKey=r.key;vSalt=r.salt;locked=false;applyState(r.data);$('lockScr').hidden=true;$('lockPin').value='';applySec();renderAll()}
+  try{const r=await openVault(JSON.parse(localStorage.getItem(VKEY)),pin);fails=0;vKey=r.key;vSalt=r.salt;locked=false;applyState(r.data);$('lockScr').hidden=true;$('lockPin').value='';applySec();renderAll();lgpdFirst()}
   catch(e){fails++;$('lockPin').value='';if(fails>=5){waitUntil=Date.now()+30000;fails=0}$('lockMsg').textContent=Date.now()<waitUntil?'PIN incorreto. Aguarde 30 segundos para tentar de novo.':'PIN incorreto.';$('lockMsg').hidden=false}});
 $('lockForgot').onclick=async()=>{if(!await ask('Esqueceu o PIN?','Sem o PIN não é possível abrir os dados, nem por nós. Você pode restaurar um backup ou apagar tudo e começar de novo.','Apagar tudo e recomeçar'))return;wipeAll()};
 let hiddenAt=0;
@@ -2094,7 +2096,7 @@ function quickExit(){document.querySelectorAll('dialog[open]').forEach(d=>d.clos
 $('qx').onclick=quickExit;
 let escAt=0;document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;const n=Date.now();if(n-escAt<600&&$('disg').hidden)quickExit();escAt=n});
 $('disgTxt').oninput=()=>{try{localStorage.setItem('ldc.notas',$('disgTxt').value)}catch(e){}};
-const disgBack=()=>{$('disg').hidden=true;if(hasVault()&&!vKey)showLock();applySec()};
+const disgBack=()=>{$('disg').hidden=true;if(hasVault()&&!vKey)showLock();applySec();lgpdFirst()};
 $('disgT').ondblclick=disgBack;$('disgBack').onclick=disgBack;
 /* backup e apagar */
 async function backupSave(mid){let payload;if(vKey){await flushNow();payload={app:'ldc',v:3,vault:JSON.parse(localStorage.getItem(VKEY))}}else payload={app:'ldc',v:3,data:snap()};
@@ -2132,8 +2134,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.7';
+const APP_VERSION='1.8';
 const CHANGELOG=[
+  {v:'1.8',d:'2026-11-28',itens:['Na primeira vez que o app é aberto, aparece o aviso de privacidade (LGPD), que fica registrado ao tocar em Entendi.']},
   {v:'1.7',d:'2026-11-28',itens:['Tamanho do texto ajustável: botão AA no topo e em Configurações (Automático, Normal, Grande, Muito grande).','No modo Automático, o app acompanha o tamanho de letra escolhido nos ajustes do iPhone.']},
   {v:'1.6',d:'2026-11-28',itens:['Botão LGPD no topo e aviso de privacidade no fim da página: nada do que você digita sai do aparelho.','Nas primeiras vezes que a tela de anotações aparece, ela mostra como voltar.']},
   {v:'1.5',d:'2026-11-28',itens:['Botões de adicionar e de gerar relatório agora ficam à direita, com ícone e mais destaque.','Nas janelas de cadastro, Salvar fica à direita.','O módulo Segurança passa a se chamar Configurações, sem a cor de alerta.']},
@@ -2153,8 +2156,14 @@ $('shWa').onclick=()=>{window.open('https://wa.me/?text='+encodeURIComponent(sha
 $('shNative').onclick=async()=>{try{await navigator.share({title:'Legítima Defesa Conjugal',text:shareMsg().replace('\n'+APP_URL,''),url:APP_URL})}catch(e){}};
 $('shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareMsg());toast('Mensagem copiada.')}catch(e){toast('Não foi possível copiar. Selecione o texto e copie.')}};
 $('shClose').onclick=()=>$('shDlg').close();
-$('lgpdBtn').onclick=$('lgpdLink').onclick=()=>{const d=$('lgpdDlg');d.showModal();d.scrollTop=0};
-$('lgpdClose').onclick=()=>$('lgpdDlg').close();
+const lgpdOpen=first=>{const d=$('lgpdDlg');if(d.open)return;
+  $('lgpdT').textContent=first?'Antes de começar: sua privacidade':'Privacidade e LGPD';$('lgpdFirstNote').hidden=!first;
+  $('lgpdOkNote').hidden=!SECS.lgpdOk;if(SECS.lgpdOk)$('lgpdOkNote').textContent='Você confirmou a leitura deste aviso em '+dBR(SECS.lgpdOk)+'.';
+  d.showModal();d.scrollTop=0};
+/* Primeira abertura: mostra o aviso até a pessoa tocar em "Entendi". Não aparece por cima da tela do PIN nem das Notas. */
+const lgpdFirst=()=>{if(SECS.lgpdOk||locked||!$('lockScr').hidden||!$('disg').hidden)return;lgpdOpen(true)};
+$('lgpdBtn').onclick=$('lgpdLink').onclick=()=>lgpdOpen(false);
+$('lgpdClose').onclick=()=>{if(!SECS.lgpdOk){SECS.lgpdOk=new Date().toLocaleDateString('sv');secSave()}$('lgpdDlg').close()};
 /* ================= TAMANHO DO TEXTO ================= */
 const FS_NAMES={auto:'Automático','1':'Normal','1.15':'Grande','1.3':'Muito grande'};
 const fsShow=()=>{const f=SECS.fs||'auto';$('fsNow').textContent=FS_NAMES[f]||'Automático';document.querySelectorAll('input[name=fs]').forEach(r=>r.checked=r.value===f)};
@@ -2179,7 +2188,7 @@ $('lockBtn').onclick=()=>setMod('seg');
 cBind();bindPay();
 try{curMod=localStorage.getItem('ldc.mod')||'desp'}catch(e){}
 applySec();
-if(hasVault()){locked=true;S=blank();C=cBlank();showLock()}else setMod(curMod);
+if(hasVault()){locked=true;S=blank();C=cBlank();showLock()}else{setMod(curMod);lgpdFirst()}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 }
