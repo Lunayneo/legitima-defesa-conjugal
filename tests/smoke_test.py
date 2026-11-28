@@ -121,6 +121,16 @@ async def main():
         n1 = await pg.evaluate("JSON.parse(localStorage.getItem('ldc.convivio.v1')).recs.filter(r=>r.type==='ocor').length")
         assert n1 == n0 + 1, 'a ocorrência não foi salva'
         assert await pg.is_hidden('#cvDlg'), 'abriu uma segunda tela'
+        n0 = await pg.evaluate("JSON.parse(localStorage.getItem('ldc.convivio.v1')).recs.filter(r=>r.type==='conv').length")
+        await pg.click('#cal .cd.ok')
+        assert await pg.locator('#whatDlg [data-w=nao]').count() == 1 and await pg.locator('#whatDlg [data-w=cancel]').count() == 1, 'dia passado já registrado sem Não ocorreu / Cancelado'
+        await pg.click('#whatDlg [data-w=cancel]')
+        await pg.fill('#wAvisoH', '24')
+        await pg.click('#wSave')
+        rec = await pg.evaluate("JSON.parse(localStorage.getItem('ldc.convivio.v1')).recs.filter(r=>r.type==='conv')")
+        assert len(rec) == n0, 'corrigir criou registro duplicado'
+        assert any(r['status'] == 'nao' and r['aviso'] == 'sim' and r.get('updatedAt') for r in rec), 'cancelamento com aviso não foi gravado'
+        print('  ok cancelado com aviso em dia passado já registrado')
         await pg.click('#cal [data-d]')
         assert await pg.is_visible('#whatDlg'), 'tocar no dia não abriu a janela'
         await pg.click('#whatClose')
