@@ -103,17 +103,17 @@ dialog form{padding:20px 18px}
 .mods button{background:transparent;border:0;color:#d5ebe6;min-height:40px;font-size:14px;border-radius:9px;padding:0 8px}
 .mods button[aria-selected=true]{background:#fff;color:#10544b}
 .tag.s-ok{background:var(--brand2);color:light-dark(#10544b,#8fe0d2)}.tag.s-atraso{background:light-dark(#fbf0d6,#3a2e12);color:light-dark(#8a5a00,#f2c35b)}
-.tag.s-nao{background:var(--soft);color:var(--acc)}.tag.s-troca{background:light-dark(#e5ecfb,#1b2640);color:light-dark(#2c56b8,#9db8f5)}
+.tag.s-nao{background:var(--soft);color:var(--acc)}.tag.s-troca{background:light-dark(#efe8fa,#2a1f3d);color:light-dark(#5b33a3,#c7aef5)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}
 .cw{text-align:center;font-size:12px;color:var(--muted);padding:4px 0}
 .cd{position:relative;min-height:44px;padding:0;border-radius:10px;font:600 15px Inter,sans-serif;border:1.5px solid transparent;background:var(--bg)}
-.cd.ok{background:#10544b;color:#fff}.cd.atraso{background:#d39a1c;color:#1d1400}.cd.nao{background:var(--acc);color:#fff}.cd.troca{background:#3b6fd8;color:#fff}
-.cd.pend{border:2px dashed var(--acc);background:transparent}.cd.prev{border:2px solid light-dark(#9cc7bf,#2f6a60);background:transparent}
+.cd.ok{background:#10544b;color:#fff}.cd.atraso{background:#d39a1c;color:#1d1400}.cd.nao{background:var(--acc);color:#fff}.cd.troca{background:#7b4bc4;color:#fff}
+.cd.pend{border:2px dashed #3b6fd8;background:light-dark(#eef3fd,#151d2e)}.cd.prev{border:2px solid #3b6fd8;background:light-dark(#eef3fd,#151d2e)}
 .cd.sel{outline:3px solid var(--ink);outline-offset:1px}.cd.hoje{text-decoration:underline;text-underline-offset:3px}
 .cd i{position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:12px}
 .lg{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
-.lg.ok{background:#10544b}.lg.atraso{background:#d39a1c}.lg.nao{background:var(--acc)}.lg.troca{background:#3b6fd8}.lg.pend{border:2px dashed var(--acc)}.lg.prev{border:2px solid #9cc7bf}
+.lg.ok{background:#10544b}.lg.atraso{background:#d39a1c}.lg.nao{background:var(--acc)}.lg.troca{background:#7b4bc4}.lg.pend{border:2px dashed #3b6fd8}.lg.prev{border:2px solid #3b6fd8}
 .dows{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .dw{margin:0}.dw input{position:absolute;opacity:0;width:1px;height:1px}
 .dw span{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:44px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--bg);font-weight:600}
@@ -232,6 +232,14 @@ nav.tabs button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .whatopts button small{font-weight:400;font-size:13px;color:var(--muted)}
 .whatopts button.pri small{color:#d5ebe6}.whatopts button.dng small{color:inherit;opacity:.85}
 .hist summary{font:600 16px Outfit,Inter,sans-serif}
+.cd .ph,.lgp{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;color:#fff;background:#10544b;box-shadow:0 0 0 1.5px var(--card)}
+.cd .ph{position:absolute;left:2px;top:2px}.cd .ph svg,.lgp svg{width:10px;height:10px}
+.ph.ok,.lgp.ok{background:#1f9d6b}.ph.atraso,.lgp.atraso{background:#d39a1c;color:#1d1400}.ph.nao,.lgp.nao{background:var(--acc)}.ph.prev,.lgp.prev{background:#3b6fd8}
+.ph.pend,.lgp.pend{background:var(--card);color:#3b6fd8;border:1.5px dashed #3b6fd8}
+.lgp{margin-right:5px;vertical-align:-3px}
+.legend2{margin-top:12px;font-size:13px;color:var(--muted)}.legend2 b{display:block;color:var(--ink);font-size:13px;margin:8px 0 4px}.legend2 .legend{margin-top:0}
+.ctype{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:6px;padding:1px 6px;margin-right:4px;background:var(--brand2);color:light-dark(#10544b,#8fe0d2)}
+.ctype.c{background:light-dark(#e5ecfb,#1b2640);color:light-dark(#2c56b8,#9db8f5)}
 .brandrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1 1 auto}
 .fsbtn{flex:none;min-width:44px;min-height:44px;padding:0 10px!important;justify-content:center;font:700 16px Outfit,Inter,sans-serif!important}
 .fsbtn small{font-size:12px;margin-right:1px}
@@ -490,14 +498,14 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <div class="card">
       <div class="row"><button class="ghost" type="button" id="calPrev" aria-label="Mês anterior">‹</button><h3 id="calTitle" class="sp" style="text-align:center;margin:0"></h3><button class="ghost" type="button" id="calNext" aria-label="Próximo mês">›</button></div>
       <div class="cal" id="cal"></div>
-      <div class="legend"><span><i class="lg ok"></i>Realizado</span><span><i class="lg atraso"></i>Com atraso</span><span><i class="lg nao"></i>Não realizado</span><span><i class="lg troca"></i>Trocado</span><span><i class="lg pend"></i>Previsto sem registro</span><span><i class="lg prev"></i>Previsto</span></div>
+      <div class="legend2"><b>Convivência presencial (cor do dia)</b><div class="legend"><span><i class="lg ok"></i>Realizada</span><span><i class="lg atraso"></i>Com atraso</span><span><i class="lg nao"></i>Não realizada</span><span><i class="lg troca"></i>Trocada</span><span><i class="lg prev"></i>Prevista</span><span><i class="lg pend"></i>Aguardando confirmação</span></div><b>Chamada de vídeo ou telefone (telefone no canto)</b><div class="legend"><span><i class="lgp ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>Realizada</span><span><i class="lgp atraso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>Interrompida</span><span><i class="lgp nao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>Não atendida ou impedida</span><span><i class="lgp prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>Prevista</span><span><i class="lgp pend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>Prevista, sem registro</span></div><b>Outros</b><div class="legend"><span>• Combinado ou ocorrência no dia</span></div></div>
       <p class="note" style="margin:10px 0 0">Toque num dia para registrar o que aconteceu.</p>
       <div class="acts" style="margin-top:10px"><button class="pri add" type="button" id="whatToday"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar algo de hoje</button></div>
     </div>
     <button type="button" class="alertBar" data-goto="prat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.5"/></svg><span><b>Cuidados em situações de conflito</b><br>Ciúmes, discussões, descontrole emocional, violência, acusações falsas. Emergência: 190 · Mulher: 180 · Crianças: Disque 100</span></button>
     <details class="card hist" id="cvHist"><summary id="cvHistSum">Histórico de registros</summary>
       <select id="cvFilter" aria-label="Filtrar registros" style="width:auto;margin:10px 0 0">
-        <option value="">Todos os registros</option><option value="conv">Convivências</option><option value="contato">Chamadas</option><option value="comb">Combinados</option><option value="ocor">Ocorrências</option>
+        <option value="">Todos os registros</option><option value="conv">Convivência presencial</option><option value="contato">Chamadas de vídeo ou telefone</option><option value="comb">Combinados</option><option value="ocor">Ocorrências</option>
       </select>
       <div id="cvList"></div>
     </details>
@@ -920,9 +928,10 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <p class="note" id="whatPlan" style="margin-top:0"></p>
     <div id="whatRecs"></div>
     <div class="whatopts">
-      <button type="button" class="pri" data-what="ok">✓ A convivência aconteceu normalmente<small>Registra no horário previsto</small></button>
-      <button type="button" data-what="prob">⚠ Teve problema na convivência<small>Atraso, não veio buscar, não entregou, troca de data</small></button>
-      <button type="button" data-what="contato">📞 Problema na chamada de vídeo ou telefone<small>Não atendeu, foi impedida ou interrompida</small></button>
+      <button type="button" class="pri" data-what="ok">✓ Convivência presencial aconteceu normalmente<small>Registra no horário previsto</small></button>
+      <button type="button" data-what="prob">⚠ Problema na convivência presencial<small>Atraso, não veio buscar, não entregou, troca de data</small></button>
+      <button type="button" class="pri" data-what="callok">📞 Chamada de vídeo ou telefone aconteceu<small>Registra a chamada como realizada</small></button>
+      <button type="button" data-what="contato">📵 Problema na chamada de vídeo ou telefone<small>Não atendeu, foi impedida ou interrompida</small></button>
       <button type="button" data-what="comb">🤝 Combinado ou troca de data<small>Algo acertado com o outro genitor</small></button>
       <button type="button" class="dng" data-what="ocor">🚨 Ocorrência<small>Ofensa, ameaça, discussão na frente dos filhos…</small></button>
     </div>
@@ -1489,7 +1498,7 @@ const MOT={nao_comp:'Outro genitor não compareceu',canc_outro:'Cancelado pelo o
 const CST={ok:'Realizado',nao_atendeu:'Não atendido',negado:'Negado / impedido',interrompido:'Interrompido'};
 const BY={outro:'outro genitor',eu:'eu',crianca:'a criança'};
 const ITENS={ok:'mala completa',falta:'faltaram itens na ida',volta:'voltou com itens faltando'};
-const TYPE={conv:'Convívio',contato:'Chamada',comb:'Combinado',ocor:'Ocorrência'};
+const TYPE={conv:'Convivência presencial',contato:'Chamada de vídeo ou telefone',comb:'Combinado',ocor:'Ocorrência'};
 const OCAT={ofensa:'Ofensas ou xingamentos',ameaca:'Ameaça',violencia:'Agressão física',perseg:'Mensagens insistentes / perseguição',ciumes:'Ciúmes / perguntas sobre vida pessoal',alegacao:'Acusação ou alegação falsa',escala:'Discussão na frente dos filhos',descontrole:'Descontrole emocional (raiva, surto)',filhos:'Sinais ou mudanças nos filhos',outro:'Outra ocorrência'};
 const OSEV=['violencia','ameaca','perseg','descontrole'];
 const childLbl=id=>!id||id==='all'?'Todos os filhos':kidName(id);
@@ -1510,6 +1519,8 @@ function planned(from,to){
   return out;
 }
 const planOn=s=>planned(s,s)[0];
+/* Dias de chamada previstos pelas regras (só quando há dias combinados). */
+function plannedCalls(from,to){const R=C.regime,out=[];if(R.call!=='dias'||!(R.callDays||[]).length||!from||!to||from>to)return out;const d=pd(from),e=pd(to);let g=0;while(d<=e&&g++<3700){if(R.callDays.includes(d.getDay()))out.push(ymd(d));d.setDate(d.getDate()+1)}return out}
 const periodOn=s=>{const d=pd(s);d.setDate(d.getDate()-8);return planned(ymd(d),s).filter(p=>p.date<=s&&p.end>=s).pop()};
 const callTxt=R=>R.call==='livre'?'livres, a qualquer momento':R.call==='dias'?`${(R.callDays||[]).length?(R.callDays||[]).map(d=>DOW[d]).join(', '):'dias a combinar'}${R.callTime?' às '+R.callTime:''}`:R.call==='minimo'?`no mínimo ${R.callMin||'?'} por semana`:'';
 function rgSummary(){
@@ -1546,7 +1557,7 @@ function recDetail(r){
     if(r.itens)p.push(ITENS[r.itens]);
     if(r.quick)p.push('confirmado com um toque');
   }else if(r.type==='contato'){
-    p.push(`${r.cCanal||'Ligação'}${r.cTime?' às '+r.cTime:''}`);if(r.cDur)p.push(r.cDur+' min');p.push(CST[r.cStatus]||'');p.push('quem ligou: '+(BY[r.cBy]||''));
+    p.push(`${r.cCanal||'Ligação'}${r.cTime?' às '+r.cTime:''}`);if(r.quick)p.push('confirmada com um toque');if(r.cDur)p.push(r.cDur+' min');p.push(CST[r.cStatus]||'');p.push('quem ligou: '+(BY[r.cBy]||''));
   }else if(r.type==='ocor'){
     if(r.oTime)p.push('às '+r.oTime);if(r.oLocal)p.push(r.oLocal);if(r.oTest)p.push('testemunhas: '+r.oTest);if(r.oProva)p.push('provas: '+r.oProva);p.push(r.oBO==='sim'?'BO registrado'+(r.oBONum?' nº '+r.oBONum:''):'sem BO');
   }else{
@@ -1555,7 +1566,7 @@ function recDetail(r){
   return p.filter(Boolean).join(' · ');
 }
 const tagOf=r=>r.type==='conv'?`<span class="tag s-${h(r.status)}">${h(ST[r.status])}</span>`:r.type==='contato'?`<span class="tag ${r.cStatus==='ok'?'s-ok':'s-nao'}">${h(CST[r.cStatus])}</span>`:r.type==='ocor'?`<span class="tag ${OSEV.includes(r.oCat)?'s-nao':'s-atraso'}">${h(OCAT[r.oCat]||'')}</span>`:`<span class="tag">${r.mConf?'Confirmado':'Sem confirmação'}</span>`;
-const cRow=r=>`<div class="item" data-cid="${h(r.id)}" tabindex="0" role="button"><div class="d"><div><b>${h(dLong(r.date))}</b> · ${h(TYPE[r.type])} ${tagOf(r)}</div><div class="m">${h(childLbl(r.child))} · ${h(recDetail(r))}</div>${r.note?`<div class="m" style="color:var(--ink)">${h(r.note.length>140?r.note.slice(0,140)+'…':r.note)}</div>`:''}<div class="m">Registrado em ${h(stampBR(r.createdAt))}${r.updatedAt?' · editado em '+h(stampBR(r.updatedAt)):''}</div></div></div>`;
+const cRow=r=>`<div class="item" data-cid="${h(r.id)}" tabindex="0" role="button"><div class="d"><div><b>${h(dLong(r.date))}</b> ${r.type==='conv'?'<span class="ctype">Presencial</span>':r.type==='contato'?'<span class="ctype c">Chamada</span>':'· '+h(TYPE[r.type])} ${tagOf(r)}</div><div class="m">${h(childLbl(r.child))} · ${h(recDetail(r))}</div>${r.note?`<div class="m" style="color:var(--ink)">${h(r.note.length>140?r.note.slice(0,140)+'…':r.note)}</div>`:''}<div class="m">Registrado em ${h(stampBR(r.createdAt))}${r.updatedAt?' · editado em '+h(stampBR(r.updatedAt)):''}</div></div></div>`;
 const sortRecs=a=>[...a].sort((x,y)=>(y.date+(y.planFrom||y.cTime||y.mTime||'')).localeCompare(x.date+(x.planFrom||x.cTime||x.mTime||'')));
 
 let calM=new Date();calM.setDate(1);let calSel=today();
@@ -1581,13 +1592,14 @@ function cRender(){
 function renderCal(){
   const y=calM.getFullYear(),m=calM.getMonth(),T=today();
   $('calTitle').textContent=`${MES[m][0].toUpperCase()+MES[m].slice(1)} de ${y}`;
-  const first=ymd(new Date(y,m,1)),last=ymd(new Date(y,m+1,0)),pl=planned(ymd(new Date(y,m,-7)),last);
+  const first=ymd(new Date(y,m,1)),last=ymd(new Date(y,m+1,0)),pl=planned(ymd(new Date(y,m,-7)),last),pc=new Set(plannedCalls(first,last));
   let html=['D','S','T','Q','Q','S','S'].map(d=>`<span class="cw">${d}</span>`).join('');
   for(let i=0;i<new Date(y,m,1).getDay();i++)html+='<span></span>';
   for(let d=1;d<=new Date(y,m+1,0).getDate();d++){
-    const s=ymd(new Date(y,m,d)),pp=pl.filter(p=>p.date<=s&&p.end>=s).pop(),other=C.recs.some(r=>r.date===s&&r.type!=='conv');let cv=convOn(s);if(!cv.length&&pp)cv=convOn(pp.date);
+    const s=ymd(new Date(y,m,d)),pp=pl.filter(p=>p.date<=s&&p.end>=s).pop(),other=C.recs.some(r=>r.date===s&&(r.type==='comb'||r.type==='ocor'));let cv=convOn(s);if(!cv.length&&pp)cv=convOn(pp.date);
     let cls='';if(cv.length){const ss=cv.map(r=>r.status);cls=ss.includes('nao')?'nao':ss.includes('atraso')?'atraso':ss.includes('troca')?'troca':'ok'}else if(pp)cls=pp.date<=T?'pend':'prev';
-    html+=`<button type="button" class="cd ${cls}${s===calSel?' sel':''}${s===T?' hoje':''}" data-d="${s}" aria-label="${h(dLong(s))}">${d}${other?'<i></i>':''}</button>`;
+    const cr=C.recs.filter(r=>r.type==='contato'&&r.date===s),pcl=cr.length?(cr.some(r=>r.cStatus==='negado'||r.cStatus==='nao_atendeu')?'nao':cr.some(r=>r.cStatus==='interrompido')?'atraso':'ok'):pc.has(s)?(s>T?'prev':'pend'):'';
+    html+=`<button type="button" class="cd ${cls}${s===calSel?' sel':''}${s===T?' hoje':''}" data-d="${s}" aria-label="${h(dLong(s))}">${d}${pcl?`<b class="ph ${pcl}"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z\"/></svg></b>`:''}${other?'<i></i>':''}</button>`;
   }
   $('cal').innerHTML=html;
 }
@@ -1596,12 +1608,13 @@ function renderRes(){
   const st=cstats($('rsFrom').value,$('rsTo').value);
   const kv=(l,v,em)=>`<div class="kv"><span>${l}</span><b${em?' style="color:var(--acc)"':''}>${v}</b></div>`;
   const mots=Object.entries(st.mot).sort((a,b)=>b[1]-a[1]),mx=mots.length?mots[0][1]:1;
-  $('rsBody').innerHTML=kv('Convívios previstos pelo regime (até hoje)',st.prev)+kv('Realizados no horário',st.ok)+kv('Realizados com atraso',st.atraso)
+  const pcN=plannedCalls($('rsFrom').value,$('rsTo').value<T?$('rsTo').value:T).length;
+  $('rsBody').innerHTML='<h3 style="margin-top:6px">Convivência presencial</h3>'+kv('Previstas pelo regime (até hoje)',st.prev)+kv('Realizadas no horário',st.ok)+kv('Realizadas com atraso',st.atraso)
    +(st.nLateO?kv(`Atrasos do outro genitor (${st.nLateO})`,st.lateO+' min no total',1):'')+(st.nLateE?kv(`Meus atrasos (${st.nLateE})`,st.lateE+' min no total'):'')
-   +kv('Não realizados',st.nao,st.nao>0)+(st.semAviso?kv('Não realizados sem aviso prévio',st.semAviso,1):'')+kv('Trocados em comum acordo',st.troca)
+   +kv('Não realizadas',st.nao,st.nao>0)+(st.semAviso?kv('Não realizadas sem aviso prévio',st.semAviso,1):'')+kv('Trocadas em comum acordo',st.troca)
    +kv('Datas previstas sem registro',st.pend.length,st.pend.length>0)+(st.extra.length?kv('Convívios fora do regime (extras)',st.extra.length):'')
    +(st.itensFalta?kv('Problemas com a mala de convívio',st.itensFalta,1):'')
-   +kv('Chamadas: realizadas / não atendidas / impedidas',`${st.cOk} / ${st.cNa} / ${st.cNeg}`)+kv('Combinados registrados (confirmados por escrito)',`${st.comb} (${st.combConf})`)+kv('Ocorrências registradas (com BO)',`${st.ocor.length} (${st.ocor.filter(r=>r.oBO==='sim').length})`,st.ocor.length>0)
+   +'<h3 style="margin-top:14px">Chamadas de vídeo ou telefone</h3>'+(pcN?kv('Previstas pelas regras (até hoje)',pcN):'')+(callTxt(C.regime)?kv('Regra combinada',h(callTxt(C.regime))):'')+kv('Realizadas / não atendidas / impedidas ou interrompidas',`${st.cOk} / ${st.cNa} / ${st.cNeg}`)+'<h3 style="margin-top:14px">Combinados e ocorrências</h3>'+kv('Combinados registrados (confirmados por escrito)',`${st.comb} (${st.combConf})`)+kv('Ocorrências registradas (com BO)',`${st.ocor.length} (${st.ocor.filter(r=>r.oBO==='sim').length})`,st.ocor.length>0)
    +(mots.length?`<h3 style="margin-top:14px">Motivos dos não realizados</h3><div class="bars">${mots.map(([k,v])=>`<div class="b" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 2.5em"><span>${h(MOT[k]||k)}</span><span class="t"><i style="width:${(v/mx*100).toFixed(1)}%;background:var(--acc)"></i></span><span class="v">${v}</span></div>`).join('')}</div>`:'');
 }
 
@@ -1704,7 +1717,7 @@ function openWhat(d){
   $('whatPlan').textContent=p?`Previsto: ${p.kind.toLowerCase()}, de ${dLong(p.date)}${p.from?' às '+p.from:''} até ${dLong(p.end)}${p.to?' às '+p.to:''}.`:'Sem convivência prevista pelo regime neste dia.';
   const rs=sortRecs(C.recs.filter(r=>r.date===d||(p&&r.type==='conv'&&r.date===p.date)));
   $('whatRecs').innerHTML=rs.length?'<h3 style="margin:4px 0 0">Já registrado</h3>'+rs.map(cRow).join(''):'';
-  $('whatDlg').querySelector('[data-what=ok]').hidden=!(p&&!done&&p.date<=T);
+  $('whatDlg').querySelector('[data-what=ok]').hidden=!(p&&!done&&p.date<=T);$('whatDlg').querySelector('[data-what=callok]').hidden=!(C.regime.call&&d<=T&&!C.recs.some(r=>r.type==='contato'&&r.date===d));
   const dl=$('whatDlg');dl.showModal();dl.scrollTop=0;
 }
 $('goDia').onclick=()=>document.querySelector('#tabsConv [data-tab=dia]').click();
@@ -1715,6 +1728,7 @@ $('whatDlg').onclick=ev=>{
   const b=ev.target.closest('[data-what]');if(!b)return;const w=b.dataset.what,d=whatDate,p=periodOn(d);$('whatDlg').close();
   if(w==='ok'&&p){const r=okRec(p);C.recs.push(r);csave();cRender();toast('Confirmado: aconteceu normalmente',()=>{C.recs=C.recs.filter(x=>x.id!==r.id);csave();cRender()});return}
   if(w==='prob'){openRec(null,'conv',p?p.date:d);$('fStatus').value='atraso';fSync();return}
+  if(w==='callok'){const R=C.regime,r={id:uid()+Math.random().toString(36).slice(2,5),type:'contato',date:d,child:'all',cTime:R.call==='dias'?(R.callTime||''):'',cDur:'',cStatus:'ok',cBy:'outro',cCanal:'Videochamada',quick:1,note:'',createdAt:new Date().toISOString(),updatedAt:''};C.recs.push(r);csave();cRender();toast('Chamada registrada como realizada',()=>{C.recs=C.recs.filter(x=>x.id!==r.id);csave();cRender()});return}
   if(w==='contato'){openRec(null,'contato',d);$('fCStatus').value='nao_atendeu';return}
   openRec(null,w,d);
 };
@@ -1803,7 +1817,7 @@ function makeConvPDF(from,to){
     const r=it.r,det=recDetail(r),nl=r.note?wrapT('Obs.: '+r.note,W-2*M-110,9):[],dl=wrapT(det,W-2*M-110,9);
     need(18+dl.length*12+nl.length*12+12);
     T(M,y+11,dLong(r.date),10,true);
-    const lab=r.type==='conv'?'Convívio · '+ST[r.status]:r.type==='contato'?'Chamada · '+CST[r.cStatus]:r.type==='ocor'?'Ocorrência · '+(OCAT[r.oCat]||''):'Combinado';
+    const lab=r.type==='conv'?'Convivência presencial · '+ST[r.status]:r.type==='contato'?'Chamada · '+CST[r.cStatus]:r.type==='ocor'?'Ocorrência · '+(OCAT[r.oCat]||''):'Combinado';
     T(M+110,y+11,fit(lab,W-2*M-240,10,true),10,true,r.type==='conv'?SC[r.status]:(r.type==='contato'&&r.cStatus!=='ok')||r.type==='ocor'?ACC:INK);
     T(W-M,y+11,fit(childLbl(r.child),120,8.5),8.5,false,MUT,'r');y+=15;
     dl.forEach(l=>{T(M+110,y+9,l,9);y+=12});
@@ -2154,7 +2168,7 @@ wireTabs('tabsPat','m-pat','pa-');
 function timeline(from,to){
   const it=[],inR=d=>d&&d>=from&&d<=to,o=id=>$(id).checked;
   if(o('dsConv'))C.recs.filter(r=>inR(r.date)).forEach(r=>{
-    if(r.type==='conv'&&(r.status!=='ok'||o('dsConvOk')))it.push({d:r.date,t:r.planFrom||'',src:'Convivência',title:'Convívio · '+ST[r.status],c:r.status==='nao'?PC.ACC:r.status==='atraso'?PC.AMB:r.status==='troca'?PC.BLU:PC.TEAL,det:recDetail(r),note:r.note,at:r.createdAt});
+    if(r.type==='conv'&&(r.status!=='ok'||o('dsConvOk')))it.push({d:r.date,t:r.planFrom||'',src:'Convivência',title:'Convivência presencial · '+ST[r.status],c:r.status==='nao'?PC.ACC:r.status==='atraso'?PC.AMB:r.status==='troca'?PC.BLU:PC.TEAL,det:recDetail(r),note:r.note,at:r.createdAt});
     if(r.type==='contato'&&r.cStatus!=='ok')it.push({d:r.date,t:r.cTime||'',src:'Convivência',title:'Chamada · '+CST[r.cStatus],c:PC.ACC,det:recDetail(r),note:r.note,at:r.createdAt});
     if(r.type==='comb')it.push({d:r.date,t:r.mTime||'',src:'Convivência',title:'Combinado',c:PC.INK,det:recDetail(r),note:r.note,at:r.createdAt})});
   if(o('dsOcor'))C.recs.filter(r=>r.type==='ocor'&&inR(r.date)).forEach(r=>it.push({d:r.date,t:r.oTime||'',src:'Ocorrência',title:'Ocorrência · '+(OCAT[r.oCat]||''),c:PC.ACC,det:recDetail(r),note:r.note,at:r.createdAt}));
@@ -2303,8 +2317,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.19';
+const APP_VERSION='1.20';
 const CHANGELOG=[
+  {v:'1.20',d:'2026-11-28',itens:['Calendário com cores mais claras: a cor do dia mostra a convivência presencial (verde realizada, amarelo com atraso, vermelho não realizada, roxo trocada, azul prevista) e um telefone no canto mostra a chamada de vídeo ou telefone.','Agora dá para registrar com um toque que a chamada aconteceu.','O relatório separa convivência presencial e chamadas.']},
   {v:'1.19',d:'2026-11-28',itens:['Agenda de Convivência: a aba Convívio fica só com as regras da convivência, e o dia a dia (confirmar, calendário e histórico) vai para a nova aba Diário.']},
   {v:'1.18',d:'2026-11-28',itens:['Agenda de Convivência mais simples: as abas Registros e Agenda viraram uma só, Convívio.','Relações de risco passa a se chamar Sinais de perigo, com o ícone de uma mão (basta).','Toque num dia do calendário e diga o que aconteceu. Um único botão: Registrar algo de hoje.','Nas Regras da convivência, agora dá para informar como são as chamadas de vídeo ou telefone.','O histórico de registros fica recolhido no fim da aba.']},
   {v:'1.17',d:'2026-11-28',itens:['Na Agenda de Convivência, o primeiro passo agora é dizer como é o regime, no topo da aba Registros.','Novas opções de regime: Sem data certa e Ainda não há decisão judicial nem acordo.']},

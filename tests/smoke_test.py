@@ -104,6 +104,11 @@ async def main():
         await pg.select_option('#rgModel', 'alt_dia')
         await pg.click('#goDia')
         await pg.click('#whatToday')
+        await pg.click('#whatDlg [data-what=callok]')
+        ok = await pg.evaluate("JSON.parse(localStorage.getItem('ldc.convivio.v1')).recs.some(r=>r.type==='contato'&&r.cStatus==='ok'&&r.quick)")
+        assert ok, 'chamada realizada com um toque não foi registrada'
+        assert await pg.locator('#cal .ph').count() >= 1, 'o selo de chamada não apareceu no calendário'
+        await pg.click('#whatToday')
         assert await pg.is_visible('#whatDlg'), 'a janela O que aconteceu não abriu'
         await pg.click('#whatDlg [data-what=ocor]')
         assert await pg.is_visible('#cvDlg') and await pg.is_visible('#fsOcor'), 'a opção Ocorrência não abriu o formulário certo'
