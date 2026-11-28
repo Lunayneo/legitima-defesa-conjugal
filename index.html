@@ -198,6 +198,15 @@ body{padding-bottom:84px}
 .brand .app{font:700 17px/1.2 Outfit,Inter,sans-serif;opacity:1;letter-spacing:.01em}
 .brand .by{font-size:12.5px;opacity:.8}
 .topbtns{display:flex;gap:6px;flex-wrap:wrap}
+html[data-fsz=l] .topbtns{zoom:.92}html[data-fsz=xl] .topbtns{zoom:.82}html[data-fsz=xl] .mods{zoom:.92}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1 1 auto}
+.fsbtn{flex:none;min-width:44px;min-height:44px;padding:0 10px!important;justify-content:center;font:700 16px Outfit,Inter,sans-serif!important}
+.fsbtn small{font-size:12px;margin-right:1px}
+.fsopts{display:grid;gap:8px;margin:12px 0}
+.fsopt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:52px;cursor:pointer}
+.fsopt:has(input:checked){border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,transparent)}
+.fsopt input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--brand)}
+.fsopt span{display:flex;flex-direction:column}.fsopt small{color:var(--muted);font-size:13px}
 .lock.inst{background:#fff;color:#10544b;border-color:#fff;font-weight:700}
 footer.about{margin:8px 0 24px;padding:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.5}
 .ver{margin:-14px 0 calc(28px + env(safe-area-inset-bottom));padding:0 16px;text-align:center;color:var(--muted);font-size:13px}
@@ -207,12 +216,30 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
 .inststeps{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}.inststeps h3{font-size:16px;margin:0}.inststeps ol{margin:6px 0 0;padding-left:20px}.inststeps li{margin:4px 0}
 @media(max-width:420px){.brand .app{font-size:16px}.top{gap:8px}}
 </style>
+<script>
+/* Tamanho do texto: aplicado cedo para a tela não "pular". Lê só a preferência não sensível ldc.sec.fs. */
+(function(){
+  window.fsZoom=function(f){
+    var z=1;
+    if(f==='auto'||!f){
+      try{if(window.CSS&&CSS.supports&&CSS.supports('font','-apple-system-body')){
+        var e=document.createElement('span');e.style.cssText='font:-apple-system-body;position:absolute;visibility:hidden';
+        document.documentElement.appendChild(e);var px=parseFloat(getComputedStyle(e).fontSize)||17;e.remove();
+        z=Math.min(1.3,Math.max(1,px/17));
+      }}catch(x){}
+    } else z=+f||1;
+    document.documentElement.style.zoom=z;document.documentElement.dataset.fsz=z>1.2?'xl':z>1.05?'l':'';return z;
+  };
+  var f='auto';try{f=JSON.parse(localStorage.getItem('ldc.sec')||'{}').fs||'auto'}catch(x){}
+  fsZoom(f);
+})();
+</script>
 </head>
 <body>
 <header class="band">
   <div class="wrap">
     <div class="top">
-      <div class="brand"><span class="app">Legítima Defesa Conjugal</span><span class="by credit">por Lunay Costa, especialista em Direito</span></div>
+      <div class="brandrow"><div class="brand"><span class="app">Legítima Defesa Conjugal</span><span class="by credit">por Lunay Costa, especialista em Direito</span></div><button class="lock fsbtn" id="fsBtn" type="button" aria-label="Tamanho do texto"><small>A</small>A</button></div>
       <div class="topbtns">
       <button class="lock inst" id="instBtn" type="button">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/><path d="M11 18h2"/></svg>
@@ -711,6 +738,11 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
 <!-- ================= SEGURANÇA ================= -->
 <div id="m-seg" hidden>
   <div class="card" style="margin-top:12px">
+    <h2>Tamanho do texto</h2>
+    <p class="note">Agora: <b id="fsNow"></b>. Também dá para tocar no botão <b>AA</b>, no topo da tela, a qualquer momento.</p>
+    <div class="acts"><button type="button" class="pri" id="fsOpen2">Mudar o tamanho do texto</button></div>
+  </div>
+  <div class="card">
     <h2>Bloqueio com PIN</h2>
     <p class="note">Com o PIN ativo, todos os dados do app ficam <b>criptografados no aparelho</b> (AES-256). Sem o PIN ninguém consegue lê-los, nem você. Se esquecer o PIN, os dados não podem ser recuperados, só restaurados de um backup.</p>
     <div id="pinOff">
@@ -965,6 +997,20 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <div class="row" style="margin-bottom:6px"><button type="button" id="shNative" hidden>Outros apps</button><button type="button" id="shCopy">Copiar mensagem</button></div>
     <p class="note">Antes de enviar, pense se o celular de quem vai receber é visto por outra pessoa. Se for, prefira contar pessoalmente.</p>
     <div class="row"><button type="button" id="shClose">Fechar</button></div>
+  </div>
+</dialog>
+<dialog id="fsDlg">
+  <div style="padding:20px 18px">
+    <h2>Tamanho do texto</h2>
+    <p class="note">Escolha o que fica mais confortável para ler. Muda na hora e fica guardado neste aparelho.</p>
+    <div class="fsopts" role="radiogroup" aria-label="Tamanho do texto">
+      <label class="fsopt"><input type="radio" name="fs" value="auto"><span><b>Automático</b><small>Segue o tamanho de letra do celular</small></span></label>
+      <label class="fsopt"><input type="radio" name="fs" value="1"><span><b>Normal</b></span></label>
+      <label class="fsopt" style="font-size:1.15em"><input type="radio" name="fs" value="1.15"><span><b>Grande</b></span></label>
+      <label class="fsopt" style="font-size:1.3em"><input type="radio" name="fs" value="1.3"><span><b>Muito grande</b></span></label>
+    </div>
+    <p class="note"><b>No iPhone:</b> em Ajustes → Tela e Brilho → Tamanho do Texto, a letra muda em todos os apps. Com “Automático”, este app acompanha.<br>Em qualquer celular, também dá para afastar dois dedos na tela para ampliar.</p>
+    <div class="row"><span class="sp"></span><button type="button" class="pri" id="fsClose">Pronto</button></div>
   </div>
 </dialog>
 <dialog id="lgpdDlg">
@@ -2086,8 +2132,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.6';
+const APP_VERSION='1.7';
 const CHANGELOG=[
+  {v:'1.7',d:'2026-11-28',itens:['Tamanho do texto ajustável: botão AA no topo e em Configurações (Automático, Normal, Grande, Muito grande).','No modo Automático, o app acompanha o tamanho de letra escolhido nos ajustes do iPhone.']},
   {v:'1.6',d:'2026-11-28',itens:['Botão LGPD no topo e aviso de privacidade no fim da página: nada do que você digita sai do aparelho.','Nas primeiras vezes que a tela de anotações aparece, ela mostra como voltar.']},
   {v:'1.5',d:'2026-11-28',itens:['Botões de adicionar e de gerar relatório agora ficam à direita, com ícone e mais destaque.','Nas janelas de cadastro, Salvar fica à direita.','O módulo Segurança passa a se chamar Configurações, sem a cor de alerta.']},
   {v:'1.4',d:'2026-11-28',itens:['Nova mensagem do botão Compartilhar, para quem está se separando, já se separou ou vive uma relação difícil, com ou sem filhos.']},
@@ -2108,6 +2155,15 @@ $('shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareMsg()
 $('shClose').onclick=()=>$('shDlg').close();
 $('lgpdBtn').onclick=$('lgpdLink').onclick=()=>{const d=$('lgpdDlg');d.showModal();d.scrollTop=0};
 $('lgpdClose').onclick=()=>$('lgpdDlg').close();
+/* ================= TAMANHO DO TEXTO ================= */
+const FS_NAMES={auto:'Automático','1':'Normal','1.15':'Grande','1.3':'Muito grande'};
+const fsShow=()=>{const f=SECS.fs||'auto';$('fsNow').textContent=FS_NAMES[f]||'Automático';document.querySelectorAll('input[name=fs]').forEach(r=>r.checked=r.value===f)};
+const fsOpen=()=>{fsShow();const d=$('fsDlg');d.showModal();d.scrollTop=0};
+$('fsBtn').onclick=fsOpen;$('fsOpen2').onclick=fsOpen;$('fsClose').onclick=()=>$('fsDlg').close();
+document.querySelectorAll('input[name=fs]').forEach(r=>r.onchange=()=>{SECS.fs=r.value;secSave();fsZoom(r.value);fsShow()});
+fsShow();
+window.addEventListener('pageshow',()=>fsZoom(SECS.fs||'auto'));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(SECS.fs||'auto')==='auto')fsZoom('auto')});
 /* ================= TROCA DE MÓDULO ================= */
 const MODS=['desp','conv','rel','pat','dos','seg'];
 function setMod(m){

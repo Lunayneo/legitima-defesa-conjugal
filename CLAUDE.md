@@ -15,7 +15,7 @@ Leia `SPEC.md` antes de mudar qualquer coisa. Ele é a fonte da verdade sobre m�
 ## Arquitetura
 
 - Um único `index.html`, sem build. Mantenha assim, a menos que o autor peça outra coisa.
-- Todo o JS fica dentro de um bloco `{ ... }` no fim do `<body>`. Use `$()` para `getElementById`, `h()` para escapar **todo** texto do usuário antes de montar HTML, `fmt()` para moeda e `parse()` para ler valores.
+- Todo o JS fica dentro de um bloco `{ ... }` no fim do `<body>`. Exceção: o script curto do tamanho do texto (`fsZoom`) no `<head>`, que precisa rodar antes de desenhar a tela. Use `$()` para `getElementById`, `h()` para escapar **todo** texto do usuário antes de montar HTML, `fmt()` para moeda e `parse()` para ler valores.
 - PDFs: use `PDFDoc(label)` (cover, head, para, rows, entry, finish). Não adicione bibliotecas de PDF.
 - Abas internas: `wireTabs(navId, moduleId, prefix)`. Módulos: `setMod()` e a lista `MODS`.
 - Downloads: `offer(filename, data, msgId)` usa a API do Claude quando existe e cai para Blob + `<a download>`.
@@ -30,6 +30,6 @@ Leia `SPEC.md` antes de mudar qualquer coisa. Ele é a fonte da verdade sobre m�
 ## Qualidade
 
 - Rode `python tests/smoke_test.py` depois de cada mudança. Ele precisa terminar em "Tudo certo.".
-- Sem rolagem lateral em 320 px. Alvos de toque de 44 px. Inputs de 16 px.
+- Sem rolagem lateral em 320 px, também com o texto em Muito grande (`fsZoom('1.3')`). Alvos de toque de 44 px. Inputs de 16 px.
 - Ao mudar `sw.js` ou os arquivos do app, aumente `VERSION` em `sw.js` para os celulares atualizarem.
 - A cada mudança publicada, suba `APP_VERSION` no `index.html` e acrescente no topo de `CHANGELOG` o que mudou, em linguagem simples e sem citar o nome do app ou do autor (aparece no modo discreto).
