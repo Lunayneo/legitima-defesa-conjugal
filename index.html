@@ -206,6 +206,11 @@ html[data-fsz=l] .topbtns{zoom:.92}html[data-fsz=xl] .topbtns{zoom:.82}html[data
 :root:not([data-theme=light]) .lgpdhi>svg{color:light-dark(var(--brand),#7fd0c3)}
 .lgpdhi p{margin:0 0 8px;font-size:15px;line-height:1.4}
 .lgpdhi .acts{justify-content:flex-start}
+.fstop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:#fff;color:#10544b}
+.fstop>svg{flex:none}.fstop p{margin:0;flex:1 1 200px;font-size:16px;color:#13201d}
+.fstop .fsbtns{display:flex;gap:8px;margin-left:auto}
+.fstop .fsbtns button{min-height:44px;padding:0 14px}
+.fstop .fsbtns button:not(.pri){background:#fff;color:#10544b;border-color:#b9cfca}
 .brandrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1 1 auto}
 .fsbtn{flex:none;min-width:44px;min-height:44px;padding:0 10px!important;justify-content:center;font:700 16px Outfit,Inter,sans-serif!important}
 .fsbtn small{font-size:12px;margin-right:1px}
@@ -245,6 +250,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
 <body>
 <header class="band">
   <div class="wrap">
+    <div class="fstop" id="fsHi" hidden role="status"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 9 5l5 14M5.8 14h6.4"/><path d="M15 19l3-8 3 8M15.9 16.5h4.2"/></svg><p><b>Quer a letra maior?</b></p><div class="fsbtns"><button type="button" class="pri" id="fsHiYes">Aumentar</button><button type="button" id="fsHiNo">Não, obrigado</button></div></div>
     <div class="top">
       <div class="brandrow"><div class="brand"><span class="app">Legítima Defesa Conjugal</span><span class="by credit">por Lunay Costa, especialista em Direito</span></div><button class="lock fsbtn" id="fsBtn" type="button" aria-label="Tamanho do texto"><small>A</small>A</button></div>
       <div class="topbtns">
@@ -288,7 +294,6 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
 </header>
 
 <main class="wrap">
-  <div class="lgpdhi" id="fsHi" hidden role="status"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 9 5l5 14M5.8 14h6.4"/><path d="M15 19l3-8 3 8M15.9 16.5h4.2"/></svg><div><p><b>Quer a letra maior?</b> Você pode aumentar o texto do app agora ou depois, no botão <b>AA</b> do topo.</p><div class="acts"><button type="button" class="pri" id="fsHiYes">Aumentar a letra</button><button type="button" class="ghost" id="fsHiNo">Está bom assim</button></div></div></div>
   <div class="lgpdhi" id="lgpdHi" hidden role="status"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><p><b>Seus dados ficam só neste celular.</b> Nada é enviado para fora: nem nomes, nem números.</p><div class="acts"><button type="button" class="pri" id="lgpdHiOk">Entendi</button><button type="button" class="ghost" id="lgpdHiMore">Ler o aviso (LGPD)</button></div></div></div>
   <details class="priv" id="priv">
     <summary>
@@ -2143,8 +2148,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.11';
+const APP_VERSION='1.12';
 const CHANGELOG=[
+  {v:'1.12',d:'2026-11-28',itens:['A pergunta sobre aumentar a letra agora aparece no topo da tela.']},
   {v:'1.11',d:'2026-11-28',itens:['O app começa sempre com a letra no tamanho Normal e pergunta uma vez se você quer aumentar.']},
   {v:'1.10',d:'2026-11-28',itens:['Na primeira abertura, o aviso de privacidade agora é curto, no topo da tela, com o link para ler o aviso completo.']},
   {v:'1.9',d:'2026-11-28',itens:['O app instalado na tela inicial agora procura versão nova sempre que é aberto e mostra o botão Atualizar.']},
@@ -2174,8 +2180,8 @@ const lgpdOpen=()=>{const d=$('lgpdDlg');if(d.open)return;
 /* Primeira abertura: um aviso curto no topo (não bloqueia a tela) até a pessoa tocar em "Entendi". */
 const lgpdAck=()=>{if(!SECS.lgpdOk){SECS.lgpdOk=new Date().toLocaleDateString('sv');secSave()}lgpdFirst()};
 /* Depois do aviso de privacidade, pergunta uma vez se a pessoa quer a letra maior. */
-const fsAskShow=()=>!!SECS.lgpdOk&&!SECS.fsAsked;
-const lgpdFirst=()=>{$('lgpdHi').hidden=!!SECS.lgpdOk;$('fsHi').hidden=!fsAskShow();$('priv').hidden=(!SECS.lgpdOk||fsAskShow())&&canStore};
+const fsAskShow=()=>!SECS.fsAsked;
+const lgpdFirst=()=>{$('lgpdHi').hidden=!!SECS.lgpdOk;$('fsHi').hidden=!fsAskShow();$('priv').hidden=!SECS.lgpdOk&&canStore};
 const fsAskDone=()=>{SECS.fsAsked=1;secSave();lgpdFirst()};
 $('fsHiYes').onclick=()=>{fsAskDone();$('fsBtn').click()};$('fsHiNo').onclick=fsAskDone;
 $('lgpdBtn').onclick=$('lgpdLink').onclick=$('lgpdHiMore').onclick=()=>lgpdOpen();
