@@ -32,3 +32,4 @@ Leia `SPEC.md` antes de mudar qualquer coisa. Ele é a fonte da verdade sobre m�
 - Rode `python tests/smoke_test.py` depois de cada mudança. Ele precisa terminar em "Tudo certo.".
 - Sem rolagem lateral em 320 px. Alvos de toque de 44 px. Inputs de 16 px.
 - Ao mudar `sw.js` ou os arquivos do app, aumente `VERSION` em `sw.js` para os celulares atualizarem.
+- A cada mudança publicada, suba `APP_VERSION` no `index.html` e acrescente no topo de `CHANGELOG` o que mudou, em linguagem simples e sem citar o nome do app ou do autor (aparece no modo discreto).

@@ -53,7 +53,9 @@ Um aplicativo web (PWA) para celular que ajuda pais e mães em separação, guar
 
 ## 3. Navegação e layout
 
-- **Cabeçalho (faixa verde):** nome do app + "por Lunay Costa, especialista em Direito"; botões **Salvar no celular** e **Dados só neste aparelho** (leva a Segurança).
+- **Cabeçalho (faixa verde):** nome do app + "por Lunay Costa, especialista em Direito"; botões **Salvar no celular**, **Compartilhar** e **Dados só neste aparelho** (leva a Segurança).
+- **Compartilhar:** janela com a mensagem pronta e o link fixo `APP_URL`; botões "Enviar pelo WhatsApp" (`wa.me/?text=`), "Outros apps" (Web Share, quando existe) e "Copiar mensagem". Tem a classe `.credit`, então some no modo discreto. Avisa para pensar se o celular de quem recebe é visto por outra pessoa.
+- **Versão:** abaixo do rodapé, "Versão X · O que mudou" abre o histórico (`APP_VERSION` e `CHANGELOG` no JS). Fica visível também no modo discreto, por isso os textos do histórico não citam o nome do app nem do autor.
 - **Grade de módulos com ícones:** 3 colunas no celular, 6 no desktop. Todos sempre visíveis, sem rolagem lateral.
   - Despesas e pensão (carteira) · Convívio (calendário) · **Relações de risco** (triângulo) · Patrimônio (casa) · Dossiê (documento) · **Segurança** (escudo com cadeado)
   - Abaixo dos módulos, um botão em largura total **Livros de Lunay Costa na Amazon** (ícone de livro aberto) abre a coleção na Amazon em nova aba. Tem a classe `.credit`, então some no modo discreto.

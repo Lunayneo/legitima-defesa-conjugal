@@ -190,6 +190,9 @@ body{padding-bottom:84px}
 .topbtns{display:flex;gap:6px;flex-wrap:wrap}
 .lock.inst{background:#fff;color:#10544b;border-color:#fff;font-weight:700}
 footer.about{margin:8px 0 24px;padding:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.5}
+.ver{margin:-14px 0 calc(28px + env(safe-area-inset-bottom));padding:0 16px;text-align:center;color:var(--muted);font-size:13px}
+.ver button{background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;min-height:44px;padding:0 8px;cursor:pointer}
+.chlog{margin:0;padding:0;list-style:none}.chlog>li{padding:10px 0;border-top:1px solid var(--line)}.chlog>li:first-child{border-top:0}.chlog b{display:block;margin-bottom:2px}.chlog ul{margin:4px 0 0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.45}
 footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;font-size:13px}
 .inststeps{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}.inststeps h3{font-size:16px;margin:0}.inststeps ol{margin:6px 0 0;padding-left:20px}.inststeps li{margin:4px 0}
 @media(max-width:420px){.brand .app{font-size:16px}.top{gap:8px}}
@@ -204,6 +207,10 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       <button class="lock inst" id="instBtn" type="button">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/><path d="M11 18h2"/></svg>
         Salvar no celular
+      </button>
+      <button class="lock credit" id="shareBtn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        Compartilhar
       </button>
       <button class="lock" id="lockBtn" type="button" aria-controls="priv">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
@@ -740,6 +747,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <b>Legítima Defesa Conjugal</b> foi idealizado por <b>Lunay Costa</b>, especialista em Direito, autor dos livros <i>Onde Mulheres de Sucesso Caem</i> e <i>Onde Homens de Sucesso Caem</i>.
     <span>O app organiza registros e cuidados práticos e não substitui orientação jurídica individual.</span>
   </footer>
+  <p class="ver">Versão <span id="verN"></span> · <button type="button" id="verBtn">O que mudou</button></p>
 </main>
 
 <dialog id="dlg">
@@ -930,6 +938,25 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <p class="note"><b>Importante:</b> os dados ficam no navegador onde você usa o app. Se você já registrou coisas aqui, salve um backup antes (área Segurança) e restaure depois de abrir pelo ícone.</p>
     <div class="row" id="instDeskRow" hidden><button type="button" id="instDesk">Instalar no computador (app do Claude)</button></div>
     <div class="row"><button type="button" id="instClose">Fechar</button></div>
+  </div>
+</dialog>
+<dialog id="shDlg">
+  <div style="padding:20px 18px">
+    <h2>Compartilhar o app</h2>
+    <p class="note">Envie o link para alguém que possa precisar. O app é gratuito e os dados de cada pessoa ficam só no aparelho dela.</p>
+    <p class="note" style="background:var(--bg);border-radius:12px;padding:12px;white-space:pre-line;overflow-wrap:anywhere" id="shText"></p>
+    <div class="row" style="margin-bottom:6px"><button type="button" class="pri" id="shWa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/></svg>Enviar pelo WhatsApp</button></div>
+    <div class="row" style="margin-bottom:6px"><button type="button" id="shNative" hidden>Outros apps</button><button type="button" id="shCopy">Copiar mensagem</button></div>
+    <p class="note">Antes de enviar, pense se o celular de quem vai receber é visto por outra pessoa. Se for, prefira contar pessoalmente.</p>
+    <div class="row"><button type="button" id="shClose">Fechar</button></div>
+  </div>
+</dialog>
+<dialog id="verDlg">
+  <div style="padding:20px 18px">
+    <h2>O que mudou</h2>
+    <p class="note">Quando houver uma versão nova, o app se atualiza sozinho ao ser aberto com internet. Seus registros continuam guardados.</p>
+    <ol class="chlog" id="verList"></ol>
+    <div class="row"><button type="button" id="verClose">Fechar</button></div>
   </div>
 </dialog>
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button type="button" id="toastU" hidden>Desfazer</button></div>
@@ -2011,6 +2038,23 @@ $('instClose').onclick=()=>$('instDlg').close();
 $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);toast('Link copiado. Cole no navegador do celular.')}catch(e){toast('Não foi possível copiar. Selecione o link e copie.')}};
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
+/* ================= VERSÃO E COMPARTILHAR ================= */
+const APP_VERSION='1.2';
+const CHANGELOG=[
+  {v:'1.2',d:'2026-11-28',itens:['Botão Compartilhar, com envio pelo WhatsApp.','Número da versão e esta lista do que mudou, no fim da página.']},
+  {v:'1.1',d:'2026-11-28',itens:['Botão dos livros do autor, abaixo dos módulos.']},
+  {v:'1.0',d:'2026-11-28',itens:['Primeira versão publicada: despesas e pensão, convívio, relações de risco, patrimônio, dossiê e segurança.']}
+];
+const APP_URL='https://lunayneo.github.io/legitima-defesa-conjugal/';
+$('verN').textContent=APP_VERSION;
+$('verBtn').onclick=()=>{$('verList').innerHTML=CHANGELOG.map(c=>'<li><b>Versão '+h(c.v)+' · '+dBR(c.d)+'</b><ul>'+c.itens.map(i=>'<li>'+h(i)+'</li>').join('')+'</ul></li>').join('');$('verDlg').showModal()};
+$('verClose').onclick=()=>$('verDlg').close();
+const shareMsg=()=>'Conheça o app Legítima Defesa Conjugal: ajuda pais e mães em separação a registrar despesas dos filhos, pensão, convívio e cuidados, e a gerar PDFs para levar ao(à) advogado(a). É gratuito e os dados ficam só no seu celular.\n'+APP_URL;
+$('shareBtn').onclick=()=>{$('shText').textContent=shareMsg();$('shNative').hidden=!navigator.share;$('shDlg').showModal()};
+$('shWa').onclick=()=>{window.open('https://wa.me/?text='+encodeURIComponent(shareMsg()),'_blank','noopener')};
+$('shNative').onclick=async()=>{try{await navigator.share({title:'Legítima Defesa Conjugal',text:shareMsg().replace('\n'+APP_URL,''),url:APP_URL})}catch(e){}};
+$('shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareMsg());toast('Mensagem copiada.')}catch(e){toast('Não foi possível copiar. Selecione o texto e copie.')}};
+$('shClose').onclick=()=>$('shDlg').close();
 /* ================= TROCA DE MÓDULO ================= */
 const MODS=['desp','conv','rel','pat','dos','seg'];
 function setMod(m){
