@@ -135,7 +135,8 @@ async def main():
         await pg.click('#cal .cd.ok')
         await pg.click('#whatDlg [data-delrec]')
         await pg.click('#askOk'); await pg.wait_for_timeout(150)
-        await pg.click('#whatClose')
+        assert await pg.is_hidden('#whatDlg'), 'depois de apagar, a tela O que aconteceu continuou aberta'
+        assert await pg.is_visible('#cal'), 'depois de apagar, não voltou ao Diário'
         t1 = await pg.evaluate("JSON.parse(localStorage.getItem('ldc.convivio.v1')).recs.length")
         assert t1 == tot - 1, 'apagar um registro pelo dia não funcionou'
         await pg.evaluate("document.getElementById('cvHist').open=true")

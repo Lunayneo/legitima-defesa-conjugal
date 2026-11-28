@@ -1770,7 +1770,7 @@ $('goDia').onclick=()=>document.querySelector('#tabsConv [data-tab=dia]').click(
 $('whatDlg').onclick=async ev=>{
   const dr=ev.target.closest('[data-delrec]');if(dr){const i=C.recs.findIndex(x=>x.id===dr.dataset.delrec);if(i<0)return;const d=whatDate;$('whatDlg').close();
     if(!await ask('Apagar este registro?',`${TYPE[C.recs[i].type]} de ${dBR(C.recs[i].date)}. O registro sai do calendário, do histórico e dos relatórios.`,'Apagar')){openWhat(d);return}
-    const [r]=C.recs.splice(i,1);csave();cRender();openWhat(d);toast('Registro apagado',()=>{C.recs.splice(i,0,r);csave();cRender()});return}
+    const [r]=C.recs.splice(i,1);csave();cRender();toast('Registro apagado',()=>{C.recs.splice(i,0,r);csave();cRender()});return}
   const it=ev.target.closest('[data-cid]');if(it){const r=C.recs.find(x=>x.id===it.dataset.cid);$('whatDlg').close();if(r)openRec(r);return}
   const b=ev.target.closest('[data-w]');if(!b)return;wSel=b.dataset.w;
   $('wOpts').querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));wDetails(wSel);
@@ -2381,8 +2381,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.24';
+const APP_VERSION='1.25';
 const CHANGELOG=[
+  {v:'1.25',d:'2026-11-28',itens:['Depois de apagar um registro, o app volta direto para o Diário.']},
   {v:'1.24',d:'2026-11-28',itens:['Agora dá para apagar um registro direto pelo dia no calendário e limpar registros antigos no fim do Histórico (anteriores a uma data, ou todos).']},
   {v:'1.23',d:'2026-11-28',itens:['Em dias passados, dá para registrar “Não ocorreu (sem aviso)” ou “Cancelado (com aviso)”, inclusive corrigindo um dia já registrado.']},
   {v:'1.22',d:'2026-11-28',itens:['Nos dias combinados, o primeiro ícone agora é “Não ocorreu”, em cor de alerta, para a convivência presencial e para as chamadas.']},
