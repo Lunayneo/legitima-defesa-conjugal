@@ -131,6 +131,23 @@ async def main():
         assert len(rec) == n0, 'corrigir criou registro duplicado'
         assert any(r['status'] == 'nao' and r['aviso'] == 'sim' and r.get('updatedAt') for r in rec), 'cancelamento com aviso não foi gravado'
         print('  ok cancelado com aviso em dia passado já registrado')
+        tot = await pg.evaluate("JSON.parse(localStorage.getItem('ldc.convivio.v1')).recs.length")
+        await pg.click('#cal .cd.ok')
+        await pg.click('#whatDlg [data-delrec]')
+        await pg.click('#askOk'); await pg.wait_for_timeout(150)
+        await pg.click('#whatClose')
+        t1 = await pg.evaluate("JSON.parse(localStorage.getItem('ldc.convivio.v1')).recs.length")
+        assert t1 == tot - 1, 'apagar um registro pelo dia não funcionou'
+        await pg.evaluate("document.getElementById('cvHist').open=true")
+        await pg.fill('#cvClrDate', '2099-01-01')
+        await pg.click('#cvClrBefore')
+        await pg.click('#askOk'); await pg.wait_for_timeout(150)
+        t2 = await pg.evaluate("JSON.parse(localStorage.getItem('ldc.convivio.v1')).recs.length")
+        assert t2 == 0, 'limpar registros anteriores a uma data não funcionou'
+        await pg.click('#toastU')
+        t3 = await pg.evaluate("JSON.parse(localStorage.getItem('ldc.convivio.v1')).recs.length")
+        assert t3 == t1, 'desfazer a limpeza não devolveu os registros'
+        print('  ok apagar registro e limpar registros antigos')
         await pg.click('#cal [data-d]')
         assert await pg.is_visible('#whatDlg'), 'tocar no dia não abriu a janela'
         await pg.click('#whatClose')

@@ -515,6 +515,12 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
         <option value="">Todos os registros</option><option value="conv">Convivência presencial</option><option value="contato">Chamadas de vídeo ou telefone</option><option value="comb">Combinados</option><option value="ocor">Ocorrências</option>
       </select>
       <div id="cvList"></div>
+      <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">
+        <h3 style="margin:0 0 4px">Limpar registros</h3>
+        <p class="note" style="margin-top:0">Para tirar registros antigos ou de teste. As regras da convivência e os outros módulos não são apagados.</p>
+        <div class="row"><label style="margin:0;flex:1 1 160px">Apagar registros anteriores a<input type="date" id="cvClrDate"></label><button type="button" class="dng" id="cvClrBefore" style="align-self:flex-end">Apagar anteriores</button></div>
+        <div class="acts" style="margin-top:10px"><button type="button" class="dng" id="cvClrAll">Apagar todos os registros de convivência</button></div>
+      </div>
     </details>
     <p class="note">Registre só fatos: horários, o que foi dito, quem estava presente. Evite opiniões e adjetivos. Registros feitos no mesmo dia do fato têm mais credibilidade, e o app guarda quando cada um foi feito e editado.</p>
   </section>
@@ -1291,7 +1297,7 @@ function toast(msg,undo){$('toastT').textContent=msg;undoFn=undo;$('toastU').hid
 $('toastU').onclick=()=>{if(undoFn)undoFn();$('toast').hidden=true};
 
 /* ---------- confirm dialog ---------- */
-function ask(t,p,ok){$('askT').textContent=t;$('askP').textContent=p;$('askOk').textContent=ok||'Confirmar';const d=$('ask');d.returnValue='';d.showModal();return new Promise(r=>d.addEventListener('close',()=>r(d.returnValue==='ok'),{once:true}))}
+function ask(t,p,ok){$('askT').textContent=t;$('askP').textContent=p;$('askOk').textContent=ok||'Confirmar';const d=$('ask');d.returnValue='';d.showModal();return new Promise(r=>{let done=false;const fin=v=>{if(done)return;done=true;r(v)};$('askOk').onclick=()=>fin(true);d.querySelector('button[value=no]').onclick=()=>fin(false);d.addEventListener('close',()=>fin(d.returnValue==='ok'),{once:true})})}
 
 /* ---------- expense form ---------- */
 $('eCat').innerHTML=CATS.map(c=>`<option>${h(c)}</option>`).join('');
@@ -1724,7 +1730,7 @@ function openWhat(d){
   if(callPlan)pl.push(`Chamada de vídeo ou telefone prevista${R.callTime?' às '+R.callTime:''}.`);
   $('whatPlan').textContent=pl.length?pl.join(' '):'Nada previsto pelas regras neste dia.';
   const rs=sortRecs(C.recs.filter(r=>r.date===d||(p&&r.type==='conv'&&r.date===p.date)));
-  $('whatRecs').innerHTML=rs.length?'<h3 style="margin:4px 0 0">Já registrado (toque para editar)</h3>'+rs.map(cRow).join(''):'';
+  $('whatRecs').innerHTML=rs.length?'<h3 style="margin:4px 0 0">Já registrado (toque para editar)</h3>'+rs.map(r=>cRow(r)+`<div class="acts" style="margin:-4px 0 6px"><button type="button" class="ghost dng" style="border-color:transparent" data-delrec="${h(r.id)}">🗑 Apagar este registro</button></div>`).join(''):'';
   const pres=p?(p.date<=T?['nao','cancel','ok','atraso','troca']:['cancel','troca']):(d<=T?['extra']:[]);
   const callHoje=R.call==='dias'?callPlan:!!R.call,call=(callHoje&&!callDone&&d<=T)?['cnao','cok','cint']:[];
   const grp=(t,ks)=>ks.length?`<div class="wgrp">${t}</div><div class="wgrid">${ks.map(k=>`<button type="button" class="wt${['ocor','nao','cancel','cnao'].includes(k)?' ocor':''}" data-w="${k}" aria-pressed="false"><span class="wi" aria-hidden="true">${WOPT[k][0]}</span>${h(WOPT[k][1])}</button>`).join('')}</div>`:'';
@@ -1755,8 +1761,16 @@ function wDetails(k){
 }
 $('whatClose').onclick=()=>$('whatDlg').close();
 $('whatToday').onclick=()=>{calSel=today();renderCal();openWhat(calSel)};
+const cvClear=async(keep,titulo)=>{const old=C.recs.slice(),n=old.filter(r=>!keep(r)).length;if(!n){toast('Nenhum registro para apagar');return}
+  if(!await ask(titulo,`${n} ${n===1?'registro será apagado':'registros serão apagados'} do calendário, do histórico e dos relatórios. As regras da convivência continuam.`,'Apagar'))return;
+  C.recs=old.filter(keep);csave();cRender();toast(`${n} ${n===1?'registro apagado':'registros apagados'}`,()=>{C.recs=old;csave();cRender()})};
+$('cvClrBefore').onclick=()=>{const d=$('cvClrDate').value;if(!d){toast('Escolha a data primeiro');$('cvClrDate').focus();return}cvClear(r=>r.date>=d,'Apagar registros anteriores a '+dBR(d)+'?')};
+$('cvClrAll').onclick=()=>cvClear(()=>false,'Apagar todos os registros de convivência?');
 $('goDia').onclick=()=>document.querySelector('#tabsConv [data-tab=dia]').click();
-$('whatDlg').onclick=ev=>{
+$('whatDlg').onclick=async ev=>{
+  const dr=ev.target.closest('[data-delrec]');if(dr){const i=C.recs.findIndex(x=>x.id===dr.dataset.delrec);if(i<0)return;const d=whatDate;$('whatDlg').close();
+    if(!await ask('Apagar este registro?',`${TYPE[C.recs[i].type]} de ${dBR(C.recs[i].date)}. O registro sai do calendário, do histórico e dos relatórios.`,'Apagar')){openWhat(d);return}
+    const [r]=C.recs.splice(i,1);csave();cRender();openWhat(d);toast('Registro apagado',()=>{C.recs.splice(i,0,r);csave();cRender()});return}
   const it=ev.target.closest('[data-cid]');if(it){const r=C.recs.find(x=>x.id===it.dataset.cid);$('whatDlg').close();if(r)openRec(r);return}
   const b=ev.target.closest('[data-w]');if(!b)return;wSel=b.dataset.w;
   $('wOpts').querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));wDetails(wSel);
@@ -2367,8 +2381,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.23';
+const APP_VERSION='1.24';
 const CHANGELOG=[
+  {v:'1.24',d:'2026-11-28',itens:['Agora dá para apagar um registro direto pelo dia no calendário e limpar registros antigos no fim do Histórico (anteriores a uma data, ou todos).']},
   {v:'1.23',d:'2026-11-28',itens:['Em dias passados, dá para registrar “Não ocorreu (sem aviso)” ou “Cancelado (com aviso)”, inclusive corrigindo um dia já registrado.']},
   {v:'1.22',d:'2026-11-28',itens:['Nos dias combinados, o primeiro ícone agora é “Não ocorreu”, em cor de alerta, para a convivência presencial e para as chamadas.']},
   {v:'1.21',d:'2026-11-28',itens:['Registrar ficou mais simples: ao tocar num dia, escolha o que aconteceu pelos ícones e preencha só os detalhes daquele caso, na mesma tela.','As opções mudam conforme o que estava previsto para o dia.','O telefone das chamadas previstas agora é branco, mais fácil de ver.']},
