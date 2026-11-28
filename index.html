@@ -148,7 +148,13 @@ details.sc ul{margin:0 0 6px;padding-left:20px}details.sc li{margin:6px 0}
 .disgbox{max-width:680px;margin:0 auto;padding:28px 18px;display:flex;flex-direction:column;min-height:100vh;color:light-dark(#222,#eee)}
 .disgbox h1{font:600 30px/1.1 Georgia,serif;margin:0 0 14px;user-select:none;color:inherit}
 .disgbox textarea{flex:1;min-height:60vh;border:0;background:transparent;font:17px/1.7 Georgia,serif;padding:0;resize:none;color:inherit}
-.dlink{align-self:center;background:none;border:0;color:light-dark(#bbb,#555);font:13px Inter,sans-serif;min-height:36px}
+.dlink{align-self:center;background:none;border:0;color:light-dark(#8a8a8a,#8a8a8a);font:14px Inter,sans-serif;min-height:44px;padding:0 16px}
+.dhint{align-self:center;margin:6px 0 0;font:italic 14px/1.4 Georgia,serif;color:light-dark(#777,#999);text-align:center}
+.lgpdbtn{padding:6px 10px!important;font-weight:700!important;letter-spacing:.04em}
+.lgpdnote{margin:-14px 0 18px;padding:0 16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.45}
+.lgpdnote button{background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;min-height:44px;padding:0 6px;cursor:pointer}
+footer.about a{color:inherit;font-weight:600}
+#lgpdDlg ul{margin:6px 0 12px;padding-left:20px;line-height:1.5}#lgpdDlg li{margin-bottom:6px}#lgpdDlg h3{margin:16px 0 4px;font-size:16px}
 .mk{padding:6px 0;border-top:1px solid var(--line)}.mk:first-of-type{border-top:0}.mk .chk{margin:0;align-items:flex-start;min-height:36px}.mk .chk input{margin-top:2px}
 .mkx{margin:6px 0 0 32px}.mkx label{margin-bottom:6px}
 .esc .eb{display:grid;grid-template-columns:2.6em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:13px;margin:4px 0}
@@ -219,6 +225,10 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       <button class="lock" id="lockBtn" type="button" aria-controls="priv">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         Dados só neste aparelho
+      </button>
+      <button class="lock lgpdbtn" id="lgpdBtn" type="button" aria-label="Privacidade e LGPD">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        LGPD
       </button>
       </div>
     </div>
@@ -748,9 +758,10 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
 </div>
 
   <footer class="credit about">
-    <b>Legítima Defesa Conjugal</b> foi idealizado por <b>Lunay Costa</b>, especialista em Direito, autor dos livros <i>Onde Mulheres de Sucesso Caem</i> e <i>Onde Homens de Sucesso Caem</i>.
+    <b>Legítima Defesa Conjugal</b> foi idealizado por <b>Lunay Costa</b>, especialista em Direito, autor dos livros <i>Onde Mulheres de Sucesso Caem</i> e <i>Onde Homens de Sucesso Caem</i>, <a href="https://www.amazon.com.br/dp/B0H6T42QDC?binding=kindle_edition" target="_blank" rel="noopener noreferrer">à venda na Amazon</a> (veja o botão “Livros de Lunay Costa na Amazon”, na tela principal).
     <span>O app organiza registros e cuidados práticos e não substitui orientação jurídica individual.</span>
   </footer>
+  <p class="lgpdnote">Privacidade (LGPD): nenhum dado digitado aqui sai deste aparelho. Os PDFs e o backup são gerados e guardados no próprio aparelho. <button type="button" id="lgpdLink">Saiba mais</button></p>
   <p class="ver">Versão <span id="verN"></span> · <button type="button" id="verBtn">O que mudou</button></p>
 </main>
 
@@ -925,6 +936,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
   <div class="disgbox">
     <h1 id="disgT">Notas</h1>
     <textarea id="disgTxt" placeholder="Lista de compras, lembretes…"></textarea>
+    <p class="dhint" id="disgHint" hidden>Para voltar, toque em “voltar”, logo abaixo.</p>
     <button type="button" class="dlink" id="disgBack">voltar</button>
   </div>
 </div>
@@ -953,6 +965,36 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <div class="row" style="margin-bottom:6px"><button type="button" id="shNative" hidden>Outros apps</button><button type="button" id="shCopy">Copiar mensagem</button></div>
     <p class="note">Antes de enviar, pense se o celular de quem vai receber é visto por outra pessoa. Se for, prefira contar pessoalmente.</p>
     <div class="row"><button type="button" id="shClose">Fechar</button></div>
+  </div>
+</dialog>
+<dialog id="lgpdDlg">
+  <div style="padding:20px 18px">
+    <h2>Privacidade e LGPD</h2>
+    <p class="note">Este app foi feito para que os seus dados fiquem só com você, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+    <h3>O que fica no seu aparelho</h3>
+    <ul>
+      <li>Tudo o que você registra: nomes, datas, valores, telefones, descrições e anotações.</li>
+      <li>Os <b>PDFs</b> são montados no próprio aparelho e salvos onde você escolher. Eles só saem daqui se você mesmo(a) enviar.</li>
+      <li>O <b>backup</b> também é gerado no aparelho. Você decide onde guardar.</li>
+    </ul>
+    <h3>O que o app não faz</h3>
+    <ul>
+      <li>Não envia nenhum dado para servidor, nuvem, autor do app ou qualquer empresa.</li>
+      <li>Não tem cadastro, login, propaganda, estatísticas de uso nem rastreamento.</li>
+      <li>O autor do app não recebe, não vê e não guarda nenhum dado seu.</li>
+    </ul>
+    <h3>Para ser transparente</h3>
+    <ul>
+      <li>Como em qualquer site, ao abrir o app o navegador baixa os arquivos do app (GitHub) e as letras usadas no texto (Google Fonts). Esses serviços podem ver o endereço de internet do aparelho, mas <b>nunca</b> recebem o que você digita.</li>
+      <li>Os botões de Amazon e WhatsApp abrem esses serviços, que têm regras próprias de privacidade.</li>
+      <li>Quem tiver acesso ao seu celular desbloqueado pode abrir o app. Para proteger, ative o PIN em Configurações.</li>
+    </ul>
+    <h3>Seus direitos, na prática</h3>
+    <ul>
+      <li><b>Apagar:</b> Configurações → Apagar tudo remove todos os dados deste aparelho.</li>
+      <li><b>Levar com você:</b> Configurações → Salvar backup gera um arquivo com todos os seus registros.</li>
+    </ul>
+    <div class="row"><span class="sp"></span><button type="button" class="pri" id="lgpdClose">Entendi</button></div>
   </div>
 </dialog>
 <dialog id="verDlg">
@@ -2002,7 +2044,7 @@ let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();if(vKey&&SECS.auto===0)lockNow();else flushNow()}else if(vKey&&Date.now()-hiddenAt>SECS.auto*1000)lockNow()});
 window.addEventListener('pagehide',()=>{flushNow()});
 /* saída rápida */
-function quickExit(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());try{$('disgTxt').value=localStorage.getItem('ldc.notas')||''}catch(e){}$('disg').hidden=false;$('qx').hidden=true;window.scrollTo(0,0);if(vKey)lockNow()}
+function quickExit(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());try{$('disgTxt').value=localStorage.getItem('ldc.notas')||''}catch(e){}$('disg').hidden=false;$('qx').hidden=true;window.scrollTo(0,0);SECS.qxn=(SECS.qxn||0)+1;secSave();clearTimeout(window._dh);$('disgHint').hidden=SECS.qxn>3;if(SECS.qxn<=3)window._dh=setTimeout(()=>$('disgHint').hidden=true,10000);if(vKey)lockNow()}
 $('qx').onclick=quickExit;
 let escAt=0;document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;const n=Date.now();if(n-escAt<600&&$('disg').hidden)quickExit();escAt=n});
 $('disgTxt').oninput=()=>{try{localStorage.setItem('ldc.notas',$('disgTxt').value)}catch(e){}};
@@ -2044,8 +2086,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.5';
+const APP_VERSION='1.6';
 const CHANGELOG=[
+  {v:'1.6',d:'2026-11-28',itens:['Botão LGPD no topo e aviso de privacidade no fim da página: nada do que você digita sai do aparelho.','Nas primeiras vezes que a tela de anotações aparece, ela mostra como voltar.']},
   {v:'1.5',d:'2026-11-28',itens:['Botões de adicionar e de gerar relatório agora ficam à direita, com ícone e mais destaque.','Nas janelas de cadastro, Salvar fica à direita.','O módulo Segurança passa a se chamar Configurações, sem a cor de alerta.']},
   {v:'1.4',d:'2026-11-28',itens:['Nova mensagem do botão Compartilhar, para quem está se separando, já se separou ou vive uma relação difícil, com ou sem filhos.']},
   {v:'1.3',d:'2026-11-28',itens:['O botão vermelho agora se chama Esconder.']},
@@ -2063,6 +2106,8 @@ $('shWa').onclick=()=>{window.open('https://wa.me/?text='+encodeURIComponent(sha
 $('shNative').onclick=async()=>{try{await navigator.share({title:'Legítima Defesa Conjugal',text:shareMsg().replace('\n'+APP_URL,''),url:APP_URL})}catch(e){}};
 $('shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareMsg());toast('Mensagem copiada.')}catch(e){toast('Não foi possível copiar. Selecione o texto e copie.')}};
 $('shClose').onclick=()=>$('shDlg').close();
+$('lgpdBtn').onclick=$('lgpdLink').onclick=()=>{const d=$('lgpdDlg');d.showModal();d.scrollTop=0};
+$('lgpdClose').onclick=()=>$('lgpdDlg').close();
 /* ================= TROCA DE MÓDULO ================= */
 const MODS=['desp','conv','rel','pat','dos','seg'];
 function setMod(m){

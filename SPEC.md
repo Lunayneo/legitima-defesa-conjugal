@@ -63,6 +63,8 @@ Um aplicativo web (PWA) para celular que ajuda pais e mães em separação, guar
 - Botões de ação (adicionar, gerar PDF, Salvar) ficam **à direita**, com ícone (+ para adicionar, documento com seta para relatório). Filtros ficam à esquerda. Nas janelas de cadastro: Excluir à esquerda, Cancelar e Salvar à direita.
 - Abaixo da grade, o resumo do módulo: título, número principal e caixas de resumo.
 - Aviso de privacidade expansível: "Seus dados não saem deste celular".
+- **LGPD:** botão pequeno "LGPD" (escudo com check) no cabeçalho e linha "Privacidade (LGPD)… Saiba mais" acima da versão, no fim da página (visível também no modo discreto). Ambos abrem a janela "Privacidade e LGPD": o que fica no aparelho (inclusive PDFs e backup), o que o app não faz, transparência (GitHub e Google Fonts veem só o endereço de internet; Amazon e WhatsApp têm regras próprias) e direitos na prática (Apagar tudo, Salvar backup).
+- Rodapé do autor: informa que os livros estão à venda na Amazon (com link) e aponta o botão da tela principal.
 - Abas internas por módulo, fixas no topo ao rolar.
 - Botão vermelho fixo **Esconder** (saída rápida, ícone de olho riscado), no canto inferior esquerdo. Não se chama "Sair" porque não fecha o app: só o esconde.
 - Rodapé com o crédito do autor e o aviso de que o app não substitui orientação jurídica.
@@ -197,7 +199,7 @@ Uma prévia dos últimos 12 itens aparece na tela.
   - Tela de PIN: 5 erros → espera de 30 s.
   - "Esqueci o PIN": não há recuperação; só restaurar backup ou apagar tudo.
   - Trocar PIN (novo salt) e desativar PIN (pede o PIN atual e confirmação).
-- **Saída rápida (botão Esconder):** botão Esconder ou Esc duas vezes troca a tela por "Notas", uma tela comum de anotações com texto próprio guardado à parte. O link "voltar" ou duplo toque no título volta. Com PIN, o app volta bloqueado.
+- **Saída rápida (botão Esconder):** botão Esconder ou Esc duas vezes troca a tela por "Notas", uma tela comum de anotações com texto próprio guardado à parte. O link "voltar" ou duplo toque no título volta. Nas 3 primeiras vezes (`SECS.qxn`), aparece por 10 s a dica "Para voltar, toque em “voltar”, logo abaixo." Com PIN, o app volta bloqueado.
 - **Modo discreto:** nome "Organizador familiar", sem créditos, título da aba "Organizador". Mostra um aviso honesto de que o histórico do navegador ainda revela o uso.
 - **Backup:** arquivo JSON com todos os módulos; criptografado quando há PIN. Ao restaurar um backup criptografado num aparelho sem PIN, o PIN do backup passa a valer.
 - **Apagar tudo:** remove todas as chaves, inclusive o cofre e as notas.
