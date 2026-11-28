@@ -1,6 +1,6 @@
 // Service worker: funciona offline. Não guarda nem envia dados do usuário,
 // só os arquivos do próprio app (e as fontes, quando disponíveis).
-const VERSION = 'ldc-v9';
+const VERSION = 'ldc-v10';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 
@@ -22,7 +22,7 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin && !isFont) return;
   // Página: rede primeiro (para pegar atualizações), cache se estiver offline.
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put('index.html', copy)); return r; })
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put('index.html', copy)); return r; })
       .catch(() => caches.match('index.html')));
     return;
   }

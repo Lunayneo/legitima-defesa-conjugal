@@ -29,7 +29,7 @@ Um aplicativo web (PWA) para celular que ajuda pais e mães em separação, guar
 | Armazenamento | `localStorage`, uma chave por módulo, ou um cofre criptografado único quando há PIN |
 | PDF | Gerador próprio em JS (PDF 1.4, Helvetica/WinAnsiEncoding), sem bibliotecas |
 | Criptografia | WebCrypto: PBKDF2-SHA256 (250.000 iterações) → AES-GCM 256 |
-| Instalação | PWA: `manifest.webmanifest` + `sw.js` (offline, cache só dos arquivos do app) |
+| Instalação | PWA: `manifest.webmanifest` + `sw.js` (offline, cache só dos arquivos do app). A página vem sempre da rede com `cache: no-cache` (cache só sem internet). O app chama `registration.update()` ao voltar para a tela (`visibilitychange`, `pageshow`, `focus`) e, quando um service worker novo assume, mostra a barra "Há uma versão nova do app. Atualizar" (`#updBar`), escondida enquanto as Notas estão na tela |
 | Downloads | `claude.use('downloads')` quando roda dentro do Claude; fora dele, Blob + `<a download>` |
 | Idioma | Português do Brasil, datas `dd/mm/aaaa`, moeda `R$` (Intl pt-BR) |
 

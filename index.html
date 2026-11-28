@@ -199,6 +199,8 @@ body{padding-bottom:84px}
 .brand .by{font-size:12.5px;opacity:.8}
 .topbtns{display:flex;gap:6px;flex-wrap:wrap}
 html[data-fsz=l] .topbtns{zoom:.92}html[data-fsz=xl] .topbtns{zoom:.82}html[data-fsz=xl] .mods{zoom:.92}
+#updBar{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:80;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border:1.5px solid var(--brand);border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:560px;margin:0 auto}
+#updBar span{flex:1;font-size:15px;line-height:1.35}
 .brandrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1 1 auto}
 .fsbtn{flex:none;min-width:44px;min-height:44px;padding:0 10px!important;justify-content:center;font:700 16px Outfit,Inter,sans-serif!important}
 .fsbtn small{font-size:12px;margin-right:1px}
@@ -1053,6 +1055,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <div class="row"><button type="button" id="verClose">Fechar</button></div>
   </div>
 </dialog>
+<div id="updBar" hidden role="status"><span>Há uma versão nova do app.</span><button type="button" class="pri" id="updGo">Atualizar</button></div>
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button type="button" id="toastU" hidden>Desfazer</button></div>
 
 <script>
@@ -2092,11 +2095,11 @@ let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();if(vKey&&SECS.auto===0)lockNow();else flushNow()}else if(vKey&&Date.now()-hiddenAt>SECS.auto*1000)lockNow()});
 window.addEventListener('pagehide',()=>{flushNow()});
 /* saída rápida */
-function quickExit(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());try{$('disgTxt').value=localStorage.getItem('ldc.notas')||''}catch(e){}$('disg').hidden=false;$('qx').hidden=true;window.scrollTo(0,0);SECS.qxn=(SECS.qxn||0)+1;secSave();clearTimeout(window._dh);$('disgHint').hidden=SECS.qxn>3;if(SECS.qxn<=3)window._dh=setTimeout(()=>$('disgHint').hidden=true,10000);if(vKey)lockNow()}
+function quickExit(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());try{$('disgTxt').value=localStorage.getItem('ldc.notas')||''}catch(e){}$('disg').hidden=false;$('qx').hidden=true;$('updBar').hidden=true;window.scrollTo(0,0);SECS.qxn=(SECS.qxn||0)+1;secSave();clearTimeout(window._dh);$('disgHint').hidden=SECS.qxn>3;if(SECS.qxn<=3)window._dh=setTimeout(()=>$('disgHint').hidden=true,10000);if(vKey)lockNow()}
 $('qx').onclick=quickExit;
 let escAt=0;document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;const n=Date.now();if(n-escAt<600&&$('disg').hidden)quickExit();escAt=n});
 $('disgTxt').oninput=()=>{try{localStorage.setItem('ldc.notas',$('disgTxt').value)}catch(e){}};
-const disgBack=()=>{$('disg').hidden=true;if(hasVault()&&!vKey)showLock();applySec();lgpdFirst()};
+const disgBack=()=>{$('disg').hidden=true;if(hasVault()&&!vKey)showLock();applySec();lgpdFirst();window._updShowIfPending&&window._updShowIfPending()};
 $('disgT').ondblclick=disgBack;$('disgBack').onclick=disgBack;
 /* backup e apagar */
 async function backupSave(mid){let payload;if(vKey){await flushNow();payload={app:'ldc',v:3,vault:JSON.parse(localStorage.getItem(VKEY))}}else payload={app:'ldc',v:3,data:snap()};
@@ -2134,8 +2137,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.8';
+const APP_VERSION='1.9';
 const CHANGELOG=[
+  {v:'1.9',d:'2026-11-28',itens:['O app instalado na tela inicial agora procura versão nova sempre que é aberto e mostra o botão Atualizar.']},
   {v:'1.8',d:'2026-11-28',itens:['Na primeira vez que o app é aberto, aparece o aviso de privacidade (LGPD), que fica registrado ao tocar em Entendi.']},
   {v:'1.7',d:'2026-11-28',itens:['Tamanho do texto ajustável: botão AA no topo e em Configurações (Automático, Normal, Grande, Muito grande).','No modo Automático, o app acompanha o tamanho de letra escolhido nos ajustes do iPhone.']},
   {v:'1.6',d:'2026-11-28',itens:['Botão LGPD no topo e aviso de privacidade no fim da página: nada do que você digita sai do aparelho.','Nas primeiras vezes que a tela de anotações aparece, ela mostra como voltar.']},
@@ -2189,7 +2193,20 @@ cBind();bindPay();
 try{curMod=localStorage.getItem('ldc.mod')||'desp'}catch(e){}
 applySec();
 if(hasVault()){locked=true;S=blank();C=cBlank();showLock()}else{setMod(curMod);lgpdFirst()}
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* Atualização: no iPhone, o app da Tela de Início costuma voltar da memória sem recarregar.
+   Por isso, sempre que o app volta para a tela, ele pergunta ao servidor se há versão nova
+   e, se houver, mostra a barra "Atualizar" (não recarrega sozinho para não perder o que está sendo digitado). */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  const hadSW=!!navigator.serviceWorker.controller;let swReg=null,updPending=false;
+  const updShow=()=>{updPending=true;if($('disg').hidden)$('updBar').hidden=false};
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{swReg=r;if(r.waiting&&hadSW)updShow()}).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW)updShow()});
+  const updCheck=()=>{try{swReg&&swReg.update()}catch(e){}};
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});
+  window.addEventListener('pageshow',updCheck);window.addEventListener('focus',updCheck);
+  $('updGo').onclick=async()=>{try{await flushNow()}catch(e){}location.reload()};
+  window._updShowIfPending=()=>{if(updPending&&$('disg').hidden)$('updBar').hidden=false};
+}
 
 }
 </script>
