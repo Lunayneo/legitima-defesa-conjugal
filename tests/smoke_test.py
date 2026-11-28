@@ -85,17 +85,21 @@ async def main():
         await save_download(pg, '#gmPdf', 'gastos-mes-a-mes.pdf')
 
         print('Agenda de Convivência')
-        await pg.click('[data-mod=conv]'); await pg.click('#cvDemo')
+        await pg.click('[data-mod=conv]')
+        assert await pg.is_visible('#rgModel'), 'o primeiro passo (como é o regime) não apareceu aberto'
+        assert 'Primeiro passo' in await pg.inner_text('#rgSum'), 'o primeiro passo não está no topo'
+        await pg.click('#cvDemo')
         pend = await pg.locator('#cvPend [data-okp]').count()
         assert pend >= 1, 'não apareceu período para confirmar'
         await pg.click('#cvPend [data-okp]')
         assert await pg.locator('#cvPend [data-okp]').count() == pend - 1, 'confirmar com um toque não registrou'
-        await pg.click('#tabsConv [data-tab=cal]')
+        await pg.evaluate("document.getElementById('rgDet').open=true")
         await pg.select_option('#rgModel', 'todo')
+        await pg.click('#tabsConv [data-tab=cal]')
         n = await pg.evaluate("document.querySelectorAll('#cal .cd.prev, #cal .cd.pend, #cal .cd.ok, #cal .cd.atraso, #cal .cd.nao, #cal .cd.troca').length")
         assert n >= 8, f'todo fim de semana marcou poucos dias ({n})'
-        await pg.select_option('#rgModel', 'alt_dia')
         await pg.click('#tabsConv [data-tab=reg]')
+        await pg.select_option('#rgModel', 'alt_dia')
         print('  ok confirmar com um toque e modelos de regime')
         await pg.click('#tabsConv [data-tab=res]')
         await save_download(pg, '#cvPdf', 'convivio.pdf')

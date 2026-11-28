@@ -225,6 +225,7 @@ nav.tabs button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mods button.mod[data-n]::before{content:attr(data-n);position:absolute;top:5px;right:6px;min-width:20px;height:20px;border-radius:10px;background:#d39a1c;color:#1d1400;font:700 12px/20px Inter,sans-serif;text-align:center;padding:0 5px;box-sizing:border-box}
 .pend1{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 0;border-top:1px solid var(--line)}
 .pend1>div:first-child{flex:1 1 180px}.pend1 .acts{margin-left:auto}
+#rgCard.first{border:2px solid var(--brand)}#rgSum{font-size:16px}#rgSum small{display:block;font-weight:400;color:var(--muted);font-size:14px}
 .brandrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1 1 auto}
 .fsbtn{flex:none;min-width:44px;min-height:44px;padding:0 10px!important;justify-content:center;font:700 16px Outfit,Inter,sans-serif!important}
 .fsbtn small{font-size:12px;margin-right:1px}
@@ -447,35 +448,13 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
   </nav>
 
   <section class="panel" id="c-reg">
-    <div class="row" style="margin-bottom:12px">
-      <select id="cvFilter" aria-label="Filtrar registros" style="width:auto;margin:0">
-        <option value="">Todos os registros</option><option value="conv">Convívios</option><option value="contato">Contatos</option><option value="comb">Combinados</option><option value="ocor">Ocorrências</option>
-      </select>
-      <div class="acts push">
-      <button type="button" data-new="contato"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Contato</button>
-      <button type="button" data-new="comb"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Combinado</button>
-      <button type="button" data-new="ocor" class="dng"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ocorrência</button>
-      <button class="pri add" type="button" data-new="conv"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Convívio</button>
-      </div>
-    </div>
-    <button type="button" class="alertBar" data-goto="prat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.5"/></svg><span><b>Cuidados em situações de conflito</b><br>Ciúmes, discussões, descontrole emocional, violência, acusações falsas. Emergência: 190 · Mulher: 180 · Crianças: Disque 100</span></button>
-    <div class="card" id="cvPend" hidden></div>
-    <div class="card"><div id="cvList"></div></div>
-    <p class="note">Registre só fatos: horários, o que foi dito, quem estava presente. Evite opiniões e adjetivos. Registros feitos no mesmo dia do fato têm mais credibilidade, e o app guarda quando cada um foi feito e editado.</p>
-  </section>
-
-  <section class="panel" id="c-cal" hidden>
-    <div class="card">
-      <div class="row"><button class="ghost" type="button" id="calPrev" aria-label="Mês anterior">‹</button><h3 id="calTitle" class="sp" style="text-align:center;margin:0"></h3><button class="ghost" type="button" id="calNext" aria-label="Próximo mês">›</button></div>
-      <div class="cal" id="cal"></div>
-      <div class="legend"><span><i class="lg ok"></i>Realizado</span><span><i class="lg atraso"></i>Com atraso</span><span><i class="lg nao"></i>Não realizado</span><span><i class="lg troca"></i>Trocado</span><span><i class="lg pend"></i>Previsto sem registro</span><span><i class="lg prev"></i>Previsto</span></div>
-    </div>
-    <div class="card" id="calDay"></div>
-    <div class="card">
-      <h2>Regime combinado</h2>
-      <p class="note">Informe o que foi combinado ou decidido judicialmente. O app monta o calendário sozinho e, depois de cada período, pede só uma confirmação na aba Registros.</p>
-      <label>Os períodos de convivência são<select id="rgWith"><option value="outro">com o outro genitor</option><option value="eu">comigo</option></select></label>
-      <label>Como é o regime<select id="rgModel"><option value="alt">Fins de semana alternados</option><option value="todo">Todo fim de semana</option><option value="alt_dia">Fins de semana alternados + dia(s) na semana</option><option value="semanas">Semanas alternadas (7 dias com cada um)</option><option value="custom">Personalizado</option><option value="nenhum">Ainda não definido</option></select></label>
+    <div class="card" id="rgCard">
+      <details id="rgDet" class="sc">
+        <summary id="rgSum"></summary>
+        <p class="note" style="margin-top:0">Informe o que foi combinado ou decidido judicialmente. Com datas fixas, o app monta o calendário sozinho e, depois de cada período, pede só uma confirmação.</p>
+            <label>Os períodos de convivência são<select id="rgWith"><option value="outro">com o outro genitor</option><option value="eu">comigo</option></select></label>
+      <label><b>Como é o regime</b><select id="rgModel"><option value="">Escolha uma opção</option><option value="alt">Fins de semana alternados</option><option value="todo">Todo fim de semana</option><option value="alt_dia">Fins de semana alternados + dia(s) na semana</option><option value="semanas">Semanas alternadas (7 dias com cada um)</option><option value="livre">Sem data certa (combinado a cada vez)</option><option value="sem_dec">Ainda não há decisão judicial nem acordo</option><option value="custom">Personalizado</option></select></label>
+      <p class="note" id="rgNoPlan" hidden>Sem datas fixas, o app não monta o calendário sozinho. Registre cada convivência quando ela acontecer, pelo botão <b>+ Convívio</b>.</p>
       <label class="chk" id="rgAltWrap"><input type="checkbox" id="rgAlt"> Fins de semana alternados</label>
       <div class="g2" id="rgAltBox">
         <label><span id="rgStartLbl">Data de um fim de semana de convivência (dia da busca)</span><input type="date" id="rgAltStart"></label>
@@ -489,7 +468,33 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       <div class="g2"><label>Busca<input type="time" id="rgDayFrom"></label><label>Entrega<input type="time" id="rgDayTo"></label></div>
       </div>
       <label>Outras regras (férias, feriados, aniversários, Dia das Mães/Pais)<textarea id="rgOther" maxlength="600"></textarea></label>
+      </details>
     </div>
+    <div class="card" id="cvPend" hidden></div>
+    <div class="row" style="margin-bottom:12px">
+      <select id="cvFilter" aria-label="Filtrar registros" style="width:auto;margin:0">
+        <option value="">Todos os registros</option><option value="conv">Convívios</option><option value="contato">Contatos</option><option value="comb">Combinados</option><option value="ocor">Ocorrências</option>
+      </select>
+      <div class="acts push">
+      <button type="button" data-new="contato"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Contato</button>
+      <button type="button" data-new="comb"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Combinado</button>
+      <button type="button" data-new="ocor" class="dng"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ocorrência</button>
+      <button class="pri add" type="button" data-new="conv"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Convívio</button>
+      </div>
+    </div>
+    <button type="button" class="alertBar" data-goto="prat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.5"/></svg><span><b>Cuidados em situações de conflito</b><br>Ciúmes, discussões, descontrole emocional, violência, acusações falsas. Emergência: 190 · Mulher: 180 · Crianças: Disque 100</span></button>
+    <div class="card"><div id="cvList"></div></div>
+    <p class="note">Registre só fatos: horários, o que foi dito, quem estava presente. Evite opiniões e adjetivos. Registros feitos no mesmo dia do fato têm mais credibilidade, e o app guarda quando cada um foi feito e editado.</p>
+  </section>
+
+  <section class="panel" id="c-cal" hidden>
+    <div class="card">
+      <div class="row"><button class="ghost" type="button" id="calPrev" aria-label="Mês anterior">‹</button><h3 id="calTitle" class="sp" style="text-align:center;margin:0"></h3><button class="ghost" type="button" id="calNext" aria-label="Próximo mês">›</button></div>
+      <div class="cal" id="cal"></div>
+      <div class="legend"><span><i class="lg ok"></i>Realizado</span><span><i class="lg atraso"></i>Com atraso</span><span><i class="lg nao"></i>Não realizado</span><span><i class="lg troca"></i>Trocado</span><span><i class="lg pend"></i>Previsto sem registro</span><span><i class="lg prev"></i>Previsto</span></div>
+    </div>
+    <div class="card" id="calDay"></div>
+    <div class="card"><p class="note" style="margin:0">O calendário é montado pelo regime informado no primeiro passo da aba <b>Registros</b>.</p><div class="acts" style="margin-top:8px"><button type="button" id="rgEdit">Ver ou alterar o regime</button></div></div>
   </section>
 
   <section class="panel" id="c-res" hidden>
@@ -1467,8 +1472,8 @@ const OCAT={ofensa:'Ofensas ou xingamentos',ameaca:'Ameaça',violencia:'Agressã
 const OSEV=['violencia','ameaca','perseg','descontrole'];
 const childLbl=id=>!id||id==='all'?'Todos os filhos':kidName(id);
 
-const RMODEL={alt:'Fins de semana alternados',todo:'Todo fim de semana',alt_dia:'Fins de semana alternados + dia(s) na semana',semanas:'Semanas alternadas (7 dias com cada um)',custom:'Personalizado',nenhum:'Ainda não definido'};
-const rModel=R=>R.modelo||(R.alt&&R.days.length?'alt_dia':R.alt?'alt':R.days.length?'custom':R.altStart?'nenhum':'alt');
+const RMODEL={alt:'Fins de semana alternados',todo:'Todo fim de semana',alt_dia:'Fins de semana alternados + dia(s) na semana',semanas:'Semanas alternadas (7 dias com cada um)',livre:'Sem data certa (combinado a cada vez)',sem_dec:'Ainda não há decisão judicial nem acordo',custom:'Personalizado'};
+const rModel=R=>R.modelo==='nenhum'?'sem_dec':R.modelo||(R.alt&&R.days.length?'alt_dia':R.alt?'alt':R.days.length?'custom':'');
 /* Calcula os períodos previstos. Cada período tem início (date, dia da busca) e fim (end, dia da entrega). */
 function planned(from,to){
   const out=[],R=C.regime,md=rModel(R);if(!from||!to||from>to)return out;
@@ -1484,6 +1489,14 @@ function planned(from,to){
 }
 const planOn=s=>planned(s,s)[0];
 const periodOn=s=>{const d=pd(s);d.setDate(d.getDate()-8);return planned(ymd(d),s).filter(p=>p.date<=s&&p.end>=s).pop()};
+function rgSummary(){
+  const R=C.regime,md=rModel(R),card=$('rgCard');if(!card)return;
+  const ok=!!md;card.classList.toggle('first',!ok);
+  let det='';
+  if(['alt','todo','alt_dia','semanas'].includes(md)||(md==='custom'&&R.alt))det=R.altStart?(md==='semanas'?`começa ${DOW[pd(R.altStart).getDay()]} às ${R.altFrom||'—'}`:`busca ${DOW[pd(R.altStart).getDay()]} ${R.altFrom||''}, entrega ${DOW[+R.altToDow]} ${R.altTo||''}`):'falta informar a data de um período';
+  if((md==='alt_dia'||md==='custom')&&R.days.length)det+=(det?' · ':'')+'toda '+R.days.map(d=>DOW[d]).join(', ');
+  $('rgSum').innerHTML=ok?`<span>Regime: ${h(RMODEL[md])}<small>${h(det||'Toque para ver ou alterar')}</small></span>`:`<span>Primeiro passo: como é o regime de convivência?<small>Escolha uma opção abaixo.</small></span>`;
+}
 const perLabel=p=>p.end&&p.end!==p.date?`${dLong(p.date)} a ${dLong(p.end)}`:dLong(p.date);
 /* Períodos que já começaram e ainda não têm registro (últimos 60 dias). */
 const cPendList=()=>{const d=new Date();d.setDate(d.getDate()-60);return cstats(ymd(d),today()).pend};
@@ -1536,7 +1549,7 @@ function cRender(){
     +pend.map(p=>`<div class="pend1"><div><b>${h(perLabel(p))}</b><div class="note">${h(p.kind)}${p.from?' · busca '+h(p.from):''}${p.to?' · entrega '+h(p.to):''}</div></div><div class="acts"><button type="button" data-prob="${h(p.date)}">Teve problema</button><button type="button" class="pri" data-okp="${h(p.date)}">✓ Normal</button></div></div>`).join('');
   cBadge();
   const f=$('cvFilter').value,list=sortRecs(C.recs.filter(r=>!f||r.type===f));
-  $('cvList').innerHTML=list.length?list.map(cRow).join(''):`<div class="empty"><p>Nenhum registro ainda.</p><p>Comece pelo regime combinado, na aba Agenda. O app monta o calendário sozinho e depois só pede uma confirmação de cada período.</p><button type="button" class="ghost" id="cvDemo">Ver com dados de exemplo</button></div>`;
+  $('cvList').innerHTML=list.length?list.map(cRow).join(''):`<div class="empty"><p>Nenhum registro ainda.</p><p>Comece pelo primeiro passo, logo acima: como é o regime de convivência.</p><button type="button" class="ghost" id="cvDemo">Ver com dados de exemplo</button></div>`;
   if($('cvDemo'))$('cvDemo').onclick=cDemo;
   renderCal();renderRes();renderPrat();
 }
@@ -1603,19 +1616,20 @@ $('tpl').onclick=async ev=>{const b=ev.target.closest('[data-tpl]');if(!b)return
 $('rgDays').innerHTML=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map((d,i)=>`<label class="dw"><input type="checkbox" value="${i}"><span>${d}</span></label>`).join('');
 function cBind(){
   const R=C.regime;$('rgWith').value=R.with;$('rgAlt').checked=R.alt;$('rgAltStart').value=R.altStart;$('rgAltFrom').value=R.altFrom;$('rgAltToDow').value=R.altToDow;$('rgAltTo').value=R.altTo;
-  $('rgDayFrom').value=R.dayFrom;$('rgDayTo').value=R.dayTo;$('rgOther').value=R.other;$('rgModel').value=rModel(R);rgVis();
+  $('rgDayFrom').value=R.dayFrom;$('rgDayTo').value=R.dayTo;$('rgOther').value=R.other;$('rgModel').value=rModel(R);rgVis();rgSummary();if(!rModel(R))$('rgDet').open=true;
   $('rgDays').querySelectorAll('input').forEach(c=>c.checked=R.days.includes(+c.value));
 }
-const rgVis=()=>{const md=$('rgModel').value,wk=['alt','todo','alt_dia','semanas'].includes(md)||(md==='custom'&&$('rgAlt').checked);
+const rgVis=()=>{const md=$('rgModel').value,wk=['alt','todo','alt_dia','semanas'].includes(md)||(md==='custom'&&$('rgAlt').checked);$('rgNoPlan').hidden=!(md==='livre'||md==='sem_dec');
   $('rgAltWrap').hidden=md!=='custom';$('rgAltBox').hidden=!wk;$('rgDaysBox').hidden=!(md==='alt_dia'||md==='custom');$('rgToDowWrap').hidden=md==='semanas';
   $('rgStartLbl').textContent=md==='semanas'?'Dia em que começa uma semana de convivência':'Data de um fim de semana de convivência (dia da busca)'};
 const rgSave=()=>{const R=C.regime;R.with=$('rgWith').value;R.modelo=$('rgModel').value;R.alt=R.modelo==='custom'?$('rgAlt').checked:(R.modelo==='alt'||R.modelo==='alt_dia');R.altStart=$('rgAltStart').value;R.altFrom=$('rgAltFrom').value;R.altToDow=$('rgAltToDow').value;R.altTo=$('rgAltTo').value;
-  R.dayFrom=$('rgDayFrom').value;R.dayTo=$('rgDayTo').value;R.other=$('rgOther').value.trim();R.days=[...$('rgDays').querySelectorAll('input:checked')].map(c=>+c.value);rgVis();csave();cRender()};
+  R.dayFrom=$('rgDayFrom').value;R.dayTo=$('rgDayTo').value;R.other=$('rgOther').value.trim();R.days=[...$('rgDays').querySelectorAll('input:checked')].map(c=>+c.value);rgVis();rgSummary();csave();cRender()};
 ['rgWith','rgModel','rgAlt','rgAltStart','rgAltFrom','rgAltToDow','rgAltTo','rgDayFrom','rgDayTo','rgOther'].forEach(id=>$(id).addEventListener('change',rgSave));
 $('rgDays').onchange=rgSave;
 
 /* ---- calendário ---- */
 $('calPrev').onclick=()=>{calM.setMonth(calM.getMonth()-1);renderCal()};
+$('rgEdit').onclick=()=>{document.querySelector('#tabsConv [data-tab=reg]').click();$('rgDet').open=true;$('rgCard').scrollIntoView({behavior:'smooth',block:'start'})};
 $('calNext').onclick=()=>{calM.setMonth(calM.getMonth()+1);renderCal()};
 $('cal').onclick=ev=>{const b=ev.target.closest('[data-d]');if(!b)return;calSel=b.dataset.d;renderCal()};
 $('calDay').onclick=ev=>{const n=ev.target.closest('[data-newd]');if(n){const p=periodOn(calSel);openRec(null,n.dataset.newd,n.dataset.newd==='conv'&&p?p.date:calSel);return}cPick(ev)};
@@ -1715,7 +1729,7 @@ function makeConvPDF(from,to){
   if(S.children.length){T(M,y,'Filhos: '+S.children.map(k=>k.name+(k.birth?' ('+age(k.birth)+')':'')).join(', '),10,false,MUT);y+=16}
   head('Regime combinado');
   const Rg=C.regime,rl=[`Períodos de convívio ${Rg.with==='eu'?'com quem registra':'com o outro genitor'}${S.settings.nOther&&Rg.with!=='eu'?' ('+S.settings.nOther+')':''}.`];
-  const md=rModel(Rg);if(md!=='nenhum')rl.push('Modelo: '+RMODEL[md]+'.');
+  const md=rModel(Rg);if(md)rl.push('Modelo: '+RMODEL[md]+'.');
   if(Rg.altStart&&(['alt','todo','alt_dia','semanas'].includes(md)||(md==='custom'&&Rg.alt)))rl.push(md==='semanas'?`Semanas alternadas, a partir de ${dBR(Rg.altStart)}: começa ${DOW[pd(Rg.altStart).getDay()]} às ${Rg.altFrom||'—'} e termina no mesmo dia da semana seguinte às ${Rg.altTo||'—'}.`:`${md==='todo'?'Todos os fins de semana':'Fins de semana alternados'}, a partir de ${dBR(Rg.altStart)}: busca ${DOW[pd(Rg.altStart).getDay()]} às ${Rg.altFrom||'—'}, entrega ${DOW[+Rg.altToDow]} às ${Rg.altTo||'—'}.`);
   if(Rg.days.length&&(md==='alt_dia'||md==='custom'))rl.push(`Toda ${Rg.days.map(d=>DOW[d]).join(', ')}: das ${Rg.dayFrom||'—'} às ${Rg.dayTo||'—'}.`);
   if(Rg.other)rl.push('Outras regras: '+Rg.other);
@@ -2245,8 +2259,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.16';
+const APP_VERSION='1.17';
 const CHANGELOG=[
+  {v:'1.17',d:'2026-11-28',itens:['Na Agenda de Convivência, o primeiro passo agora é dizer como é o regime, no topo da aba Registros.','Novas opções de regime: Sem data certa e Ainda não há decisão judicial nem acordo.']},
   {v:'1.16',d:'2026-11-28',itens:['O módulo Convívio passa a se chamar Agenda de Convivência.','Modelos prontos de regime: fins de semana alternados, todo fim de semana, alternados com dia na semana, semanas alternadas ou personalizado.','O calendário marca o período inteiro, de sexta a domingo.','Depois de cada período, basta confirmar com um toque, ou tocar em Todos aconteceram normalmente.']},
   {v:'1.15',d:'2026-11-28',itens:['O módulo passa a se chamar Gastos dos filhos.','Nova aba Do mês: lance os gastos ocasionais e veja quanto foi gasto em cada mês, com gráfico dos últimos 12 meses e média mensal.','Novo PDF mês a mês na aba Relatório, para levar ao(à) advogado(a).','Novas categorias: Mesada, Celular e internet, Festas e passeios.']},
   {v:'1.14',d:'2026-11-28',itens:['Removido o quadro “Seus dados não saem deste celular” abaixo do resumo. Ele só aparece se o navegador não conseguir salvar os dados.']},
