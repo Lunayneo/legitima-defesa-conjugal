@@ -54,6 +54,10 @@ section.panel[hidden]{display:none}
 h2{font-size:22px;margin-bottom:10px}h3{font-size:17px;margin-bottom:8px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .sp{flex:1}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.row .push{margin-left:auto}
+button .bi{vertical-align:-4px;margin:0 6px 0 -2px;flex:none}
+.pri.add,.pri.rep{box-shadow:0 3px 10px rgba(16,84,75,.3);padding:0 18px}
 button,.btn{font:600 15px Inter,sans-serif;border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .pri{background:var(--brand);border-color:var(--brand);color:#fff}
 .dng{color:var(--acc);border-color:var(--acc);background:transparent}
@@ -218,7 +222,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       </button>
       </div>
     </div>
-    <nav class="mods" aria-label="Módulos"><button type="button" class="mod" data-mod="desp" aria-selected="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg><span>Despesas e pensão</span></button><button type="button" class="mod" data-mod="conv" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg><span>Convívio</span></button><button type="button" class="mod alerta" data-mod="rel" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/></svg><span>Relações de risco</span></button><button type="button" class="mod" data-mod="pat" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Patrimônio</span></button><button type="button" class="mod" data-mod="dos" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/></svg><span>Dossiê</span></button><button type="button" class="mod alerta" data-mod="seg" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11"/></svg><span>Segurança</span></button><a class="livros credit" href="https://www.amazon.com.br/dp/B0H6T42QDC?binding=kindle_edition" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg><span>Livros de Lunay Costa na Amazon</span></a></nav>
+    <nav class="mods" aria-label="Módulos"><button type="button" class="mod" data-mod="desp" aria-selected="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg><span>Despesas e pensão</span></button><button type="button" class="mod" data-mod="conv" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg><span>Convívio</span></button><button type="button" class="mod alerta" data-mod="rel" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/></svg><span>Relações de risco</span></button><button type="button" class="mod" data-mod="pat" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Patrimônio</span></button><button type="button" class="mod" data-mod="dos" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/></svg><span>Dossiê</span></button><button type="button" class="mod" data-mod="seg" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Configurações</span></button><a class="livros credit" href="https://www.amazon.com.br/dp/B0H6T42QDC?binding=kindle_edition" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg><span>Livros de Lunay Costa na Amazon</span></a></nav>
     <div id="h-desp">
     <h1>Despesas dos filhos</h1>
     <div class="big">
@@ -235,7 +239,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <div id="h-rel" hidden><h1>Relações de risco</h1><div class="big"><div><div class="num" id="rBig">0</div><div class="lbl" id="rBigLbl"></div></div></div><div class="chips" id="rChips"></div></div>
     <div id="h-pat" hidden><h1>Patrimônio e finanças</h1><div class="big"><div><div class="num" id="pBig">0</div><div class="lbl" id="pBigLbl"></div></div></div><div class="chips" id="pChips"></div></div>
     <div id="h-dos" hidden><h1>Dossiê</h1><div class="big"><div><div class="num" id="dBig">0</div><div class="lbl" id="dBigLbl"></div></div></div><div class="chips" id="dChips"></div></div>
-    <div id="h-seg" hidden><h1>Segurança e privacidade</h1><div class="big"><div><div class="num" id="sBig"></div><div class="lbl" id="sBigLbl"></div></div></div><div class="chips" id="sChips"></div></div>
+    <div id="h-seg" hidden><h1>Configurações e privacidade</h1><div class="big"><div><div class="num" id="sBig"></div><div class="lbl" id="sBigLbl"></div></div></div><div class="chips" id="sChips"></div></div>
   </div>
 </header>
 
@@ -261,10 +265,9 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
 
   <section class="panel" id="p-desp">
     <div class="row" style="margin-bottom:12px">
-      <button class="pri" id="addExp" type="button">+ Nova despesa</button>
-      <span class="sp"></span>
       <select id="fChild" aria-label="Filtrar por filho" style="width:auto;margin:0"></select>
       <select id="fCat" aria-label="Filtrar por categoria" style="width:auto;margin:0"></select>
+      <button class="pri add push" id="addExp" type="button"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova despesa</button>
     </div>
     <div class="card" id="catCard"><h3>Por categoria (valor mensal)</h3><div class="bars" id="bars"></div></div>
     <div class="card"><div id="list"></div></div>
@@ -278,7 +281,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       <form id="kidForm" class="g2" style="margin-top:12px">
         <label>Nome<input id="kName" required maxlength="60" autocomplete="off"></label>
         <label>Data de nascimento<input id="kBirth" type="date"></label>
-        <div class="row"><button class="pri" type="submit" id="kSubmit">Adicionar filho</button><button type="button" id="kCancel" hidden>Cancelar</button></div>
+        <div class="acts"><button type="button" id="kCancel" hidden>Cancelar</button><button class="pri add" type="submit" id="kSubmit"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Adicionar filho</button></div>
       </form>
     </div>
     <div class="card">
@@ -308,7 +311,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
         <label>Vencimento (dia do mês)<input id="pDue" type="number" min="1" max="31" inputmode="numeric"></label>
         <label>Vale desde (mês)<input id="pStart" type="month"></label>
       </div>
-      <div class="row" style="margin-bottom:8px"><button class="pri" type="button" id="addPay">+ Pagamento recebido</button></div>
+      <div class="acts" style="margin-bottom:8px"><button class="pri add" type="button" id="addPay"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Pagamento recebido</button></div>
       <div id="payRes"></div>
     </div>
     <div class="card">
@@ -331,7 +334,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       <label class="chk"><input type="checkbox" id="incList" checked> Incluir a lista detalhada de despesas</label>
       <label class="chk"><input type="checkbox" id="incDiv" checked> Incluir a contribuição do outro genitor e a pensão recebida</label>
       <label class="chk"><input type="checkbox" id="incNotes"> Incluir as observações de cada despesa</label>
-      <div class="row"><button class="pri" id="pdfBtn" type="button">Gerar PDF</button></div>
+      <div class="acts"><button class="pri rep" type="button" id="pdfBtn"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M12.5 11v6M9.5 14.5l3 3 3-3"/></svg>Gerar PDF</button></div>
       <p class="note warn" id="dlMsg" hidden></p>
     </div>
     <div class="card">
@@ -355,14 +358,15 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
 
   <section class="panel" id="c-reg">
     <div class="row" style="margin-bottom:12px">
-      <button class="pri" type="button" data-new="conv">+ Convívio</button>
-      <button type="button" data-new="contato">+ Contato</button>
-      <button type="button" data-new="comb">+ Combinado</button>
-      <button type="button" data-new="ocor" class="dng">+ Ocorrência</button>
-      <span class="sp"></span>
       <select id="cvFilter" aria-label="Filtrar registros" style="width:auto;margin:0">
         <option value="">Todos os registros</option><option value="conv">Convívios</option><option value="contato">Contatos</option><option value="comb">Combinados</option><option value="ocor">Ocorrências</option>
       </select>
+      <div class="acts push">
+      <button type="button" data-new="contato"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Contato</button>
+      <button type="button" data-new="comb"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Combinado</button>
+      <button type="button" data-new="ocor" class="dng"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ocorrência</button>
+      <button class="pri add" type="button" data-new="conv"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Convívio</button>
+      </div>
     </div>
     <button type="button" class="alertBar" data-goto="prat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.5"/></svg><span><b>Cuidados em situações de conflito</b><br>Ciúmes, discussões, descontrole emocional, violência, acusações falsas. Emergência: 190 · Mulher: 180 · Crianças: Disque 100</span></button>
     <div class="card" id="cvPend" hidden></div>
@@ -409,7 +413,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       <label class="chk"><input type="checkbox" id="opComb" checked> Incluir combinados</label>
       <label class="chk"><input type="checkbox" id="opOcor" checked> Incluir ocorrências</label>
       <label class="chk"><input type="checkbox" id="opPrat"> Incluir as boas práticas que adotei</label>
-      <div class="row"><button class="pri" type="button" id="cvPdf">Gerar PDF do período</button><button type="button" id="cvBk">Salvar backup do app</button><button type="button" class="dng" id="cvWipe">Apagar tudo</button></div>
+      <div class="acts"><button type="button" class="dng" id="cvWipe">Apagar tudo</button><button type="button" id="cvBk">Salvar backup do app</button><button class="pri rep" type="button" id="cvPdf"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M12.5 11v6M9.5 14.5l3 3 3-3"/></svg>Gerar PDF do período</button></div>
       <p class="note warn" id="cvMsg" hidden></p>
     </div>
   </section>
@@ -517,10 +521,10 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <label>Observação (só fatos)<textarea id="fNote" maxlength="1000" placeholder="O que aconteceu, horários, quem estava presente, o que foi dito."></textarea></label>
     <p class="note" id="fStamp"></p>
     <div class="row">
-      <button class="pri" type="submit">Salvar</button>
-      <button type="button" id="fCancel">Cancelar</button>
-      <span class="sp"></span>
       <button type="button" class="dng" id="fDel" hidden>Excluir</button>
+      <span class="sp"></span>
+      <button type="button" id="fCancel">Cancelar</button>
+      <button class="pri" type="submit">Salvar</button>
     </div>
   </form>
 </dialog>
@@ -543,7 +547,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <div id="rCats"></div>
   </section>
   <section class="panel" id="r-epi" hidden>
-    <div class="row" style="margin-bottom:12px"><button class="pri" type="button" id="rAdd">+ Episódio</button><span class="sp"></span><select id="rFilter" aria-label="Filtrar por tipo" style="width:auto;margin:0"></select></div>
+    <div class="row" style="margin-bottom:12px"><select id="rFilter" aria-label="Filtrar por tipo" style="width:auto;margin:0"></select><button class="pri add push" type="button" id="rAdd"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Episódio</button></div>
     <div class="card"><h3>Evolução nos últimos 12 meses</h3><p class="note" style="margin-top:0">Episódios que ficam mais frequentes ou mais graves com o tempo são o sinal de risco mais importante.</p><div id="rEsc"></div></div>
     <div class="card"><div id="rList"></div></div>
   </section>
@@ -572,7 +576,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
         <label>Nome<input id="rcName" required maxlength="60" autocomplete="off"></label>
         <label>Telefone<input id="rcPhone" inputmode="tel" maxlength="30" autocomplete="off"></label>
         <label>Quem é<input id="rcRel" maxlength="40" placeholder="Ex.: irmã, vizinho, amiga"></label>
-        <div><button class="pri" type="submit">Adicionar</button></div>
+        <div class="acts"><button class="pri add" type="submit"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Adicionar</button></div>
       </form>
       <p class="note">Os contatos nunca entram nos PDFs.</p>
     </div>
@@ -583,7 +587,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
         <li>Ative a verificação em duas etapas nessas contas.</li>
         <li>Revise os aparelhos conectados às suas contas (Google, Apple, WhatsApp Web) e o compartilhamento de localização.</li>
         <li>Se suspeitar de aplicativo espião, procure ajuda técnica de confiança antes de confrontar a pessoa: a reação pode aumentar o risco.</li>
-        <li>Ative o PIN deste app na área Segurança.</li>
+        <li>Ative o PIN deste app na área Configurações.</li>
       </ul>
     </div>
     <div class="card">
@@ -620,7 +624,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       <label class="chk"><input type="checkbox" id="opRSin" checked> Incluir os comportamentos marcados</label>
       <label class="chk"><input type="checkbox" id="opREpi" checked> Incluir os episódios do período</label>
       <label class="chk"><input type="checkbox" id="opRPlan"> Incluir o plano de segurança (os contatos e a palavra combinada nunca entram)</label>
-      <div class="row"><button class="pri" type="button" id="rPdf">Gerar PDF</button></div>
+      <div class="acts"><button class="pri rep" type="button" id="rPdf"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M12.5 11v6M9.5 14.5l3 3 3-3"/></svg>Gerar PDF</button></div>
       <p class="note warn" id="rMsg" hidden></p>
     </div>
   </section>
@@ -638,16 +642,16 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <div class="card">
       <p class="note" style="margin:0">Registre os <b>fatos</b> de cada compra: quando, quanto, em nome de quem, como foi paga e de onde veio o dinheiro. O app não calcula partilha nem diz o que é de quem. Quem avalia é o profissional do direito.</p>
     </div>
-    <div class="row" style="margin-bottom:12px"><button class="pri" type="button" id="pbAdd">+ Compra de bem</button></div>
+    <div class="acts" style="margin-bottom:12px"><button class="pri add" type="button" id="pbAdd"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Compra de bem</button></div>
     <div class="card"><div id="pbList"></div></div>
   </section>
   <section class="panel" id="pa-div" hidden>
-    <div class="row" style="margin-bottom:12px"><button class="pri" type="button" id="pvAdd">+ Dívida</button></div>
+    <div class="acts" style="margin-bottom:12px"><button class="pri add" type="button" id="pvAdd"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Dívida</button></div>
     <div class="card"><div id="pvList"></div></div>
     <p class="note">Empréstimos, saldo de cartão de crédito, cheque especial, financiamentos. O mais importante: para que foi usada e com quem a dívida ficou.</p>
   </section>
   <section class="panel" id="pa-fat" hidden>
-    <div class="row" style="margin-bottom:12px"><button class="pri" type="button" id="pfAdd">+ Fato</button></div>
+    <div class="acts" style="margin-bottom:12px"><button class="pri add" type="button" id="pfAdd"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Fato</button></div>
     <div class="card"><div id="pfList"></div></div>
     <p class="note">Vendas de bens, saques do FGTS, retiradas da conta conjunta, transferências, heranças recebidas. Tudo que mexeu no dinheiro ou nos bens do casal.</p>
   </section>
@@ -669,7 +673,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <div class="card">
       <h2>Relatório em PDF</h2>
       <p class="note">Reúne os dados da união, as compras, as dívidas, os outros fatos e a lista de documentos, sem cálculos, para avaliação do profissional.</p>
-      <div class="row"><button class="pri" type="button" id="paPdf">Gerar PDF</button></div>
+      <div class="acts"><button class="pri rep" type="button" id="paPdf"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M12.5 11v6M9.5 14.5l3 3 3-3"/></svg>Gerar PDF</button></div>
       <p class="note warn" id="paMsg" hidden></p>
     </div>
   </section>
@@ -688,7 +692,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <label class="chk"><input type="checkbox" id="dsOcor" checked> Ocorrências</label>
     <label class="chk"><input type="checkbox" id="dsRel" checked> Relações de risco (comportamentos e episódios)</label>
     <label class="chk"><input type="checkbox" id="dsPat" checked> Patrimônio (compras, dívidas e outros fatos)</label>
-    <div class="row"><button class="pri" type="button" id="dsPdf">Gerar dossiê</button></div>
+    <div class="acts"><button class="pri rep" type="button" id="dsPdf"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M12.5 11v6M9.5 14.5l3 3 3-3"/></svg>Gerar dossiê</button></div>
     <p class="note warn" id="dsMsg" hidden></p>
   </div>
   <div class="card"><h3>Prévia da linha do tempo</h3><div id="dsPrev"></div></div>
@@ -766,10 +770,10 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <label class="chk"><input type="checkbox" id="eProof"> Tenho comprovante</label>
     <label>Observação<textarea id="eNote" maxlength="300"></textarea></label>
     <div class="row">
-      <button class="pri" type="submit">Salvar</button>
-      <button type="button" id="eCancel">Cancelar</button>
-      <span class="sp"></span>
       <button type="button" class="dng" id="eDel" hidden>Excluir</button>
+      <span class="sp"></span>
+      <button type="button" id="eCancel">Cancelar</button>
+      <button class="pri" type="submit">Salvar</button>
     </div>
   </form>
 </dialog>
@@ -802,7 +806,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       <label>Número do BO<input id="rxBONum" maxlength="40"></label>
     </div>
     <p class="note" id="rxStamp"></p>
-    <div class="row"><button class="pri" type="submit">Salvar</button><button type="button" id="rxCancel">Cancelar</button><span class="sp"></span><button type="button" class="dng" id="rxDel" hidden>Excluir</button></div>
+    <div class="row"><button type="button" class="dng" id="rxDel" hidden>Excluir</button><span class="sp"></span><button type="button" id="rxCancel">Cancelar</button><button class="pri" type="submit">Salvar</button></div>
   </form>
 </dialog>
 
@@ -839,7 +843,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     </div>
     <label>Onde estão os documentos<input id="pbDoc" maxlength="150" placeholder="Ex.: escritura com minha mãe, extrato do FGTS na pasta"></label>
     <label>Observação<textarea id="pbNote" maxlength="600"></textarea></label>
-    <div class="row"><button class="pri" type="submit">Salvar</button><button type="button" id="pbCancel">Cancelar</button><span class="sp"></span><button type="button" class="dng" id="pbDel" hidden>Excluir</button></div>
+    <div class="row"><button type="button" class="dng" id="pbDel" hidden>Excluir</button><span class="sp"></span><button type="button" id="pbCancel">Cancelar</button><button class="pri" type="submit">Salvar</button></div>
   </form>
 </dialog>
 
@@ -859,7 +863,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <label>Para que o dinheiro foi usado<input id="pvUso" maxlength="150" placeholder="Ex.: reforma da casa, despesas da família, uso pessoal"></label>
     <label>Onde estão os documentos<input id="pvDoc" maxlength="150" placeholder="Ex.: contrato e faturas na pasta"></label>
     <label>Observação<textarea id="pvNote" maxlength="600"></textarea></label>
-    <div class="row"><button class="pri" type="submit">Salvar</button><button type="button" id="pvCancel">Cancelar</button><span class="sp"></span><button type="button" class="dng" id="pvDel" hidden>Excluir</button></div>
+    <div class="row"><button type="button" class="dng" id="pvDel" hidden>Excluir</button><span class="sp"></span><button type="button" id="pvCancel">Cancelar</button><button class="pri" type="submit">Salvar</button></div>
   </form>
 </dialog>
 
@@ -874,7 +878,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     </div>
     <label>Descrição (só fatos)<textarea id="pfDesc" maxlength="800" placeholder="O que foi feito, de qual conta ou bem, para onde foi o dinheiro, se houve combinação."></textarea></label>
     <label>Onde estão os comprovantes<input id="pfDoc" maxlength="150"></label>
-    <div class="row"><button class="pri" type="submit">Salvar</button><button type="button" id="pfCancel">Cancelar</button><span class="sp"></span><button type="button" class="dng" id="pfDel" hidden>Excluir</button></div>
+    <div class="row"><button type="button" class="dng" id="pfDel" hidden>Excluir</button><span class="sp"></span><button type="button" id="pfCancel">Cancelar</button><button class="pri" type="submit">Salvar</button></div>
   </form>
 </dialog>
 
@@ -889,7 +893,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     </div>
     <label class="chk"><input type="checkbox" id="pyProof"> Tenho comprovante</label>
     <label>Observação<textarea id="pyNote" maxlength="300"></textarea></label>
-    <div class="row"><button class="pri" type="submit">Salvar</button><button type="button" id="pyCancel">Cancelar</button><span class="sp"></span><button type="button" class="dng" id="pyDel" hidden>Excluir</button></div>
+    <div class="row"><button type="button" class="dng" id="pyDel" hidden>Excluir</button><span class="sp"></span><button type="button" id="pyCancel">Cancelar</button><button class="pri" type="submit">Salvar</button></div>
   </form>
 </dialog>
 
@@ -935,7 +939,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <p class="note" style="overflow-wrap:anywhere" id="instUrl"></p>
     <div class="inststeps" id="instIos"><h3>iPhone ou iPad (Safari)</h3><ol><li>Abra o link no Safari.</li><li>Toque no botão Compartilhar (quadrado com uma seta para cima).</li><li>Escolha <b>Adicionar à Tela de Início</b> e toque em Adicionar.</li></ol></div>
     <div class="inststeps" id="instAnd"><h3>Android (Chrome)</h3><ol><li>Abra o link no Chrome.</li><li>Toque no menu (três pontos no canto).</li><li>Escolha <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>.</li></ol></div>
-    <p class="note"><b>Importante:</b> os dados ficam no navegador onde você usa o app. Se você já registrou coisas aqui, salve um backup antes (área Segurança) e restaure depois de abrir pelo ícone.</p>
+    <p class="note"><b>Importante:</b> os dados ficam no navegador onde você usa o app. Se você já registrou coisas aqui, salve um backup antes (área Configurações) e restaure depois de abrir pelo ícone.</p>
     <div class="row" id="instDeskRow" hidden><button type="button" id="instDesk">Instalar no computador (app do Claude)</button></div>
     <div class="row"><button type="button" id="instClose">Fechar</button></div>
   </div>
@@ -1111,7 +1115,8 @@ $('list').onkeydown=$('onceList').onkeydown=ev=>{if(ev.key==='Enter')pick(ev)};
 
 /* ---------- kids ---------- */
 let editKid=null;
-const kidReset=()=>{editKid=null;$('kName').value='';$('kBirth').value='';$('kSubmit').textContent='Adicionar filho';$('kCancel').hidden=true};
+$('kSubmit').dataset.add=$('kSubmit').innerHTML;
+const kidReset=()=>{editKid=null;$('kName').value='';$('kBirth').value='';$('kSubmit').innerHTML=$('kSubmit').dataset.add;$('kCancel').hidden=true};
 $('kidForm').addEventListener('submit',ev=>{ev.preventDefault();const n=$('kName').value.trim();if(!n)return;
   const k=editKid&&S.children.find(x=>x.id===editKid);
   if(k){k.name=n;k.birth=$('kBirth').value;toast('Dados do filho atualizados')}else S.children.push({id:uid(),name:n,birth:$('kBirth').value});
@@ -1868,7 +1873,7 @@ function pDemo(){const u=()=>uid()+Math.random().toString(36).slice(2,5),now=new
    divs:[{id:u(),tipo:'Empréstimo',cred:'Banco (empréstimo pessoal)',data:'2024-09-10',nome:'outro',valor:25000,saldo:18000,saldoData:'2026-03-01',paga:'eu',uso:'Reforma da cozinha',doc:'Contrato na pasta',note:''},
     {id:u(),tipo:'Cartão de crédito',cred:'Cartão de crédito',data:'2026-02-01',nome:'eu',valor:0,saldo:6500,saldoData:'2026-03-01',paga:'eu',uso:'Despesas da casa e escola',doc:'Faturas de jan e fev',note:''}],
    fatos:[{id:u(),date:'2026-02-20',tipo:'saque_conj',valor:15000,quem:'outro',desc:'Transferiu R$ 15.000 da conta conjunta para conta só dele, uma semana antes de sair de casa.',doc:'Extrato de fevereiro',createdAt:now,updatedAt:''}]};
-  persist();pRender();toast('Exemplo carregado. Use “Apagar tudo” na área Segurança para começar do zero.')}
+  persist();pRender();toast('Exemplo carregado. Use “Apagar tudo” na área Configurações para começar do zero.')}
 function makePatPDF(){
   const o=PDFDoc(pdfName()+' · Patrimônio e finanças'),U=P.uniao;
   o.cover('Informações patrimoniais','Para avaliação de profissional do direito  ·  Gerado em '+new Date().toLocaleDateString('pt-BR'),`${P.bens.length} bens · ${P.divs.length} dívidas · ${P.fatos.length} outros fatos`);
@@ -2039,8 +2044,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.4';
+const APP_VERSION='1.5';
 const CHANGELOG=[
+  {v:'1.5',d:'2026-11-28',itens:['Botões de adicionar e de gerar relatório agora ficam à direita, com ícone e mais destaque.','Nas janelas de cadastro, Salvar fica à direita.','O módulo Segurança passa a se chamar Configurações, sem a cor de alerta.']},
   {v:'1.4',d:'2026-11-28',itens:['Nova mensagem do botão Compartilhar, para quem está se separando, já se separou ou vive uma relação difícil, com ou sem filhos.']},
   {v:'1.3',d:'2026-11-28',itens:['O botão vermelho agora se chama Esconder.']},
   {v:'1.2',d:'2026-11-28',itens:['Botão Compartilhar, com envio pelo WhatsApp.','Número da versão e esta lista do que mudou, no fim da página.']},

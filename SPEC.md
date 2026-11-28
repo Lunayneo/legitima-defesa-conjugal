@@ -57,9 +57,10 @@ Um aplicativo web (PWA) para celular que ajuda pais e mães em separação, guar
 - **Compartilhar:** janela com a mensagem pronta e o link fixo `APP_URL`; botões "Enviar pelo WhatsApp" (`wa.me/?text=`), "Outros apps" (Web Share, quando existe) e "Copiar mensagem". Tem a classe `.credit`, então some no modo discreto. Avisa para pensar se o celular de quem recebe é visto por outra pessoa.
 - **Versão:** abaixo do rodapé, "Versão X · O que mudou" abre o histórico (`APP_VERSION` e `CHANGELOG` no JS). Fica visível também no modo discreto, por isso os textos do histórico não citam o nome do app nem do autor.
 - **Grade de módulos com ícones:** 3 colunas no celular, 6 no desktop. Todos sempre visíveis, sem rolagem lateral.
-  - Despesas e pensão (carteira) · Convívio (calendário) · **Relações de risco** (triângulo) · Patrimônio (casa) · Dossiê (documento) · **Segurança** (escudo com cadeado)
+  - Despesas e pensão (carteira) · Convívio (calendário) · **Relações de risco** (triângulo) · Patrimônio (casa) · Dossiê (documento) · **Configurações** (engrenagem; é o módulo de segurança e privacidade)
   - Abaixo dos módulos, um botão em largura total **Livros de Lunay Costa na Amazon** (ícone de livro aberto) abre a coleção na Amazon em nova aba. Tem a classe `.credit`, então some no modo discreto.
-  - Relações de risco e Segurança ficam em **alerta**: borda e fundo coral e um ponto coral que pulsa (sem pulsar quando o sistema pede menos movimento). Quando abertos, coral sólido.
+  - Só Relações de risco fica em **alerta**: borda e fundo coral e um ponto coral que pulsa (sem pulsar quando o sistema pede menos movimento). Quando abertos, coral sólido.
+- Botões de ação (adicionar, gerar PDF, Salvar) ficam **à direita**, com ícone (+ para adicionar, documento com seta para relatório). Filtros ficam à esquerda. Nas janelas de cadastro: Excluir à esquerda, Cancelar e Salvar à direita.
 - Abaixo da grade, o resumo do módulo: título, número principal e caixas de resumo.
 - Aviso de privacidade expansível: "Seus dados não saem deste celular".
 - Abas internas por módulo, fixas no topo ao rolar.
