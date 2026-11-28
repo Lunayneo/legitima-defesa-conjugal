@@ -51,11 +51,14 @@ async def main():
 
         print('Aviso de LGPD na primeira abertura')
         await pg.wait_for_timeout(300)
-        assert await pg.is_visible('#lgpdDlg'), 'aviso de LGPD não apareceu na primeira abertura'
+        assert await pg.is_visible('#lgpdHi'), 'aviso de LGPD não apareceu na primeira abertura'
+        assert await pg.is_hidden('#lgpdDlg'), 'a janela completa não deve abrir sozinha'
+        await pg.click('#lgpdHiMore')
+        assert await pg.is_visible('#lgpdDlg'), 'Ler o aviso não abriu a janela'
         await pg.click('#lgpdClose')
-        assert await pg.is_hidden('#lgpdDlg'), 'aviso de LGPD não fechou'
+        assert await pg.is_hidden('#lgpdHi'), 'aviso curto não sumiu depois de Entendi'
         await pg.reload(); await pg.wait_for_timeout(300)
-        assert await pg.is_hidden('#lgpdDlg'), 'aviso de LGPD apareceu de novo depois de Entendi'
+        assert await pg.is_hidden('#lgpdHi'), 'aviso de LGPD apareceu de novo depois de Entendi'
         print('  ok')
 
         print('Despesas e pensão')
