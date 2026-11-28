@@ -1711,8 +1711,8 @@ $('cvForm').addEventListener('submit',ev=>{
 });
 $('fDel').onclick=()=>{const i=C.recs.findIndex(x=>x.id===cEdit);if(i<0)return;const [r]=C.recs.splice(i,1);csave();$('cvDlg').close();cRender();toast('Registro excluído',()=>{C.recs.splice(i,0,r);csave();cRender()})};
 /* Janela "O que aconteceu?": uma tela só. A data já vem do toque no calendário. */
-const WOPT={ok:['✅','Aconteceu normalmente'],atraso:['⏰','Com atraso'],nao:['❌','Não aconteceu'],troca:['🔄','Foi trocada'],extra:['🏠','Convivência fora do regime'],
-  cok:['📞','Chamada feita'],cna:['📵','Não atendeu'],cneg:['🚫','Chamada impedida'],cint:['✂️','Chamada interrompida'],comb:['🤝','Combinado ou acerto'],ocor:['🚨','Ocorrência']};
+const WOPT={ok:['✅','Aconteceu normalmente'],atraso:['⏰','Com atraso'],nao:['❌','Não ocorreu'],troca:['🔄','Foi trocada'],extra:['🏠','Convivência fora do regime'],
+  cnao:['❌','Não ocorreu'],cok:['📞','Chamada feita'],cint:['✂️','Chamada interrompida'],comb:['🤝','Combinado ou acerto'],ocor:['🚨','Ocorrência']};
 let whatDate=null,wSel=null;
 function openWhat(d){
   whatDate=d;wSel=null;const p=periodOn(d),T=today(),R=C.regime;
@@ -1725,9 +1725,9 @@ function openWhat(d){
   $('whatPlan').textContent=pl.length?pl.join(' '):'Nada previsto pelas regras neste dia.';
   const rs=sortRecs(C.recs.filter(r=>r.date===d||(p&&r.type==='conv'&&r.date===p.date)));
   $('whatRecs').innerHTML=rs.length?'<h3 style="margin:4px 0 0">Já registrado (toque para editar)</h3>'+rs.map(cRow).join(''):'';
-  const pres=p?(convDone?[]:p.date<=T?['ok','atraso','nao','troca']:['nao','troca']):(d<=T?['extra']:[]);
-  const callHoje=R.call==='dias'?callPlan:!!R.call,call=(callHoje&&!callDone&&d<=T)?['cok','cna','cneg','cint']:[];
-  const grp=(t,ks)=>ks.length?`<div class="wgrp">${t}</div><div class="wgrid">${ks.map(k=>`<button type="button" class="wt${k==='ocor'?' ocor':''}" data-w="${k}" aria-pressed="false"><span class="wi" aria-hidden="true">${WOPT[k][0]}</span>${h(WOPT[k][1])}</button>`).join('')}</div>`:'';
+  const pres=p?(convDone?[]:p.date<=T?['nao','ok','atraso','troca']:['nao','troca']):(d<=T?['extra']:[]);
+  const callHoje=R.call==='dias'?callPlan:!!R.call,call=(callHoje&&!callDone&&d<=T)?['cnao','cok','cint']:[];
+  const grp=(t,ks)=>ks.length?`<div class="wgrp">${t}</div><div class="wgrid">${ks.map(k=>`<button type="button" class="wt${['ocor','nao','cnao'].includes(k)?' ocor':''}" data-w="${k}" aria-pressed="false"><span class="wi" aria-hidden="true">${WOPT[k][0]}</span>${h(k==='nao'&&p&&p.date>T?'Foi cancelada':WOPT[k][1])}</button>`).join('')}</div>`:'';
   $('wOpts').innerHTML=`<h3 style="margin:10px 0 0">O que aconteceu?</h3>`+grp('Convivência presencial',pres)+grp('Chamada de vídeo ou telefone',call)+grp('Outros',['comb','ocor']);
   $('wDet').innerHTML='';$('wSave').hidden=true;
   const dl=$('whatDlg');dl.showModal();dl.scrollTop=0;
@@ -1744,7 +1744,7 @@ function wDetails(k){
   if(k==='troca')x=`<label>Para quando foi trocada<input id="wTroca" maxlength="80" placeholder="Ex.: sábado, 28/11"></label>`;
   if(k==='extra')x=`<div class="g2">${t('wFrom','Início')}${t('wTo','Fim')}</div>`;
   if(k==='cok')x=`<div class="g2">${t('wTime','Horário',R.call==='dias'?R.callTime:'')}<label>Duração (minutos)<input type="number" id="wDur" min="0" inputmode="numeric"></label></div>`;
-  if(k==='cna'||k==='cneg'||k==='cint')x=`<div class="g2">${t('wTime','Horário',R.call==='dias'?R.callTime:'')}${sel('wBy','Quem ligou',{eu:'Eu',outro:'Outro genitor',crianca:'A criança'})}${sel('wCanal','Meio',{Videochamada:'Videochamada','Ligação':'Ligação',WhatsApp:'WhatsApp'})}</div>`;
+  if(k==='cnao'||k==='cint')x=(k==='cnao'?sel('wCSt','O que houve',{nao_atendeu:'Não atendeu',negado:'Foi impedida'}):'')+`<div class="g2">${t('wTime','Horário',R.call==='dias'?R.callTime:'')}${sel('wBy','Quem ligou',{eu:'Eu',outro:'Outro genitor',crianca:'A criança'})}${sel('wCanal','Meio',{Videochamada:'Videochamada','Ligação':'Ligação',WhatsApp:'WhatsApp'})}</div>`;
   if(k==='comb')x=`<label>O que foi combinado<input id="wAss" maxlength="120" placeholder="Ex.: troca do fim de semana do aniversário"></label><div class="g2">${t('wTime','Horário')}${sel('wCanal','Por onde',{WhatsApp:'WhatsApp','E-mail':'E-mail',Pessoalmente:'Pessoalmente',Telefone:'Telefone',Outro:'Outro'})}</div><label class="chk"><input type="checkbox" id="wConf"> Confirmado por escrito</label>`;
   if(k==='ocor')x=sel('wOCat','Tipo',OCAT)+`<p class="warn note" id="wOAlert" hidden>Se houver risco agora, ligue 190. Violência contra a mulher: 180. Contra crianças: Disque 100.</p><div class="g2">${t('wTime','Horário')}<label>Local<input id="wLocal" maxlength="120"></label><label>Testemunhas<input id="wTest" maxlength="120"></label><label>Onde estão as provas<input id="wProva" maxlength="160" placeholder="Ex.: prints na pasta Provas"></label>${sel('wBO','Boletim de ocorrência',{nao:'Não registrado',sim:'Registrado'})}<label>Número do BO<input id="wBONum" maxlength="40"></label></div>`;
   $('wDet').innerHTML=`<h3>${WOPT[k][0]} ${h(WOPT[k][1])}</h3>`+x+kids+`<label>Nota (só fatos, opcional)<textarea id="wNote" maxlength="1000" placeholder="O que aconteceu, o que foi dito, quem estava presente."></textarea></label>`;
@@ -1774,7 +1774,7 @@ $('wSave').onclick=()=>{
   }else if(k==='extra')r=Object.assign(base,conv,{status:'ok',realFrom:v('wFrom'),realTo:v('wTo')});
   else if(k==='comb')r=Object.assign(base,{type:'comb',mAssunto:v('wAss').trim(),mTime:v('wTime'),mCanal:v('wCanal'),mConf:$('wConf').checked});
   else if(k==='ocor')r=Object.assign(base,{type:'ocor',oCat:v('wOCat'),oTime:v('wTime'),oLocal:v('wLocal').trim(),oTest:v('wTest').trim(),oProva:v('wProva').trim(),oBO:v('wBO'),oBONum:v('wBONum').trim()});
-  else r=Object.assign(base,{type:'contato',cTime:v('wTime'),cDur:v('wDur'),cStatus:{cok:'ok',cna:'nao_atendeu',cneg:'negado',cint:'interrompido'}[k],cBy:k==='cok'?'outro':v('wBy'),cCanal:k==='cok'?'Videochamada':v('wCanal')});
+  else r=Object.assign(base,{type:'contato',cTime:v('wTime'),cDur:v('wDur'),cStatus:k==='cnao'?v('wCSt'):{cok:'ok',cint:'interrompido'}[k],cBy:k==='cok'?'outro':v('wBy'),cCanal:k==='cok'?'Videochamada':v('wCanal')});
   C.recs.push(r);csave();$('whatDlg').close();cRender();toast('Registro salvo neste aparelho',()=>{C.recs=C.recs.filter(x=>x.id!==r.id);csave();cRender()});
 };
 const cPick=ev=>{const it=ev.target.closest('[data-cid]');if(it){const r=C.recs.find(x=>x.id===it.dataset.cid);if(r)openRec(r)}};
@@ -2362,8 +2362,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.21';
+const APP_VERSION='1.22';
 const CHANGELOG=[
+  {v:'1.22',d:'2026-11-28',itens:['Nos dias combinados, o primeiro ícone agora é “Não ocorreu”, em cor de alerta, para a convivência presencial e para as chamadas.']},
   {v:'1.21',d:'2026-11-28',itens:['Registrar ficou mais simples: ao tocar num dia, escolha o que aconteceu pelos ícones e preencha só os detalhes daquele caso, na mesma tela.','As opções mudam conforme o que estava previsto para o dia.','O telefone das chamadas previstas agora é branco, mais fácil de ver.']},
   {v:'1.20',d:'2026-11-28',itens:['Calendário com cores mais claras: a cor do dia mostra a convivência presencial (verde realizada, amarelo com atraso, vermelho não realizada, roxo trocada, azul prevista) e um telefone no canto mostra a chamada de vídeo ou telefone.','Agora dá para registrar com um toque que a chamada aconteceu.','O relatório separa convivência presencial e chamadas.']},
   {v:'1.19',d:'2026-11-28',itens:['Agenda de Convivência: a aba Convívio fica só com as regras da convivência, e o dia a dia (confirmar, calendário e histórico) vai para a nova aba Diário.']},
