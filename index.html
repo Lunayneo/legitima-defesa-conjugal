@@ -108,12 +108,12 @@ dialog form{padding:20px 18px}
 .cw{text-align:center;font-size:12px;color:var(--muted);padding:4px 0}
 .cd{position:relative;min-height:44px;padding:0;border-radius:10px;font:600 15px Inter,sans-serif;border:1.5px solid transparent;background:var(--bg)}
 .cd.ok{background:#10544b;color:#fff}.cd.atraso{background:#d39a1c;color:#1d1400}.cd.nao{background:var(--acc);color:#fff}.cd.troca{background:#7b4bc4;color:#fff}
-.cd.pend{border:2px dashed #3b6fd8;background:light-dark(#eef3fd,#151d2e)}.cd.prev{border:2px solid #3b6fd8;background:light-dark(#eef3fd,#151d2e)}
+.cd.pend{border:2px dashed light-dark(#3b6fd8,#8fb0ff);background:light-dark(#eef3fd,#18223a)}.cd.prev{border:2px solid light-dark(#3b6fd8,#8fb0ff);background:light-dark(#eef3fd,#18223a)}
 .cd.sel{outline:3px solid var(--ink);outline-offset:1px}.cd.hoje{text-decoration:underline;text-underline-offset:3px}
 .cd i{position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:12px}
 .lg{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
-.lg.ok{background:#10544b}.lg.atraso{background:#d39a1c}.lg.nao{background:var(--acc)}.lg.troca{background:#7b4bc4}.lg.pend{border:2px dashed #3b6fd8}.lg.prev{border:2px solid #3b6fd8}
+.lg.ok{background:#10544b}.lg.atraso{background:#d39a1c}.lg.nao{background:var(--acc)}.lg.troca{background:#7b4bc4}.lg.pend{border:2px dashed light-dark(#3b6fd8,#8fb0ff)}.lg.prev{border:2px solid light-dark(#3b6fd8,#8fb0ff)}
 .dows{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .dw{margin:0}.dw input{position:absolute;opacity:0;width:1px;height:1px}
 .dw span{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:44px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--bg);font-weight:600}
@@ -234,12 +234,19 @@ nav.tabs button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hist summary{font:600 16px Outfit,Inter,sans-serif}
 .cd .ph,.lgp{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;color:#fff;background:#10544b;box-shadow:0 0 0 1.5px var(--card)}
 .cd .ph{position:absolute;left:2px;top:2px}.cd .ph svg,.lgp svg{width:10px;height:10px}
-.ph.ok,.lgp.ok{background:#1f9d6b}.ph.atraso,.lgp.atraso{background:#d39a1c;color:#1d1400}.ph.nao,.lgp.nao{background:var(--acc)}.ph.prev,.lgp.prev{background:#3b6fd8}
-.ph.pend,.lgp.pend{background:var(--card);color:#3b6fd8;border:1.5px dashed #3b6fd8}
+.ph.ok,.lgp.ok{background:#1f9d6b}.ph.atraso,.lgp.atraso{background:#d39a1c;color:#1d1400}.ph.nao,.lgp.nao{background:var(--acc)}.ph.prev,.lgp.prev{background:#fff;color:#10544b}
+.ph.pend,.lgp.pend{background:#fff;color:#10544b}
 .lgp{margin-right:5px;vertical-align:-3px}
 .legend2{margin-top:12px;font-size:13px;color:var(--muted)}.legend2 b{display:block;color:var(--ink);font-size:13px;margin:8px 0 4px}.legend2 .legend{margin-top:0}
 .ctype{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:6px;padding:1px 6px;margin-right:4px;background:var(--brand2);color:light-dark(#10544b,#8fe0d2)}
 .ctype.c{background:light-dark(#e5ecfb,#1b2640);color:light-dark(#2c56b8,#9db8f5)}
+.wgrp{margin:14px 0 6px;font:600 14px Inter,sans-serif;color:var(--muted)}
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:78px;padding:8px 6px;border-radius:12px;font-size:14px;line-height:1.2;text-align:center;white-space:normal}
+.wt .wi{font-size:26px;line-height:1}
+.wt[aria-pressed=true]{border:2px solid var(--brand);background:var(--brand2)}
+.wt.ocor{color:var(--acc);border-color:var(--acc)}
+#wDet h3{margin:16px 0 6px}
 .brandrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1 1 auto}
 .fsbtn{flex:none;min-width:44px;min-height:44px;padding:0 10px!important;justify-content:center;font:700 16px Outfit,Inter,sans-serif!important}
 .fsbtn small{font-size:12px;margin-right:1px}
@@ -498,7 +505,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <div class="card">
       <div class="row"><button class="ghost" type="button" id="calPrev" aria-label="Mês anterior">‹</button><h3 id="calTitle" class="sp" style="text-align:center;margin:0"></h3><button class="ghost" type="button" id="calNext" aria-label="Próximo mês">›</button></div>
       <div class="cal" id="cal"></div>
-      <div class="legend2"><b>Convivência presencial (cor do dia)</b><div class="legend"><span><i class="lg ok"></i>Realizada</span><span><i class="lg atraso"></i>Com atraso</span><span><i class="lg nao"></i>Não realizada</span><span><i class="lg troca"></i>Trocada</span><span><i class="lg prev"></i>Prevista</span><span><i class="lg pend"></i>Aguardando confirmação</span></div><b>Chamada de vídeo ou telefone (telefone no canto)</b><div class="legend"><span><i class="lgp ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>Realizada</span><span><i class="lgp atraso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>Interrompida</span><span><i class="lgp nao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>Não atendida ou impedida</span><span><i class="lgp prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>Prevista</span><span><i class="lgp pend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>Prevista, sem registro</span></div><b>Outros</b><div class="legend"><span>• Combinado ou ocorrência no dia</span></div></div>
+      <div class="legend2"><b>Convivência presencial (cor do dia)</b><div class="legend"><span><i class="lg ok"></i>Realizada</span><span><i class="lg atraso"></i>Com atraso</span><span><i class="lg nao"></i>Não realizada</span><span><i class="lg troca"></i>Trocada</span><span><i class="lg prev"></i>Prevista</span><span><i class="lg pend"></i>Aguardando confirmação</span></div><b>Chamada de vídeo ou telefone (telefone no canto)</b><div class="legend"><span><i class="lgp ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>Realizada</span><span><i class="lgp atraso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>Interrompida</span><span><i class="lgp nao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>Não atendida ou impedida</span><span><i class="lgp prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>Prevista</span></div><b>Outros</b><div class="legend"><span>• Combinado ou ocorrência no dia</span></div></div>
       <p class="note" style="margin:10px 0 0">Toque num dia para registrar o que aconteceu.</p>
       <div class="acts" style="margin-top:10px"><button class="pri add" type="button" id="whatToday"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar algo de hoje</button></div>
     </div>
@@ -924,18 +931,12 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
 
 <dialog id="whatDlg">
   <div style="padding:20px 18px">
-    <h2 id="whatT">O que aconteceu?</h2>
+    <h2 id="whatT"></h2>
     <p class="note" id="whatPlan" style="margin-top:0"></p>
     <div id="whatRecs"></div>
-    <div class="whatopts">
-      <button type="button" class="pri" data-what="ok">✓ Convivência presencial aconteceu normalmente<small>Registra no horário previsto</small></button>
-      <button type="button" data-what="prob">⚠ Problema na convivência presencial<small>Atraso, não veio buscar, não entregou, troca de data</small></button>
-      <button type="button" class="pri" data-what="callok">📞 Chamada de vídeo ou telefone aconteceu<small>Registra a chamada como realizada</small></button>
-      <button type="button" data-what="contato">📵 Problema na chamada de vídeo ou telefone<small>Não atendeu, foi impedida ou interrompida</small></button>
-      <button type="button" data-what="comb">🤝 Combinado ou troca de data<small>Algo acertado com o outro genitor</small></button>
-      <button type="button" class="dng" data-what="ocor">🚨 Ocorrência<small>Ofensa, ameaça, discussão na frente dos filhos…</small></button>
-    </div>
-    <div class="row"><span class="sp"></span><button type="button" id="whatClose">Fechar</button></div>
+    <div id="wOpts"></div>
+    <div id="wDet"></div>
+    <div class="row" style="margin-top:14px"><span class="sp"></span><button type="button" id="whatClose">Cancelar</button><button type="button" class="pri" id="wSave" hidden>Salvar</button></div>
   </div>
 </dialog>
 <dialog id="ask">
@@ -1709,28 +1710,72 @@ $('cvForm').addEventListener('submit',ev=>{
   csave();$('cvDlg').close();cRender();toast(old?'Registro atualizado':'Registro salvo neste aparelho');
 });
 $('fDel').onclick=()=>{const i=C.recs.findIndex(x=>x.id===cEdit);if(i<0)return;const [r]=C.recs.splice(i,1);csave();$('cvDlg').close();cRender();toast('Registro excluído',()=>{C.recs.splice(i,0,r);csave();cRender()})};
-/* Janela "O que aconteceu?" */
-let whatDate=null;
+/* Janela "O que aconteceu?": uma tela só. A data já vem do toque no calendário. */
+const WOPT={ok:['✅','Aconteceu normalmente'],atraso:['⏰','Com atraso'],nao:['❌','Não aconteceu'],troca:['🔄','Foi trocada'],extra:['🏠','Convivência fora do regime'],
+  cok:['📞','Chamada feita'],cna:['📵','Não atendeu'],cneg:['🚫','Chamada impedida'],cint:['✂️','Chamada interrompida'],comb:['🤝','Combinado ou acerto'],ocor:['🚨','Ocorrência']};
+let whatDate=null,wSel=null;
 function openWhat(d){
-  whatDate=d;const p=periodOn(d),T=today(),done=p&&C.recs.some(r=>r.type==='conv'&&r.date===p.date);
-  $('whatT').textContent='O que aconteceu em '+dLong(d)+'?';
-  $('whatPlan').textContent=p?`Previsto: ${p.kind.toLowerCase()}, de ${dLong(p.date)}${p.from?' às '+p.from:''} até ${dLong(p.end)}${p.to?' às '+p.to:''}.`:'Sem convivência prevista pelo regime neste dia.';
+  whatDate=d;wSel=null;const p=periodOn(d),T=today(),R=C.regime;
+  const convDone=p&&C.recs.some(r=>r.type==='conv'&&r.date===p.date);
+  const callPlan=R.call==='dias'&&(R.callDays||[]).includes(pd(d).getDay()),callDone=C.recs.some(r=>r.type==='contato'&&r.date===d);
+  $('whatT').textContent=dLong(d);
+  const pl=[];
+  if(p)pl.push(`Convivência presencial prevista: ${p.kind.toLowerCase()}, de ${dLong(p.date)}${p.from?' às '+p.from:''} até ${dLong(p.end)}${p.to?' às '+p.to:''}.`);
+  if(callPlan)pl.push(`Chamada de vídeo ou telefone prevista${R.callTime?' às '+R.callTime:''}.`);
+  $('whatPlan').textContent=pl.length?pl.join(' '):'Nada previsto pelas regras neste dia.';
   const rs=sortRecs(C.recs.filter(r=>r.date===d||(p&&r.type==='conv'&&r.date===p.date)));
-  $('whatRecs').innerHTML=rs.length?'<h3 style="margin:4px 0 0">Já registrado</h3>'+rs.map(cRow).join(''):'';
-  $('whatDlg').querySelector('[data-what=ok]').hidden=!(p&&!done&&p.date<=T);$('whatDlg').querySelector('[data-what=callok]').hidden=!(C.regime.call&&d<=T&&!C.recs.some(r=>r.type==='contato'&&r.date===d));
+  $('whatRecs').innerHTML=rs.length?'<h3 style="margin:4px 0 0">Já registrado (toque para editar)</h3>'+rs.map(cRow).join(''):'';
+  const pres=p?(convDone?[]:p.date<=T?['ok','atraso','nao','troca']:['nao','troca']):(d<=T?['extra']:[]);
+  const callHoje=R.call==='dias'?callPlan:!!R.call,call=(callHoje&&!callDone&&d<=T)?['cok','cna','cneg','cint']:[];
+  const grp=(t,ks)=>ks.length?`<div class="wgrp">${t}</div><div class="wgrid">${ks.map(k=>`<button type="button" class="wt${k==='ocor'?' ocor':''}" data-w="${k}" aria-pressed="false"><span class="wi" aria-hidden="true">${WOPT[k][0]}</span>${h(WOPT[k][1])}</button>`).join('')}</div>`:'';
+  $('wOpts').innerHTML=`<h3 style="margin:10px 0 0">O que aconteceu?</h3>`+grp('Convivência presencial',pres)+grp('Chamada de vídeo ou telefone',call)+grp('Outros',['comb','ocor']);
+  $('wDet').innerHTML='';$('wSave').hidden=true;
   const dl=$('whatDlg');dl.showModal();dl.scrollTop=0;
 }
-$('goDia').onclick=()=>document.querySelector('#tabsConv [data-tab=dia]').click();
+function wDetails(k){
+  const R=C.regime,p=periodOn(whatDate);
+  const t=(id,l,v='')=>`<label>${l}<input type="time" id="${id}" value="${h(v||'')}"></label>`;
+  const sel=(id,l,o)=>`<label>${l}<select id="${id}">${Object.entries(o).map(([a,b])=>`<option value="${h(a)}">${h(b)}</option>`).join('')}</select></label>`;
+  const kids=S.children.length>1?`<label>Filho<select id="wKid"><option value="all">Todos os filhos</option>${S.children.map(c=>`<option value="${h(c.id)}">${h(c.name)}</option>`).join('')}</select></label>`:'';
+  let x='';
+  if(k==='ok')x=`<p class="note" style="margin-top:0">Fica registrada no horário previsto${p&&p.from?` (busca ${h(p.from)}${p.to?', entrega '+h(p.to):''})`:''}.</p>`;
+  if(k==='atraso')x=`<div class="g2">${t('wPlan','Horário previsto',p?p.from:'')}${t('wReal','Horário em que aconteceu')}${sel('wWho','Quem atrasou',{outro:'Outro genitor',eu:'Eu'})}</div>`;
+  if(k==='nao')x=sel('wMot','Motivo',MOT)+`<div class="g2">${sel('wAviso','Houve aviso antes?',{nao:'Não',sim:'Sim'})}<label>Aviso com quantas horas<input type="number" id="wAvisoH" min="0" inputmode="numeric"></label></div>`;
+  if(k==='troca')x=`<label>Para quando foi trocada<input id="wTroca" maxlength="80" placeholder="Ex.: sábado, 28/11"></label>`;
+  if(k==='extra')x=`<div class="g2">${t('wFrom','Início')}${t('wTo','Fim')}</div>`;
+  if(k==='cok')x=`<div class="g2">${t('wTime','Horário',R.call==='dias'?R.callTime:'')}<label>Duração (minutos)<input type="number" id="wDur" min="0" inputmode="numeric"></label></div>`;
+  if(k==='cna'||k==='cneg'||k==='cint')x=`<div class="g2">${t('wTime','Horário',R.call==='dias'?R.callTime:'')}${sel('wBy','Quem ligou',{eu:'Eu',outro:'Outro genitor',crianca:'A criança'})}${sel('wCanal','Meio',{Videochamada:'Videochamada','Ligação':'Ligação',WhatsApp:'WhatsApp'})}</div>`;
+  if(k==='comb')x=`<label>O que foi combinado<input id="wAss" maxlength="120" placeholder="Ex.: troca do fim de semana do aniversário"></label><div class="g2">${t('wTime','Horário')}${sel('wCanal','Por onde',{WhatsApp:'WhatsApp','E-mail':'E-mail',Pessoalmente:'Pessoalmente',Telefone:'Telefone',Outro:'Outro'})}</div><label class="chk"><input type="checkbox" id="wConf"> Confirmado por escrito</label>`;
+  if(k==='ocor')x=sel('wOCat','Tipo',OCAT)+`<p class="warn note" id="wOAlert" hidden>Se houver risco agora, ligue 190. Violência contra a mulher: 180. Contra crianças: Disque 100.</p><div class="g2">${t('wTime','Horário')}<label>Local<input id="wLocal" maxlength="120"></label><label>Testemunhas<input id="wTest" maxlength="120"></label><label>Onde estão as provas<input id="wProva" maxlength="160" placeholder="Ex.: prints na pasta Provas"></label>${sel('wBO','Boletim de ocorrência',{nao:'Não registrado',sim:'Registrado'})}<label>Número do BO<input id="wBONum" maxlength="40"></label></div>`;
+  $('wDet').innerHTML=`<h3>${WOPT[k][0]} ${h(WOPT[k][1])}</h3>`+x+kids+`<label>Nota (só fatos, opcional)<textarea id="wNote" maxlength="1000" placeholder="O que aconteceu, o que foi dito, quem estava presente."></textarea></label>`;
+  if(k==='ocor'){const f=()=>$('wOAlert').hidden=!OSEV.includes($('wOCat').value);$('wOCat').onchange=f;f()}
+  $('wSave').hidden=false;
+}
 $('whatClose').onclick=()=>$('whatDlg').close();
 $('whatToday').onclick=()=>{calSel=today();renderCal();openWhat(calSel)};
+$('goDia').onclick=()=>document.querySelector('#tabsConv [data-tab=dia]').click();
 $('whatDlg').onclick=ev=>{
   const it=ev.target.closest('[data-cid]');if(it){const r=C.recs.find(x=>x.id===it.dataset.cid);$('whatDlg').close();if(r)openRec(r);return}
-  const b=ev.target.closest('[data-what]');if(!b)return;const w=b.dataset.what,d=whatDate,p=periodOn(d);$('whatDlg').close();
-  if(w==='ok'&&p){const r=okRec(p);C.recs.push(r);csave();cRender();toast('Confirmado: aconteceu normalmente',()=>{C.recs=C.recs.filter(x=>x.id!==r.id);csave();cRender()});return}
-  if(w==='prob'){openRec(null,'conv',p?p.date:d);$('fStatus').value='atraso';fSync();return}
-  if(w==='callok'){const R=C.regime,r={id:uid()+Math.random().toString(36).slice(2,5),type:'contato',date:d,child:'all',cTime:R.call==='dias'?(R.callTime||''):'',cDur:'',cStatus:'ok',cBy:'outro',cCanal:'Videochamada',quick:1,note:'',createdAt:new Date().toISOString(),updatedAt:''};C.recs.push(r);csave();cRender();toast('Chamada registrada como realizada',()=>{C.recs=C.recs.filter(x=>x.id!==r.id);csave();cRender()});return}
-  if(w==='contato'){openRec(null,'contato',d);$('fCStatus').value='nao_atendeu';return}
-  openRec(null,w,d);
+  const b=ev.target.closest('[data-w]');if(!b)return;wSel=b.dataset.w;
+  $('wOpts').querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));wDetails(wSel);
+  setTimeout(()=>$('wDet').scrollIntoView({behavior:'smooth',block:'start'}),30);
+};
+$('wSave').onclick=()=>{
+  const k=wSel;if(!k)return;const d=whatDate,p=periodOn(d),now=new Date().toISOString(),v=id=>$(id)?$(id).value:'';
+  const base={id:uid()+Math.random().toString(36).slice(2,5),date:d,child:$('wKid')?$('wKid').value:'all',note:v('wNote').trim(),createdAt:now,updatedAt:''};
+  const conv={type:'conv',planFrom:'',planTo:'',realFrom:'',realTo:'',lateMin:'',lateWho:'outro',motivo:'',aviso:'',avisoH:'',itens:''};
+  let r;
+  if(['ok','atraso','nao','troca'].includes(k)){
+    r=Object.assign(base,conv,{date:p?p.date:d,status:k,planFrom:p?p.from||'':'',planTo:p?p.to||'':''});
+    if(k==='ok'){r.realFrom=r.planFrom;r.realTo=r.planTo}
+    if(k==='atraso'){r.planFrom=v('wPlan');r.realFrom=v('wReal');r.realTo=r.planTo;r.lateWho=v('wWho');if(r.planFrom&&r.realFrom){const [a,b2]=r.planFrom.split(':').map(Number),[c,e]=r.realFrom.split(':').map(Number),mm=c*60+e-(a*60+b2);if(mm>0)r.lateMin=String(mm)}}
+    if(k==='nao'){r.motivo=v('wMot');r.aviso=v('wAviso');r.avisoH=v('wAvisoH')}
+    if(k==='troca'&&v('wTroca').trim())r.note='Trocada para: '+v('wTroca').trim()+(r.note?'. '+r.note:'');
+  }else if(k==='extra')r=Object.assign(base,conv,{status:'ok',realFrom:v('wFrom'),realTo:v('wTo')});
+  else if(k==='comb')r=Object.assign(base,{type:'comb',mAssunto:v('wAss').trim(),mTime:v('wTime'),mCanal:v('wCanal'),mConf:$('wConf').checked});
+  else if(k==='ocor')r=Object.assign(base,{type:'ocor',oCat:v('wOCat'),oTime:v('wTime'),oLocal:v('wLocal').trim(),oTest:v('wTest').trim(),oProva:v('wProva').trim(),oBO:v('wBO'),oBONum:v('wBONum').trim()});
+  else r=Object.assign(base,{type:'contato',cTime:v('wTime'),cDur:v('wDur'),cStatus:{cok:'ok',cna:'nao_atendeu',cneg:'negado',cint:'interrompido'}[k],cBy:k==='cok'?'outro':v('wBy'),cCanal:k==='cok'?'Videochamada':v('wCanal')});
+  C.recs.push(r);csave();$('whatDlg').close();cRender();toast('Registro salvo neste aparelho',()=>{C.recs=C.recs.filter(x=>x.id!==r.id);csave();cRender()});
 };
 const cPick=ev=>{const it=ev.target.closest('[data-cid]');if(it){const r=C.recs.find(x=>x.id===it.dataset.cid);if(r)openRec(r)}};
 $('cvList').onclick=cPick;$('cvList').onkeydown=ev=>{if(ev.key==='Enter')cPick(ev)};
@@ -1740,7 +1785,7 @@ const okRec=p=>({id:uid()+Math.random().toString(36).slice(2,5),type:'conv',date
 $('cvPend').onclick=ev=>{
   const ok=ev.target.closest('[data-okp]'),pr=ev.target.closest('[data-prob]'),all=ev.target.closest('[data-okall]');
   if(ok){const p=cPendList().find(x=>x.date===ok.dataset.okp);if(!p)return;const r=okRec(p);C.recs.push(r);csave();cRender();toast('Confirmado: aconteceu normalmente',()=>{C.recs=C.recs.filter(x=>x.id!==r.id);csave();cRender()})}
-  else if(pr){openRec(null,'conv',pr.dataset.prob);$('fStatus').value='atraso';fSync()}
+  else if(pr){openWhat(pr.dataset.prob)}
   else if(all){const ids=cPendList().map(p=>{const r=okRec(p);C.recs.push(r);return r.id});csave();cRender();toast(`${ids.length} períodos confirmados`,()=>{C.recs=C.recs.filter(x=>!ids.includes(x.id));csave();cRender()})}
 };
 
@@ -2317,8 +2362,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.20';
+const APP_VERSION='1.21';
 const CHANGELOG=[
+  {v:'1.21',d:'2026-11-28',itens:['Registrar ficou mais simples: ao tocar num dia, escolha o que aconteceu pelos ícones e preencha só os detalhes daquele caso, na mesma tela.','As opções mudam conforme o que estava previsto para o dia.','O telefone das chamadas previstas agora é branco, mais fácil de ver.']},
   {v:'1.20',d:'2026-11-28',itens:['Calendário com cores mais claras: a cor do dia mostra a convivência presencial (verde realizada, amarelo com atraso, vermelho não realizada, roxo trocada, azul prevista) e um telefone no canto mostra a chamada de vídeo ou telefone.','Agora dá para registrar com um toque que a chamada aconteceu.','O relatório separa convivência presencial e chamadas.']},
   {v:'1.19',d:'2026-11-28',itens:['Agenda de Convivência: a aba Convívio fica só com as regras da convivência, e o dia a dia (confirmar, calendário e histórico) vai para a nova aba Diário.']},
   {v:'1.18',d:'2026-11-28',itens:['Agenda de Convivência mais simples: as abas Registros e Agenda viraram uma só, Convívio.','Relações de risco passa a se chamar Sinais de perigo, com o ícone de uma mão (basta).','Toque num dia do calendário e diga o que aconteceu. Um único botão: Registrar algo de hoje.','Nas Regras da convivência, agora dá para informar como são as chamadas de vídeo ou telefone.','O histórico de registros fica recolhido no fim da aba.']},

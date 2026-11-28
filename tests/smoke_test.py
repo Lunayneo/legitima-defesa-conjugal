@@ -104,15 +104,23 @@ async def main():
         await pg.select_option('#rgModel', 'alt_dia')
         await pg.click('#goDia')
         await pg.click('#whatToday')
-        await pg.click('#whatDlg [data-what=callok]')
-        ok = await pg.evaluate("JSON.parse(localStorage.getItem('ldc.convivio.v1')).recs.some(r=>r.type==='contato'&&r.cStatus==='ok'&&r.quick)")
-        assert ok, 'chamada realizada com um toque não foi registrada'
+        assert await pg.locator('#whatDlg [data-w=cok]').count() == 0, 'opções de chamada apareceram fora do dia combinado'
+        await pg.click('#whatClose')
+        await pg.click('#cal .cd:has(.ph.pend)')
+        await pg.click('#whatDlg [data-w=cok]')
+        await pg.click('#wSave')
+        ok = await pg.evaluate("JSON.parse(localStorage.getItem('ldc.convivio.v1')).recs.some(r=>r.type==='contato'&&r.cStatus==='ok')")
+        assert ok, 'chamada feita não foi registrada'
         assert await pg.locator('#cal .ph').count() >= 1, 'o selo de chamada não apareceu no calendário'
+        n0 = await pg.evaluate("JSON.parse(localStorage.getItem('ldc.convivio.v1')).recs.filter(r=>r.type==='ocor').length")
         await pg.click('#whatToday')
-        assert await pg.is_visible('#whatDlg'), 'a janela O que aconteceu não abriu'
-        await pg.click('#whatDlg [data-what=ocor]')
-        assert await pg.is_visible('#cvDlg') and await pg.is_visible('#fsOcor'), 'a opção Ocorrência não abriu o formulário certo'
-        await pg.click('#fCancel')
+        await pg.click('#whatDlg [data-w=ocor]')
+        assert await pg.is_visible('#wOCat'), 'os detalhes da ocorrência não apareceram na mesma tela'
+        await pg.fill('#wNote', 'Fato de teste na mesma tela.')
+        await pg.click('#wSave')
+        n1 = await pg.evaluate("JSON.parse(localStorage.getItem('ldc.convivio.v1')).recs.filter(r=>r.type==='ocor').length")
+        assert n1 == n0 + 1, 'a ocorrência não foi salva'
+        assert await pg.is_hidden('#cvDlg'), 'abriu uma segunda tela'
         await pg.click('#cal [data-d]')
         assert await pg.is_visible('#whatDlg'), 'tocar no dia não abriu a janela'
         await pg.click('#whatClose')
