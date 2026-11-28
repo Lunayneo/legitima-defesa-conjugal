@@ -59,6 +59,11 @@ async def main():
         assert await pg.is_hidden('#lgpdHi'), 'aviso curto não sumiu depois de Entendi'
         await pg.reload(); await pg.wait_for_timeout(300)
         assert await pg.is_hidden('#lgpdHi'), 'aviso de LGPD apareceu de novo depois de Entendi'
+        z = await pg.evaluate('getComputedStyle(document.documentElement).zoom')
+        assert str(z) in ('1', '1.0'), f'o texto não começou no tamanho Normal (zoom {z})'
+        assert await pg.is_visible('#fsHi'), 'pergunta sobre a letra maior não apareceu'
+        await pg.click('#fsHiNo')
+        assert await pg.is_hidden('#fsHi'), 'pergunta sobre a letra não sumiu'
         print('  ok')
 
         print('Despesas e pensão')
