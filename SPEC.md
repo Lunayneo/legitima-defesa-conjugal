@@ -57,7 +57,7 @@ Um aplicativo web (PWA) para celular que ajuda pais e mães em separação, guar
 - **Compartilhar:** janela com a mensagem pronta e o link fixo `APP_URL`; botões "Enviar pelo WhatsApp" (`wa.me/?text=`), "Outros apps" (Web Share, quando existe) e "Copiar mensagem". Tem a classe `.credit`, então some no modo discreto. Avisa para pensar se o celular de quem recebe é visto por outra pessoa.
 - **Versão:** abaixo do rodapé, "Versão X · O que mudou" abre o histórico (`APP_VERSION` e `CHANGELOG` no JS). Fica visível também no modo discreto, por isso os textos do histórico não citam o nome do app nem do autor.
 - **Grade de módulos com ícones:** 3 colunas no celular, 6 no desktop. Todos sempre visíveis, sem rolagem lateral.
-  - Gastos dos filhos (carteira; antes "Despesas e pensão") · Convívio (calendário) · **Relações de risco** (triângulo) · Patrimônio (casa) · Dossiê (documento) · **Configurações** (engrenagem; é o módulo de segurança e privacidade)
+  - Gastos dos filhos (carteira; antes "Despesas e pensão") · Agenda de Convivência (calendário; antes "Convívio") · **Relações de risco** (triângulo) · Patrimônio (casa) · Dossiê (documento) · **Configurações** (engrenagem; é o módulo de segurança e privacidade)
   - Abaixo dos módulos, um botão em largura total **Livros de Lunay Costa na Amazon** (ícone de livro aberto) abre a coleção na Amazon em nova aba. Tem a classe `.credit`, então some no modo discreto.
   - Só Relações de risco fica em **alerta**: borda e fundo coral e um ponto coral que pulsa (sem pulsar quando o sistema pede menos movimento). Quando abertos, coral sólido.
 - Botões de ação (adicionar, gerar PDF, Salvar) ficam **à direita**, com ícone (+ para adicionar, documento com seta para relatório). Filtros ficam à esquerda. Nas janelas de cadastro: Excluir à esquerda, Cancelar e Salvar à direita.
@@ -127,7 +127,7 @@ Situação de cada mês, de `payStart` até o mês atual:
 
 **PDF de despesas:** filhos, total por categoria, gastos únicos, contribuição do outro (dinheiro, in natura item a item, porcentagem), renda (se houver), pensão recebida mês a mês (últimos 24 meses), lista de despesas e aviso final.
 
-### 4.2 Convívio
+### 4.2 Agenda de Convivência (antes "Convívio")
 
 **Abas:** Registros · Agenda · Relatório · **Cuidados** (aba em destaque coral)
 
@@ -139,9 +139,11 @@ Situação de cada mês, de `payStart` até o mês atual:
 
 Todos têm data, filho(s), observação (só fatos), `createdAt` e `updatedAt`.
 
-**Regime combinado (aba Agenda):** com quem são os períodos; fins de semana alternados (data de um fim de semana, hora da busca, dia e hora da entrega); dias fixos na semana com horários; outras regras em texto.
+**Regime combinado (aba Agenda):** com quem são os períodos e o **modelo** (`C.regime.modelo`): Fins de semana alternados (padrão), Todo fim de semana, Alternados + dia(s) na semana, Semanas alternadas (7 dias com cada um), Personalizado (o formulário antigo) ou Ainda não definido. Campos: data de um período (dia da busca), hora da busca, dia e hora da entrega, dias fixos na semana com horários e outras regras em texto. Regimes antigos sem `modelo` são lidos como antes (`rModel`). Feriados e férias automáticos ficam para uma etapa futura.
 
-`planned(from, to)`: um dia é previsto quando `(dia − início) mod 14 = 0` (fim de semana alternado; marca só o dia da busca) ou quando o dia da semana está entre os dias fixos.
+`planned(from, to)` devolve períodos com início (`date`, dia da busca) e fim (`end`, dia da entrega): a cada 14 dias (alternados e semanas alternadas) ou 7 (todo fim de semana) a partir da data informada, mais os dias fixos. O calendário pinta o **período inteiro** (ex.: sexta a domingo).
+
+**Confirmar com um toque (aba Registros):** o cartão "Para confirmar" lista os períodos que já começaram nos últimos 60 dias e não têm registro, com **✓ Normal** (cria um registro "realizado" no horário previsto, marcado `quick: 1` e mostrado como "confirmado com um toque") e **Teve problema** (abre o formulário já preenchido, com "com atraso" selecionado). Com dois ou mais, aparece **✓ Todos aconteceram normalmente**. Há desfazer no aviso. O app nunca presume sozinho que o período aconteceu. O botão do módulo mostra um selo âmbar com o número de períodos para confirmar.
 
 **Calendário mensal** com cores: realizado (verde), com atraso (âmbar), não realizado (coral), trocado (azul), previsto sem registro (tracejado coral), previsto futuro (contorno). Um ponto indica contato, combinado ou ocorrência no dia. Tocar num dia mostra os registros e botões para registrar.
 
@@ -308,7 +310,7 @@ Gravação com PIN: `persist()` agenda `flushNow()` (200 ms) e cifra tudo de nov
 ## 8. Restrições conhecidas e backlog
 
 **Limitações atuais:**
-- O fim de semana de convívio marca só o dia da busca no calendário. Férias e feriados ficam em texto ("Outras regras") ou como convívio extra.
+- Férias e feriados ainda ficam em texto ("Outras regras") ou como convívio extra.
 - O app não guarda fotos nem arquivos; só anota onde estão.
 - localStorage pode ser apagado pelo usuário ou pelo sistema (iOS apaga dados de sites não usados por 7 dias quando o app não está instalado). Por isso: backup e instalação na tela inicial.
 - Em modo discreto, os nomes dos módulos continuam visíveis.

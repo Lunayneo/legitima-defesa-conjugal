@@ -222,6 +222,9 @@ nav.tabs button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mchart small{font-size:11px;color:var(--muted);margin-top:4px}
 .mchart button[aria-current=true] small{color:var(--ink);font-weight:700}
 .mleg{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-top:10px}.mleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}.mleg .f{background:var(--brand)}.mleg .o{background:#d39a1c}
+.mods button.mod[data-n]::before{content:attr(data-n);position:absolute;top:5px;right:6px;min-width:20px;height:20px;border-radius:10px;background:#d39a1c;color:#1d1400;font:700 12px/20px Inter,sans-serif;text-align:center;padding:0 5px;box-sizing:border-box}
+.pend1{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.pend1>div:first-child{flex:1 1 180px}.pend1 .acts{margin-left:auto}
 .brandrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1 1 auto}
 .fsbtn{flex:none;min-width:44px;min-height:44px;padding:0 10px!important;justify-content:center;font:700 16px Outfit,Inter,sans-serif!important}
 .fsbtn small{font-size:12px;margin-right:1px}
@@ -283,7 +286,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       </button>
       </div>
     </div>
-    <nav class="mods" aria-label="Módulos"><button type="button" class="mod" data-mod="desp" aria-selected="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg><span>Gastos dos filhos</span></button><button type="button" class="mod" data-mod="conv" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg><span>Convívio</span></button><button type="button" class="mod alerta" data-mod="rel" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/></svg><span>Relações de risco</span></button><button type="button" class="mod" data-mod="pat" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Patrimônio</span></button><button type="button" class="mod" data-mod="dos" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/></svg><span>Dossiê</span></button><button type="button" class="mod" data-mod="seg" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Configurações</span></button><a class="livros credit" href="https://www.amazon.com.br/dp/B0H6T42QDC?binding=kindle_edition" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg><span>Livros de Lunay Costa na Amazon</span></a></nav>
+    <nav class="mods" aria-label="Módulos"><button type="button" class="mod" data-mod="desp" aria-selected="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg><span>Gastos dos filhos</span></button><button type="button" class="mod" data-mod="conv" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg><span>Agenda de Convivência</span></button><button type="button" class="mod alerta" data-mod="rel" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/></svg><span>Relações de risco</span></button><button type="button" class="mod" data-mod="pat" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Patrimônio</span></button><button type="button" class="mod" data-mod="dos" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/></svg><span>Dossiê</span></button><button type="button" class="mod" data-mod="seg" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Configurações</span></button><a class="livros credit" href="https://www.amazon.com.br/dp/B0H6T42QDC?binding=kindle_edition" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg><span>Livros de Lunay Costa na Amazon</span></a></nav>
     <div id="h-desp">
     <h1>Gastos dos filhos</h1>
     <div class="big">
@@ -293,7 +296,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <div class="chips" id="chips"></div>
     </div>
     <div id="h-conv" hidden>
-      <h1>Registro de convívio</h1>
+      <h1>Agenda de Convivência</h1>
       <div class="big"><div><div class="num" id="cvBig">0</div><div class="lbl" id="cvBigLbl"></div></div></div>
       <div class="chips" id="cvChips"></div>
     </div>
@@ -470,18 +473,21 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <div class="card" id="calDay"></div>
     <div class="card">
       <h2>Regime combinado</h2>
-      <p class="note">Informe o que foi combinado ou decidido judicialmente. O app usa isso para montar o calendário previsto e apontar as datas sem registro.</p>
-      <label>Os períodos de convívio são<select id="rgWith"><option value="outro">com o outro genitor</option><option value="eu">comigo</option></select></label>
-      <label class="chk"><input type="checkbox" id="rgAlt"> Fins de semana alternados</label>
+      <p class="note">Informe o que foi combinado ou decidido judicialmente. O app monta o calendário sozinho e, depois de cada período, pede só uma confirmação na aba Registros.</p>
+      <label>Os períodos de convivência são<select id="rgWith"><option value="outro">com o outro genitor</option><option value="eu">comigo</option></select></label>
+      <label>Como é o regime<select id="rgModel"><option value="alt">Fins de semana alternados</option><option value="todo">Todo fim de semana</option><option value="alt_dia">Fins de semana alternados + dia(s) na semana</option><option value="semanas">Semanas alternadas (7 dias com cada um)</option><option value="custom">Personalizado</option><option value="nenhum">Ainda não definido</option></select></label>
+      <label class="chk" id="rgAltWrap"><input type="checkbox" id="rgAlt"> Fins de semana alternados</label>
       <div class="g2" id="rgAltBox">
-        <label>Primeiro dia de um fim de semana do convívio<input type="date" id="rgAltStart"></label>
+        <label><span id="rgStartLbl">Data de um fim de semana de convivência (dia da busca)</span><input type="date" id="rgAltStart"></label>
         <label>Horário da busca<input type="time" id="rgAltFrom"></label>
-        <label>Dia da entrega<select id="rgAltToDow"><option value="0">Domingo</option><option value="1">Segunda-feira</option></select></label>
+        <label id="rgToDowWrap">Dia da entrega<select id="rgAltToDow"><option value="0">Domingo</option><option value="1">Segunda-feira</option></select></label>
         <label>Horário da entrega<input type="time" id="rgAltTo"></label>
       </div>
+      <div id="rgDaysBox">
       <p class="note" style="margin:4px 0 6px">Dias fixos na semana</p>
       <div class="dows" id="rgDays"></div>
       <div class="g2"><label>Busca<input type="time" id="rgDayFrom"></label><label>Entrega<input type="time" id="rgDayTo"></label></div>
+      </div>
       <label>Outras regras (férias, feriados, aniversários, Dia das Mães/Pais)<textarea id="rgOther" maxlength="600"></textarea></label>
     </div>
   </section>
@@ -774,7 +780,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <div class="g2"><label>De<input type="date" id="dsFrom"></label><label>Até<input type="date" id="dsTo"></label></div>
     <label class="chk"><input type="checkbox" id="dsDesp" checked> Gastos dos filhos (fixos e do mês) e contribuição do outro genitor</label>
     <label class="chk"><input type="checkbox" id="dsPay" checked> Pensão recebida</label>
-    <label class="chk"><input type="checkbox" id="dsConv" checked> Convívio (atrasos, não realizados, trocas, contatos e combinados)</label>
+    <label class="chk"><input type="checkbox" id="dsConv" checked> Agenda de Convivência (atrasos, não realizados, trocas, contatos e combinados)</label>
     <label class="chk"><input type="checkbox" id="dsConvOk"> Incluir também os convívios realizados normalmente</label>
     <label class="chk"><input type="checkbox" id="dsOcor" checked> Ocorrências</label>
     <label class="chk"><input type="checkbox" id="dsRel" checked> Relações de risco (comportamentos e episódios)</label>
@@ -1438,7 +1444,7 @@ if(!canStore){$('priv').hidden=false;$('priv').open=true}
 
 /* ================= MÓDULO: REGISTRO DE CONVÍVIO ================= */
 const CKEY='ldc.convivio.v1';
-const cBlank=()=>({recs:[],regime:{with:'outro',alt:false,altStart:'',altFrom:'18:00',altToDow:'0',altTo:'18:00',days:[],dayFrom:'',dayTo:'',other:''},prat:{},mala:''});
+const cBlank=()=>({recs:[],regime:{with:'outro',modelo:'',alt:false,altStart:'',altFrom:'18:00',altToDow:'0',altTo:'18:00',days:[],dayFrom:'',dayTo:'',other:''},prat:{},mala:''});
 let C=cBlank();
 const cLoad=j=>{C=Object.assign(cBlank(),j||{});C.regime=Object.assign(cBlank().regime,(j||{}).regime);if(!Array.isArray(C.recs))C.recs=[]};
 try{const r=localStorage.getItem(CKEY);if(r)cLoad(JSON.parse(r))}catch(e){}
@@ -1461,16 +1467,27 @@ const OCAT={ofensa:'Ofensas ou xingamentos',ameaca:'Ameaça',violencia:'Agressã
 const OSEV=['violencia','ameaca','perseg','descontrole'];
 const childLbl=id=>!id||id==='all'?'Todos os filhos':kidName(id);
 
+const RMODEL={alt:'Fins de semana alternados',todo:'Todo fim de semana',alt_dia:'Fins de semana alternados + dia(s) na semana',semanas:'Semanas alternadas (7 dias com cada um)',custom:'Personalizado',nenhum:'Ainda não definido'};
+const rModel=R=>R.modelo||(R.alt&&R.days.length?'alt_dia':R.alt?'alt':R.days.length?'custom':R.altStart?'nenhum':'alt');
+/* Calcula os períodos previstos. Cada período tem início (date, dia da busca) e fim (end, dia da entrega). */
 function planned(from,to){
-  const out=[],R=C.regime;if(!from||!to||from>to)return out;
+  const out=[],R=C.regime,md=rModel(R);if(!from||!to||from>to)return out;
+  const step=md==='todo'?7:(md==='alt'||md==='alt_dia'||md==='semanas'||(md==='custom'&&R.alt))?14:0,useDays=md==='alt_dia'||md==='custom';
   const d=pd(from),end=pd(to);let g=0;
   while(d<=end&&g++<3700){const s=ymd(d),dow=d.getDay();
-    if(R.alt&&R.altStart){const diff=Math.round((d-pd(R.altStart))/864e5);if(((diff%14)+14)%14===0)out.push({date:s,from:R.altFrom,to:R.altTo,kind:'Fim de semana',toDow:+R.altToDow})}
-    if(R.days.includes(dow)&&!(out.length&&out[out.length-1].date===s))out.push({date:s,from:R.dayFrom,to:R.dayTo,kind:'Dia de semana'});
+    if(step&&R.altStart){const diff=Math.round((d-pd(R.altStart))/864e5);if(((diff%step)+step)%step===0){const e=new Date(d);
+      if(md==='semanas'){e.setDate(e.getDate()+7);out.push({date:s,end:ymd(e),from:R.altFrom,to:R.altTo,kind:'Semana',toDow:e.getDay()})}
+      else{const td=+R.altToDow;let k=0;do{e.setDate(e.getDate()+1);k++}while(e.getDay()!==td&&k<7);out.push({date:s,end:ymd(e),from:R.altFrom,to:R.altTo,kind:'Fim de semana',toDow:td})}}}
+    if(useDays&&R.days.includes(dow)&&!(out.length&&out[out.length-1].date===s))out.push({date:s,end:s,from:R.dayFrom,to:R.dayTo,kind:'Dia de semana'});
     d.setDate(d.getDate()+1)}
   return out;
 }
 const planOn=s=>planned(s,s)[0];
+const periodOn=s=>{const d=pd(s);d.setDate(d.getDate()-8);return planned(ymd(d),s).filter(p=>p.date<=s&&p.end>=s).pop()};
+const perLabel=p=>p.end&&p.end!==p.date?`${dLong(p.date)} a ${dLong(p.end)}`:dLong(p.date);
+/* Períodos que já começaram e ainda não têm registro (últimos 60 dias). */
+const cPendList=()=>{const d=new Date();d.setDate(d.getDate()-60);return cstats(ymd(d),today()).pend};
+function cBadge(){const b=document.querySelector('.mods [data-mod=conv]');if(!b)return;let n=0;try{n=locked?0:cPendList().length}catch(e){}if(n)b.dataset.n=n>9?'9+':String(n);else delete b.dataset.n}
 const convOn=s=>C.recs.filter(r=>r.type==='conv'&&r.date===s);
 function cstats(from,to){
   const T=today(),lim=to<T?to:T,pl=planned(from,lim),inR=r=>r.date>=from&&r.date<=to;
@@ -1491,6 +1508,7 @@ function recDetail(r){
     if(r.status==='atraso')p.push(`atraso de ${+r.lateMin||0} min (${r.lateWho==='eu'?'meu':'do outro genitor'})`);
     if(r.status==='nao'){p.push(MOT[r.motivo]||'');p.push(r.aviso==='sim'?`com aviso${r.avisoH?' de '+r.avisoH+' h':''}`:'sem aviso prévio')}
     if(r.itens)p.push(ITENS[r.itens]);
+    if(r.quick)p.push('confirmado com um toque');
   }else if(r.type==='contato'){
     p.push(`${r.cCanal||'Ligação'}${r.cTime?' às '+r.cTime:''}`);if(r.cDur)p.push(r.cDur+' min');p.push(CST[r.cStatus]||'');p.push('quem ligou: '+(BY[r.cBy]||''));
   }else if(r.type==='ocor'){
@@ -1509,30 +1527,33 @@ function cRender(){
   const T=today(),m0=T.slice(0,8)+'01',st=cstats(m0,T);
   $('cvBig').textContent=st.prev?`${st.done} de ${st.prev}`:String(st.done);
   $('cvBigLbl').textContent=st.prev?`convívios previstos realizados em ${MES[new Date().getMonth()]}`:`convívios registrados em ${MES[new Date().getMonth()]}`;
-  $('cvChips').innerHTML=[['Com atraso',st.atraso],['Não realizados',st.nao],['Sem registro',st.pend.length],['Contatos',st.cTot]].map(([l,v])=>`<div class="chip">${l}<b>${v}</b></div>`).join('');
+  $('cvChips').innerHTML=[['Com atraso',st.atraso],['Não realizados',st.nao],['Para confirmar',st.pend.length],['Contatos',st.cTot]].map(([l,v])=>`<div class="chip">${l}<b>${v}</b></div>`).join('');
   // pendentes (últimos 60 dias)
-  const p60=new Date();p60.setDate(p60.getDate()-60);const pend=cstats(ymd(p60),T).pend.slice(-6).reverse();
+  const pend=cPendList().slice().reverse();
   $('cvPend').hidden=!pend.length;
-  $('cvPend').innerHTML=`<h3>Datas previstas sem registro</h3>`+pend.map(p=>`<div class="kv"><span>${h(dLong(p.date))} <span class="note">${h(p.kind)}${p.from?' · '+h(p.from):''}</span></span><button type="button" class="ghost" data-reg="${h(p.date)}">Registrar</button></div>`).join('');
+  $('cvPend').innerHTML=`<h3>Para confirmar (${pend.length})</h3><p class="note" style="margin-top:0">Períodos que já começaram. Se tudo correu como combinado, um toque basta.</p>`
+    +(pend.length>1?`<div class="acts" style="margin-bottom:6px"><button type="button" class="pri" data-okall>✓ Todos aconteceram normalmente</button></div>`:'')
+    +pend.map(p=>`<div class="pend1"><div><b>${h(perLabel(p))}</b><div class="note">${h(p.kind)}${p.from?' · busca '+h(p.from):''}${p.to?' · entrega '+h(p.to):''}</div></div><div class="acts"><button type="button" data-prob="${h(p.date)}">Teve problema</button><button type="button" class="pri" data-okp="${h(p.date)}">✓ Normal</button></div></div>`).join('');
+  cBadge();
   const f=$('cvFilter').value,list=sortRecs(C.recs.filter(r=>!f||r.type===f));
-  $('cvList').innerHTML=list.length?list.map(cRow).join(''):`<div class="empty"><p>Nenhum registro ainda.</p><p>Comece pelo regime combinado, na aba Calendário. O app passa a mostrar as datas previstas.</p><button type="button" class="ghost" id="cvDemo">Ver com dados de exemplo</button></div>`;
+  $('cvList').innerHTML=list.length?list.map(cRow).join(''):`<div class="empty"><p>Nenhum registro ainda.</p><p>Comece pelo regime combinado, na aba Agenda. O app monta o calendário sozinho e depois só pede uma confirmação de cada período.</p><button type="button" class="ghost" id="cvDemo">Ver com dados de exemplo</button></div>`;
   if($('cvDemo'))$('cvDemo').onclick=cDemo;
   renderCal();renderRes();renderPrat();
 }
 function renderCal(){
   const y=calM.getFullYear(),m=calM.getMonth(),T=today();
   $('calTitle').textContent=`${MES[m][0].toUpperCase()+MES[m].slice(1)} de ${y}`;
-  const first=ymd(new Date(y,m,1)),last=ymd(new Date(y,m+1,0)),pl=planned(first,last);
+  const first=ymd(new Date(y,m,1)),last=ymd(new Date(y,m+1,0)),pl=planned(ymd(new Date(y,m,-7)),last);
   let html=['D','S','T','Q','Q','S','S'].map(d=>`<span class="cw">${d}</span>`).join('');
   for(let i=0;i<new Date(y,m,1).getDay();i++)html+='<span></span>';
   for(let d=1;d<=new Date(y,m+1,0).getDate();d++){
-    const s=ymd(new Date(y,m,d)),cv=convOn(s),pr=pl.some(p=>p.date===s),other=C.recs.some(r=>r.date===s&&r.type!=='conv');
-    let cls='';if(cv.length){const ss=cv.map(r=>r.status);cls=ss.includes('nao')?'nao':ss.includes('atraso')?'atraso':ss.includes('troca')?'troca':'ok'}else if(pr)cls=s<=T?'pend':'prev';
+    const s=ymd(new Date(y,m,d)),pp=pl.filter(p=>p.date<=s&&p.end>=s).pop(),other=C.recs.some(r=>r.date===s&&r.type!=='conv');let cv=convOn(s);if(!cv.length&&pp)cv=convOn(pp.date);
+    let cls='';if(cv.length){const ss=cv.map(r=>r.status);cls=ss.includes('nao')?'nao':ss.includes('atraso')?'atraso':ss.includes('troca')?'troca':'ok'}else if(pp)cls=pp.date<=T?'pend':'prev';
     html+=`<button type="button" class="cd ${cls}${s===calSel?' sel':''}${s===T?' hoje':''}" data-d="${s}" aria-label="${h(dLong(s))}">${d}${other?'<i></i>':''}</button>`;
   }
   $('cal').innerHTML=html;
-  const p=planOn(calSel),rs=sortRecs(C.recs.filter(r=>r.date===calSel));
-  $('calDay').innerHTML=`<h3>${h(dLong(calSel))}</h3>${p?`<p class="note" style="margin-top:0">Previsto: ${h(p.kind.toLowerCase())}, busca ${h(p.from||'—')}${p.kind==='Fim de semana'?', entrega '+h(DOW[p.toDow])+' '+h(p.to||''):', entrega '+h(p.to||'—')}</p>`:'<p class="note" style="margin-top:0">Sem convívio previsto pelo regime.</p>'}
+  const p=periodOn(calSel),rs=sortRecs(C.recs.filter(r=>r.date===calSel||(p&&r.type==='conv'&&r.date===p.date&&p.date!==calSel)));
+  $('calDay').innerHTML=`<h3>${h(dLong(calSel))}</h3>${p?`<p class="note" style="margin-top:0">Previsto: ${h(p.kind.toLowerCase())}, de ${h(dLong(p.date))}${p.from?' às '+h(p.from):''} até ${h(dLong(p.end))}${p.to?' às '+h(p.to):''}.</p>`:'<p class="note" style="margin-top:0">Sem convivência prevista pelo regime.</p>'}
   ${rs.map(cRow).join('')}<div class="row" style="margin-top:8px"><button type="button" class="pri" data-newd="conv">+ Convívio</button><button type="button" data-newd="contato">+ Contato</button><button type="button" data-newd="comb">+ Combinado</button><button type="button" class="dng" data-newd="ocor">+ Ocorrência</button></div>`;
 }
 function renderRes(){
@@ -1582,19 +1603,22 @@ $('tpl').onclick=async ev=>{const b=ev.target.closest('[data-tpl]');if(!b)return
 $('rgDays').innerHTML=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map((d,i)=>`<label class="dw"><input type="checkbox" value="${i}"><span>${d}</span></label>`).join('');
 function cBind(){
   const R=C.regime;$('rgWith').value=R.with;$('rgAlt').checked=R.alt;$('rgAltStart').value=R.altStart;$('rgAltFrom').value=R.altFrom;$('rgAltToDow').value=R.altToDow;$('rgAltTo').value=R.altTo;
-  $('rgDayFrom').value=R.dayFrom;$('rgDayTo').value=R.dayTo;$('rgOther').value=R.other;$('rgAltBox').hidden=!R.alt;
+  $('rgDayFrom').value=R.dayFrom;$('rgDayTo').value=R.dayTo;$('rgOther').value=R.other;$('rgModel').value=rModel(R);rgVis();
   $('rgDays').querySelectorAll('input').forEach(c=>c.checked=R.days.includes(+c.value));
 }
-const rgSave=()=>{const R=C.regime;R.with=$('rgWith').value;R.alt=$('rgAlt').checked;R.altStart=$('rgAltStart').value;R.altFrom=$('rgAltFrom').value;R.altToDow=$('rgAltToDow').value;R.altTo=$('rgAltTo').value;
-  R.dayFrom=$('rgDayFrom').value;R.dayTo=$('rgDayTo').value;R.other=$('rgOther').value.trim();R.days=[...$('rgDays').querySelectorAll('input:checked')].map(c=>+c.value);$('rgAltBox').hidden=!R.alt;csave();cRender()};
-['rgWith','rgAlt','rgAltStart','rgAltFrom','rgAltToDow','rgAltTo','rgDayFrom','rgDayTo','rgOther'].forEach(id=>$(id).addEventListener('change',rgSave));
+const rgVis=()=>{const md=$('rgModel').value,wk=['alt','todo','alt_dia','semanas'].includes(md)||(md==='custom'&&$('rgAlt').checked);
+  $('rgAltWrap').hidden=md!=='custom';$('rgAltBox').hidden=!wk;$('rgDaysBox').hidden=!(md==='alt_dia'||md==='custom');$('rgToDowWrap').hidden=md==='semanas';
+  $('rgStartLbl').textContent=md==='semanas'?'Dia em que começa uma semana de convivência':'Data de um fim de semana de convivência (dia da busca)'};
+const rgSave=()=>{const R=C.regime;R.with=$('rgWith').value;R.modelo=$('rgModel').value;R.alt=R.modelo==='custom'?$('rgAlt').checked:(R.modelo==='alt'||R.modelo==='alt_dia');R.altStart=$('rgAltStart').value;R.altFrom=$('rgAltFrom').value;R.altToDow=$('rgAltToDow').value;R.altTo=$('rgAltTo').value;
+  R.dayFrom=$('rgDayFrom').value;R.dayTo=$('rgDayTo').value;R.other=$('rgOther').value.trim();R.days=[...$('rgDays').querySelectorAll('input:checked')].map(c=>+c.value);rgVis();csave();cRender()};
+['rgWith','rgModel','rgAlt','rgAltStart','rgAltFrom','rgAltToDow','rgAltTo','rgDayFrom','rgDayTo','rgOther'].forEach(id=>$(id).addEventListener('change',rgSave));
 $('rgDays').onchange=rgSave;
 
 /* ---- calendário ---- */
 $('calPrev').onclick=()=>{calM.setMonth(calM.getMonth()-1);renderCal()};
 $('calNext').onclick=()=>{calM.setMonth(calM.getMonth()+1);renderCal()};
 $('cal').onclick=ev=>{const b=ev.target.closest('[data-d]');if(!b)return;calSel=b.dataset.d;renderCal()};
-$('calDay').onclick=ev=>{const n=ev.target.closest('[data-newd]');if(n){openRec(null,n.dataset.newd,calSel);return}cPick(ev)};
+$('calDay').onclick=ev=>{const n=ev.target.closest('[data-newd]');if(n){const p=periodOn(calSel);openRec(null,n.dataset.newd,n.dataset.newd==='conv'&&p?p.date:calSel);return}cPick(ev)};
 $('rsFrom').onchange=$('rsTo').onchange=renderRes;
 $('cvFilter').onchange=cRender;
 
@@ -1641,13 +1665,19 @@ const cPick=ev=>{const it=ev.target.closest('[data-cid]');if(it){const r=C.recs.
 $('cvList').onclick=cPick;$('cvList').onkeydown=ev=>{if(ev.key==='Enter')cPick(ev)};
 document.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>openRec(null,b.dataset.new));
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>document.querySelector('#tabsConv [data-tab="'+b.dataset.goto+'"]').click());
-$('cvPend').onclick=ev=>{const b=ev.target.closest('[data-reg]');if(b)openRec(null,'conv',b.dataset.reg)};
+const okRec=p=>({id:uid()+Math.random().toString(36).slice(2,5),type:'conv',date:p.date,child:'all',status:'ok',planFrom:p.from||'',planTo:p.to||'',realFrom:p.from||'',realTo:p.to||'',lateMin:'',lateWho:'outro',motivo:'',aviso:'',avisoH:'',itens:'',quick:1,note:'',createdAt:new Date().toISOString(),updatedAt:''});
+$('cvPend').onclick=ev=>{
+  const ok=ev.target.closest('[data-okp]'),pr=ev.target.closest('[data-prob]'),all=ev.target.closest('[data-okall]');
+  if(ok){const p=cPendList().find(x=>x.date===ok.dataset.okp);if(!p)return;const r=okRec(p);C.recs.push(r);csave();cRender();toast('Confirmado: aconteceu normalmente',()=>{C.recs=C.recs.filter(x=>x.id!==r.id);csave();cRender()})}
+  else if(pr){openRec(null,'conv',pr.dataset.prob);$('fStatus').value='atraso';fSync()}
+  else if(all){const ids=cPendList().map(p=>{const r=okRec(p);C.recs.push(r);return r.id});csave();cRender();toast(`${ids.length} períodos confirmados`,()=>{C.recs=C.recs.filter(x=>!ids.includes(x.id));csave();cRender()})}
+};
 
 /* ---- exemplo ---- */
 function cDemo(){
   const T=new Date(),D=n=>{const d=new Date(T);d.setDate(d.getDate()-n);return ymd(d)};
   let fri=new Date(T);fri.setDate(fri.getDate()-((fri.getDay()+2)%7)-7);// sexta de duas semanas atrás
-  C.regime=Object.assign(cBlank().regime,{alt:true,altStart:ymd(fri),altFrom:'18:00',altToDow:'0',altTo:'18:00',days:[3],dayFrom:'18:00',dayTo:'20:30',other:'Férias escolares divididas pela metade. Aniversário das crianças alternado a cada ano.'});
+  C.regime=Object.assign(cBlank().regime,{modelo:'alt_dia',alt:true,altStart:ymd(fri),altFrom:'18:00',altToDow:'0',altTo:'18:00',days:[3],dayFrom:'18:00',dayTo:'20:30',other:'Férias escolares divididas pela metade. Aniversário das crianças alternado a cada ano.'});
   const pl=planned(D(45),D(1)),now=new Date().toISOString(),R=[];
   pl.forEach((p,i)=>{if(i===pl.length-2)return;const k=i%5;
     R.push(Object.assign({id:uid()+i,type:'conv',date:p.date,child:'all',planFrom:p.from,planTo:p.to,createdAt:now,updatedAt:'',note:'',itens:'ok'},
@@ -1670,14 +1700,14 @@ function makeConvPDF(from,to){
   const T=(x,yy,s,sz=10,b=false,c=INK,al='l')=>{const w=tw(s,sz,b);const xx=al==='r'?x-w:x;ops.push(`BT /F${b?2:1} ${sz} Tf ${col(c)} rg ${xx.toFixed(2)} ${(H-yy).toFixed(2)} Td (${enc(s)}) Tj ET`)};
   const R=(x,yy,w,hh,c)=>ops.push(`${col(c)} rg ${x} ${(H-yy-hh).toFixed(2)} ${w} ${hh} re f`);
   const L=(x1,yy,x2,c=LINE,lw=.6)=>ops.push(`${col(c)} RG ${lw} w ${x1} ${(H-yy).toFixed(2)} m ${x2} ${(H-yy).toFixed(2)} l S`);
-  const page=()=>{ops=[];pages.push(ops);R(0,0,W,6,TEAL);T(M,26,pdfName()+' · Registro de convívio',8,false,MUT);y=48};
+  const page=()=>{ops=[];pages.push(ops);R(0,0,W,6,TEAL);T(M,26,pdfName()+' · Agenda de Convivência',8,false,MUT);y=48};
   const need=n=>{if(y+n>H-50)page()};
   const head=s=>{need(46);y+=10;T(M,y+12,s,13,true,TEAL);y+=20;L(M,y,W-M,TEAL,1);y+=10};
   const para=(s,sz=9.5,c=INK,ind=0)=>{for(const l of wrapT(s,W-2*M-ind,sz)){need(13);T(M+ind,y+10,l,sz,false,c);y+=sz+3.5}};
   const st=cstats(from,to),opt=id=>$(id).checked;
   page();
   R(M,y,W-2*M,92,TEAL);
-  T(M+18,y+30,'Registro de convívio',20,true,[1,1,1]);
+  T(M+18,y+30,'Agenda de Convivência',20,true,[1,1,1]);
   T(M+18,y+50,`Período: ${dBR(from)} a ${dBR(to)}  ·  Gerado em ${new Date().toLocaleDateString('pt-BR')}`,10,false,[.85,.93,.91]);
   T(M+18,y+76,st.prev?`Convívios realizados: ${st.done} de ${st.prev} previstos`:`Convívios realizados: ${st.done}`,14,true,[1,1,1]);
   y+=112;
@@ -1685,8 +1715,9 @@ function makeConvPDF(from,to){
   if(S.children.length){T(M,y,'Filhos: '+S.children.map(k=>k.name+(k.birth?' ('+age(k.birth)+')':'')).join(', '),10,false,MUT);y+=16}
   head('Regime combinado');
   const Rg=C.regime,rl=[`Períodos de convívio ${Rg.with==='eu'?'com quem registra':'com o outro genitor'}${S.settings.nOther&&Rg.with!=='eu'?' ('+S.settings.nOther+')':''}.`];
-  if(Rg.alt&&Rg.altStart)rl.push(`Fins de semana alternados, a partir de ${dBR(Rg.altStart)}: busca ${DOW[pd(Rg.altStart).getDay()]} às ${Rg.altFrom||'—'}, entrega ${DOW[+Rg.altToDow]} às ${Rg.altTo||'—'}.`);
-  if(Rg.days.length)rl.push(`Toda ${Rg.days.map(d=>DOW[d]).join(', ')}: das ${Rg.dayFrom||'—'} às ${Rg.dayTo||'—'}.`);
+  const md=rModel(Rg);if(md!=='nenhum')rl.push('Modelo: '+RMODEL[md]+'.');
+  if(Rg.altStart&&(['alt','todo','alt_dia','semanas'].includes(md)||(md==='custom'&&Rg.alt)))rl.push(md==='semanas'?`Semanas alternadas, a partir de ${dBR(Rg.altStart)}: começa ${DOW[pd(Rg.altStart).getDay()]} às ${Rg.altFrom||'—'} e termina no mesmo dia da semana seguinte às ${Rg.altTo||'—'}.`:`${md==='todo'?'Todos os fins de semana':'Fins de semana alternados'}, a partir de ${dBR(Rg.altStart)}: busca ${DOW[pd(Rg.altStart).getDay()]} às ${Rg.altFrom||'—'}, entrega ${DOW[+Rg.altToDow]} às ${Rg.altTo||'—'}.`);
+  if(Rg.days.length&&(md==='alt_dia'||md==='custom'))rl.push(`Toda ${Rg.days.map(d=>DOW[d]).join(', ')}: das ${Rg.dayFrom||'—'} às ${Rg.dayTo||'—'}.`);
   if(Rg.other)rl.push('Outras regras: '+Rg.other);
   if(rl.length===1)rl.push('Regime não informado no app.');
   rl.forEach(l=>{para('•  '+l);y+=2});
@@ -2065,9 +2096,9 @@ wireTabs('tabsPat','m-pat','pa-');
 function timeline(from,to){
   const it=[],inR=d=>d&&d>=from&&d<=to,o=id=>$(id).checked;
   if(o('dsConv'))C.recs.filter(r=>inR(r.date)).forEach(r=>{
-    if(r.type==='conv'&&(r.status!=='ok'||o('dsConvOk')))it.push({d:r.date,t:r.planFrom||'',src:'Convívio',title:'Convívio · '+ST[r.status],c:r.status==='nao'?PC.ACC:r.status==='atraso'?PC.AMB:r.status==='troca'?PC.BLU:PC.TEAL,det:recDetail(r),note:r.note,at:r.createdAt});
-    if(r.type==='contato'&&r.cStatus!=='ok')it.push({d:r.date,t:r.cTime||'',src:'Convívio',title:'Contato · '+CST[r.cStatus],c:PC.ACC,det:recDetail(r),note:r.note,at:r.createdAt});
-    if(r.type==='comb')it.push({d:r.date,t:r.mTime||'',src:'Convívio',title:'Combinado',c:PC.INK,det:recDetail(r),note:r.note,at:r.createdAt})});
+    if(r.type==='conv'&&(r.status!=='ok'||o('dsConvOk')))it.push({d:r.date,t:r.planFrom||'',src:'Convivência',title:'Convívio · '+ST[r.status],c:r.status==='nao'?PC.ACC:r.status==='atraso'?PC.AMB:r.status==='troca'?PC.BLU:PC.TEAL,det:recDetail(r),note:r.note,at:r.createdAt});
+    if(r.type==='contato'&&r.cStatus!=='ok')it.push({d:r.date,t:r.cTime||'',src:'Convivência',title:'Contato · '+CST[r.cStatus],c:PC.ACC,det:recDetail(r),note:r.note,at:r.createdAt});
+    if(r.type==='comb')it.push({d:r.date,t:r.mTime||'',src:'Convivência',title:'Combinado',c:PC.INK,det:recDetail(r),note:r.note,at:r.createdAt})});
   if(o('dsOcor'))C.recs.filter(r=>r.type==='ocor'&&inR(r.date)).forEach(r=>it.push({d:r.date,t:r.oTime||'',src:'Ocorrência',title:'Ocorrência · '+(OCAT[r.oCat]||''),c:PC.ACC,det:recDetail(r),note:r.note,at:r.createdAt}));
   if(o('dsRel'))RL.eps.filter(e=>inR(e.date)).forEach(e=>it.push({d:e.date,t:e.time||'',src:'Relações',title:(RCL[e.cat]||'')+' · '+GRAV[e.grav],c:e.grav==='grave'?PC.ACC:e.grav==='moderado'?PC.AMB:PC.TEAL,det:[e.kids?'filhos presentes':'',e.test?'testemunhas: '+e.test:'',e.prova?'provas: '+e.prova:'',e.bo==='sim'?'BO registrado'+(e.boNum?' nº '+e.boNum:''):''].filter(Boolean).join(' · '),note:e.desc,at:e.createdAt}));
   if(o('dsDesp'))S.gastos.filter(g=>inR(g.date)).forEach(g=>it.push({d:g.date,t:'',src:'Gastos',title:'Gasto · '+g.desc+' · '+fmt(g.amount),c:PC.INK,det:[g.cat,kidOf(g.childId),'pagou: '+(GPAID[g.paid]||''),g.proof?'':'sem comprovante'].filter(Boolean).join(' · '),note:g.note,at:g.createdAt}));
@@ -2214,8 +2245,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.15';
+const APP_VERSION='1.16';
 const CHANGELOG=[
+  {v:'1.16',d:'2026-11-28',itens:['O módulo Convívio passa a se chamar Agenda de Convivência.','Modelos prontos de regime: fins de semana alternados, todo fim de semana, alternados com dia na semana, semanas alternadas ou personalizado.','O calendário marca o período inteiro, de sexta a domingo.','Depois de cada período, basta confirmar com um toque, ou tocar em Todos aconteceram normalmente.']},
   {v:'1.15',d:'2026-11-28',itens:['O módulo passa a se chamar Gastos dos filhos.','Nova aba Do mês: lance os gastos ocasionais e veja quanto foi gasto em cada mês, com gráfico dos últimos 12 meses e média mensal.','Novo PDF mês a mês na aba Relatório, para levar ao(à) advogado(a).','Novas categorias: Mesada, Celular e internet, Festas e passeios.']},
   {v:'1.14',d:'2026-11-28',itens:['Removido o quadro “Seus dados não saem deste celular” abaixo do resumo. Ele só aparece se o navegador não conseguir salvar os dados.']},
   {v:'1.13',d:'2026-11-28',itens:['Removido o aviso extra de privacidade abaixo do resumo. O aviso completo continua no botão LGPD, no topo, e no fim da página.']},
@@ -2369,7 +2401,7 @@ function setMod(m){
   MODS.forEach(k=>{$('h-'+k).hidden=k!==m;$('m-'+k).hidden=k!==m});
   document.querySelectorAll('.mods button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mod===m));
   try{localStorage.setItem('ldc.mod',m)}catch(e){}
-  ({desp:render,conv:cRender,rel:rRender,pat:pRender,dos:dRender,seg:sRender})[m]();
+  ({desp:render,conv:cRender,rel:rRender,pat:pRender,dos:dRender,seg:sRender})[m]();cBadge();
 }
 document.querySelectorAll('.mods button').forEach(b=>b.onclick=()=>setMod(b.dataset.mod));
 document.querySelectorAll('[data-gomod]').forEach(b=>b.onclick=()=>setMod(b.dataset.gomod));

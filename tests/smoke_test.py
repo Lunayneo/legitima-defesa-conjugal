@@ -63,7 +63,7 @@ async def main():
         assert await pg.is_hidden('#fsHi'), 'pergunta sobre a letra não sumiu'
         print('  ok')
 
-        print('Despesas e pensão')
+        print('Gastos dos filhos')
         await pg.click('#demo')
         await pg.click('#tabsDesp [data-tab=div]')
         await pg.fill('#pFixed', '1000'); await pg.dispatch_event('#pFixed', 'change')
@@ -84,8 +84,19 @@ async def main():
         await pg.click('#tabsDesp [data-tab=rel]')
         await save_download(pg, '#gmPdf', 'gastos-mes-a-mes.pdf')
 
-        print('Convívio')
+        print('Agenda de Convivência')
         await pg.click('[data-mod=conv]'); await pg.click('#cvDemo')
+        pend = await pg.locator('#cvPend [data-okp]').count()
+        assert pend >= 1, 'não apareceu período para confirmar'
+        await pg.click('#cvPend [data-okp]')
+        assert await pg.locator('#cvPend [data-okp]').count() == pend - 1, 'confirmar com um toque não registrou'
+        await pg.click('#tabsConv [data-tab=cal]')
+        await pg.select_option('#rgModel', 'todo')
+        n = await pg.evaluate("document.querySelectorAll('#cal .cd.prev, #cal .cd.pend, #cal .cd.ok, #cal .cd.atraso, #cal .cd.nao, #cal .cd.troca').length")
+        assert n >= 8, f'todo fim de semana marcou poucos dias ({n})'
+        await pg.select_option('#rgModel', 'alt_dia')
+        await pg.click('#tabsConv [data-tab=reg]')
+        print('  ok confirmar com um toque e modelos de regime')
         await pg.click('#tabsConv [data-tab=res]')
         await save_download(pg, '#cvPdf', 'convivio.pdf')
 
