@@ -2180,9 +2180,9 @@ const lgpdOpen=()=>{const d=$('lgpdDlg');if(d.open)return;
 /* Primeira abertura: um aviso curto no topo (não bloqueia a tela) até a pessoa tocar em "Entendi". */
 const lgpdAck=()=>{if(!SECS.lgpdOk){SECS.lgpdOk=new Date().toLocaleDateString('sv');secSave()}lgpdFirst()};
 /* Depois do aviso de privacidade, pergunta uma vez se a pessoa quer a letra maior. */
-const fsAskShow=()=>!SECS.fsAsked;
+const fsAskShow=()=>!SECS.fsAsk2;
 const lgpdFirst=()=>{$('lgpdHi').hidden=!!SECS.lgpdOk;$('fsHi').hidden=!fsAskShow();$('priv').hidden=!SECS.lgpdOk&&canStore};
-const fsAskDone=()=>{SECS.fsAsked=1;secSave();lgpdFirst()};
+const fsAskDone=()=>{SECS.fsAsk2=1;secSave();lgpdFirst()};
 $('fsHiYes').onclick=()=>{fsAskDone();$('fsBtn').click()};$('fsHiNo').onclick=fsAskDone;
 $('lgpdBtn').onclick=$('lgpdLink').onclick=$('lgpdHiMore').onclick=()=>lgpdOpen();
 $('lgpdHiOk').onclick=lgpdAck;
@@ -2192,7 +2192,7 @@ const FS_NAMES={auto:'Automático','1':'Normal','1.15':'Grande','1.3':'Muito gra
 const fsShow=()=>{const f=SECS.fs||'1';$('fsNow').textContent=FS_NAMES[f]||'Normal';document.querySelectorAll('input[name=fs]').forEach(r=>r.checked=r.value===f)};
 const fsOpen=()=>{fsShow();const d=$('fsDlg');d.showModal();d.scrollTop=0};
 $('fsBtn').onclick=fsOpen;$('fsOpen2').onclick=fsOpen;$('fsClose').onclick=()=>$('fsDlg').close();
-document.querySelectorAll('input[name=fs]').forEach(r=>r.onchange=()=>{SECS.fs=r.value;SECS.fsAsked=1;secSave();fsZoom(r.value);fsShow()});
+document.querySelectorAll('input[name=fs]').forEach(r=>r.onchange=()=>{SECS.fs=r.value;SECS.fsAsk2=1;secSave();fsZoom(r.value);fsShow()});
 fsShow();
 window.addEventListener('pageshow',()=>fsZoom(SECS.fs||'1'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SECS.fs==='auto')fsZoom('auto')});
