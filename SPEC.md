@@ -56,6 +56,7 @@ Um aplicativo web (PWA) para celular que ajuda pais e mães em separação, guar
 - **Cabeçalho (faixa verde):** nome do app + "por Lunay Costa, especialista em Direito"; botões **Salvar no celular** e **Dados só neste aparelho** (leva a Segurança).
 - **Grade de módulos com ícones:** 3 colunas no celular, 6 no desktop. Todos sempre visíveis, sem rolagem lateral.
   - Despesas e pensão (carteira) · Convívio (calendário) · **Relações de risco** (triângulo) · Patrimônio (casa) · Dossiê (documento) · **Segurança** (escudo com cadeado)
+  - Abaixo dos módulos, um botão em largura total **Livros de Lunay Costa na Amazon** (ícone de livro aberto) abre a coleção na Amazon em nova aba. Tem a classe `.credit`, então some no modo discreto.
   - Relações de risco e Segurança ficam em **alerta**: borda e fundo coral e um ponto coral que pulsa (sem pulsar quando o sistema pede menos movimento). Quando abertos, coral sólido.
 - Abaixo da grade, o resumo do módulo: título, número principal e caixas de resumo.
 - Aviso de privacidade expansível: "Seus dados não saem deste celular".
