@@ -73,6 +73,17 @@ async def main():
         await pg.click('#tabsDesp [data-tab=rel]')
         await save_download(pg, '#pdfBtn', 'despesas.pdf')
 
+        print('Gastos do mês')
+        await pg.click('#tabsDesp [data-tab=mes]')
+        assert 'Dentista' in await pg.inner_text('#gmList'), 'gastos do exemplo não apareceram no mês atual'
+        await pg.click('#gAdd'); await pg.fill('#gAmt', '250,00'); await pg.fill('#gDesc', 'Óculos de teste')
+        await pg.click('#gForm button[type=submit]')
+        assert 'Óculos de teste' in await pg.inner_text('#gmList'), 'gasto novo não apareceu no mês'
+        await pg.click('#gmPrev')
+        assert 'Passeio da escola' in await pg.inner_text('#gmList'), 'mês anterior não mostrou os gastos dele'
+        await pg.click('#tabsDesp [data-tab=rel]')
+        await save_download(pg, '#gmPdf', 'gastos-mes-a-mes.pdf')
+
         print('Convívio')
         await pg.click('[data-mod=conv]'); await pg.click('#cvDemo')
         await pg.click('#tabsConv [data-tab=res]')

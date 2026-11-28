@@ -1,6 +1,6 @@
 // Service worker: funciona offline. Não guarda nem envia dados do usuário,
 // só os arquivos do próprio app (e as fontes, quando disponíveis).
-const VERSION = 'ldc-v16';
+const VERSION = 'ldc-v17';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 

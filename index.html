@@ -206,6 +206,22 @@ html[data-fsz=l] .topbtns{zoom:.92}html[data-fsz=xl] .topbtns{zoom:.82}html[data
 .fstop .fsbtns{display:flex;gap:8px;margin-left:auto}
 .fstop .fsbtns button{min-height:44px;padding:0 14px}
 .fstop .fsbtns button:not(.pri){background:#fff;color:#10544b;border-color:#b9cfca}
+#tabsDesp{grid-template-columns:repeat(5,minmax(0,1fr))}
+html[data-fsz=l] #tabsDesp,html[data-fsz=xl] #tabsDesp{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:340px){#tabsDesp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+nav.tabs button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mnav{display:flex;align-items:center;gap:8px}.mnav h2{flex:1;text-align:center;margin:0}
+.mnav button{min-width:48px;padding:0;font-size:24px;line-height:1}
+.mbig{text-align:center;margin:12px 0 8px}.mbig .mnum{font:700 clamp(28px,8vw,36px)/1.1 Outfit,Inter,sans-serif;color:light-dark(var(--brand),#8fe0d2)}.mbig .lbl{color:var(--muted);font-size:14px}
+.mchart{display:flex;align-items:flex-end;gap:4px;margin-top:10px}
+.mchart button{flex:1;min-width:0;min-height:0;padding:4px 0 0;border:0;background:none;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:150px}
+.mchart button[aria-current=true]{background:var(--brand2)}
+.mchart .stk{display:flex;flex-direction:column;justify-content:flex-end;width:70%;max-width:28px}
+.mchart .stk i{display:block}.mchart .stk .o{background:#d39a1c;border-radius:4px 4px 0 0}.mchart .stk .f{background:var(--brand)}
+.mchart .stk i:only-child,.mchart .stk .o[style*="height:0"]+.f{border-radius:4px 4px 0 0}
+.mchart small{font-size:11px;color:var(--muted);margin-top:4px}
+.mchart button[aria-current=true] small{color:var(--ink);font-weight:700}
+.mleg{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-top:10px}.mleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}.mleg .f{background:var(--brand)}.mleg .o{background:#d39a1c}
 .brandrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1 1 auto}
 .fsbtn{flex:none;min-width:44px;min-height:44px;padding:0 10px!important;justify-content:center;font:700 16px Outfit,Inter,sans-serif!important}
 .fsbtn small{font-size:12px;margin-right:1px}
@@ -267,9 +283,9 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       </button>
       </div>
     </div>
-    <nav class="mods" aria-label="Módulos"><button type="button" class="mod" data-mod="desp" aria-selected="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg><span>Despesas e pensão</span></button><button type="button" class="mod" data-mod="conv" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg><span>Convívio</span></button><button type="button" class="mod alerta" data-mod="rel" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/></svg><span>Relações de risco</span></button><button type="button" class="mod" data-mod="pat" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Patrimônio</span></button><button type="button" class="mod" data-mod="dos" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/></svg><span>Dossiê</span></button><button type="button" class="mod" data-mod="seg" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Configurações</span></button><a class="livros credit" href="https://www.amazon.com.br/dp/B0H6T42QDC?binding=kindle_edition" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg><span>Livros de Lunay Costa na Amazon</span></a></nav>
+    <nav class="mods" aria-label="Módulos"><button type="button" class="mod" data-mod="desp" aria-selected="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg><span>Gastos dos filhos</span></button><button type="button" class="mod" data-mod="conv" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg><span>Convívio</span></button><button type="button" class="mod alerta" data-mod="rel" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/></svg><span>Relações de risco</span></button><button type="button" class="mod" data-mod="pat" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Patrimônio</span></button><button type="button" class="mod" data-mod="dos" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/></svg><span>Dossiê</span></button><button type="button" class="mod" data-mod="seg" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Configurações</span></button><a class="livros credit" href="https://www.amazon.com.br/dp/B0H6T42QDC?binding=kindle_edition" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg><span>Livros de Lunay Costa na Amazon</span></a></nav>
     <div id="h-desp">
-    <h1>Despesas dos filhos</h1>
+    <h1>Gastos dos filhos</h1>
     <div class="big">
       <div><div class="num" id="tot">R$ 0,00</div><div class="lbl">custo mensal estimado dos filhos</div></div>
       <div id="otherBox" hidden><div class="num" style="font-size:clamp(26px,6vw,34px)" id="otherVal"></div><div class="lbl" id="otherLbl"></div></div>
@@ -302,13 +318,15 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
 
   <div id="m-desp">
   <nav class="tabs" id="tabsDesp" role="tablist">
-    <button role="tab" data-tab="desp" aria-selected="true">Despesas</button>
+    <button role="tab" data-tab="desp" aria-selected="true">Fixos</button>
+    <button role="tab" data-tab="mes" aria-selected="false">Do mês</button>
     <button role="tab" data-tab="filhos" aria-selected="false">Filhos</button>
     <button role="tab" data-tab="div" aria-selected="false">Pensão</button>
     <button role="tab" data-tab="rel" aria-selected="false">Relatório</button>
   </nav>
 
   <section class="panel" id="p-desp">
+    <p class="note" style="margin:0 0 10px">Gastos que se repetem, como escola, plano de saúde e aluguel. Eles entram sozinhos em cada mês da aba <b>Do mês</b>.</p>
     <div class="row" style="margin-bottom:12px">
       <select id="fChild" aria-label="Filtrar por filho" style="width:auto;margin:0"></select>
       <select id="fCat" aria-label="Filtrar por categoria" style="width:auto;margin:0"></select>
@@ -317,6 +335,23 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <div class="card" id="catCard"><h3>Por categoria (valor mensal)</h3><div class="bars" id="bars"></div></div>
     <div class="card"><div id="list"></div></div>
     <div class="card" id="onceCard" hidden><h3>Gastos únicos (fora da média mensal)</h3><div id="onceList"></div></div>
+  </section>
+
+  <section class="panel" id="p-mes" hidden>
+    <div class="card">
+      <div class="mnav"><button type="button" id="gmPrev" aria-label="Mês anterior">‹</button><h2 id="gmLabel"></h2><button type="button" id="gmNext" aria-label="Próximo mês">›</button></div>
+      <div class="mbig"><div class="mnum" id="gmTot"></div><div class="lbl">gasto com os filhos neste mês</div></div>
+      <div id="gmKv"></div>
+      <div class="acts" style="margin-top:12px"><button class="pri add" type="button" id="gAdd"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Gasto do mês</button></div>
+    </div>
+    <div class="card"><h3>Gastos lançados neste mês</h3><div id="gmList"></div></div>
+    <div class="card" id="gmFixCard"><details class="sc"><summary id="gmFixSum"></summary><div id="gmFix"></div></details></div>
+    <div class="card">
+      <h3>Últimos 12 meses</h3>
+      <div class="mchart" id="gmChart"></div>
+      <div class="mleg"><span><i class="f"></i>Fixos</span><span><i class="o"></i>Ocasionais</span></div>
+      <p class="note" id="gmAvg"></p>
+    </div>
   </section>
 
   <section class="panel" id="p-filhos" hidden>
@@ -372,6 +407,13 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
   </section>
 
   <section class="panel" id="p-rel" hidden>
+    <div class="card">
+      <h2>Gastos mês a mês (PDF)</h2>
+      <p class="note">Mostra, mês a mês, os gastos fixos, os ocasionais, o total, o que o outro genitor pagou direto e a pensão recebida, com a média mensal do período. Bom para levar ao(à) advogado(a).</p>
+      <label style="max-width:260px">Período<select id="gmPer"><option value="6">Últimos 6 meses</option><option value="12" selected>Últimos 12 meses</option><option value="24">Últimos 24 meses</option></select></label>
+      <div class="acts"><button class="pri rep" type="button" id="gmPdf"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M12.5 11v6M9.5 14.5l3 3 3-3"/></svg>Gerar PDF mês a mês</button></div>
+      <p class="note warn" id="gmMsg" hidden></p>
+    </div>
     <div class="card">
       <h2>Relatório em PDF</h2>
       <p class="note">O PDF é montado aqui no celular, com a lista de despesas, os totais por filho e por categoria e, se quiser, a divisão por renda.</p>
@@ -730,7 +772,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <h2>Dossiê geral</h2>
     <p class="note">Um PDF único com o resumo de cada módulo e uma linha do tempo com os fatos do período, em ordem de data. É o documento para levar ao advogado ou à Defensoria.</p>
     <div class="g2"><label>De<input type="date" id="dsFrom"></label><label>Até<input type="date" id="dsTo"></label></div>
-    <label class="chk"><input type="checkbox" id="dsDesp" checked> Despesas dos filhos e contribuição do outro genitor</label>
+    <label class="chk"><input type="checkbox" id="dsDesp" checked> Gastos dos filhos (fixos e do mês) e contribuição do outro genitor</label>
     <label class="chk"><input type="checkbox" id="dsPay" checked> Pensão recebida</label>
     <label class="chk"><input type="checkbox" id="dsConv" checked> Convívio (atrasos, não realizados, trocas, contatos e combinados)</label>
     <label class="chk"><input type="checkbox" id="dsConvOk"> Incluir também os convívios realizados normalmente</label>
@@ -824,6 +866,31 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       <button type="button" class="dng" id="eDel" hidden>Excluir</button>
       <span class="sp"></span>
       <button type="button" id="eCancel">Cancelar</button>
+      <button class="pri" type="submit">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="gDlg">
+  <form id="gForm" method="dialog">
+    <h2 id="gT">Gasto do mês</h2>
+    <div class="g2">
+      <label>Valor (R$)<input id="gAmt" inputmode="decimal" required placeholder="0,00"></label>
+      <label>Data<input id="gDate" type="date" required></label>
+    </div>
+    <label>O que foi<input id="gDesc" required maxlength="80" placeholder="Ex.: dentista, uniforme, passeio da escola"></label>
+    <div class="g2">
+      <label>Categoria<select id="gCat"></select></label>
+      <label>Para qual filho<select id="gChild"></select></label>
+      <label>Quem pagou<select id="gPaid"><option value="eu">Eu</option><option value="outro">Outro genitor</option><option value="ambos">Dividido entre os dois</option></select></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="gProof"> Tenho comprovante</label>
+    <label>Observação (só fatos)<textarea id="gNote" maxlength="300"></textarea></label>
+    <p class="note" id="gStamp"></p>
+    <div class="row">
+      <button type="button" class="dng" id="gDel" hidden>Excluir</button>
+      <span class="sp"></span>
+      <button type="button" id="gCancel">Cancelar</button>
       <button class="pri" type="submit">Salvar</button>
     </div>
   </form>
@@ -1066,7 +1133,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
 <script>
 {
 const KEY='ldc.despesasFilhos.v1';
-const CATS=['Alimentação','Moradia','Educação','Saúde','Vestuário','Transporte','Lazer e cultura','Higiene e cuidados','Atividades extras','Babá / cuidador(a)','Outros'];
+const CATS=['Alimentação','Moradia','Educação','Saúde','Vestuário','Transporte','Lazer e cultura','Higiene e cuidados','Atividades extras','Babá / cuidador(a)','Mesada','Celular e internet','Festas e passeios','Outros'];
 const FREQ={mensal:['Mensal',1],semanal:['Semanal',52/12],bimestral:['Bimestral',1/2],trimestral:['Trimestral',1/3],semestral:['Semestral',1/6],anual:['Anual',1/12],unica:['Única',0]};
 const PAID={eu:'Eu',outro:'Outro genitor (in natura)',ambos:'Dividido'};
 const $=id=>document.getElementById(id);
@@ -1074,9 +1141,9 @@ const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const fmt=v=>(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const parse=s=>{s=String(s||'').replace(/[^\d,.-]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return isFinite(n)&&n>0?Math.round(n*100)/100:0};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const blank=()=>({children:[],expenses:[],pay:[],settings:{residents:3,nMe:'',nOther:'',iMe:0,iOther:0,cash:0,cashNote:'',period:'',fixed:0,dueDay:10,payStart:''}});
+const blank=()=>({children:[],expenses:[],gastos:[],pay:[],settings:{residents:3,nMe:'',nOther:'',iMe:0,iOther:0,cash:0,cashNote:'',period:'',fixed:0,dueDay:10,payStart:''}});
 let S=blank(),canStore=true;
-try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw));S.settings=Object.assign(blank().settings,S.settings)}catch(e){canStore=false}
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw));S.settings=Object.assign(blank().settings,S.settings);if(!Array.isArray(S.gastos))S.gastos=[]}catch(e){canStore=false}
 function save(){persist()}
 
 const kidName=id=>(S.children.find(k=>k.id===id)||{}).name||'—';
@@ -1224,9 +1291,9 @@ $('kids').onclick=async ev=>{
   const e=ev.target.closest('[data-editkid]');
   if(e){const k=S.children.find(x=>x.id===e.dataset.editkid);if(!k)return;editKid=k.id;$('kName').value=k.name;$('kBirth').value=k.birth||'';$('kSubmit').textContent='Salvar alterações';$('kCancel').hidden=false;$('kName').focus();return}
   const b=ev.target.closest('[data-delkid]');if(!b)return;const id=b.dataset.delkid;
-  if(!await ask('Remover filho?',`As despesas só de ${kidName(id)} também serão removidas.`,'Remover'))return;
+  if(!await ask('Remover filho?',`As despesas e os gastos só de ${kidName(id)} também serão removidos.`,'Remover'))return;
   if(editKid===id)kidReset();
-  S.children=S.children.filter(k=>k.id!==id);S.expenses=S.expenses.filter(e=>e.childId!==id);save();render()};
+  S.children=S.children.filter(k=>k.id!==id);S.expenses=S.expenses.filter(e=>e.childId!==id);S.gastos=S.gastos.filter(g=>g.childId!==id);save();render()};
 $('residents').onchange=()=>{S.settings.residents=Math.max(1,parseInt($('residents').value)||1);save();render()};
 
 /* ---------- settings ---------- */
@@ -1241,6 +1308,10 @@ function loadDemo(){
   S.expenses=[E('Mensalidade escolar','Educação',1450,'mensal',a,'eu'),E('Creche','Educação',980,'mensal',b,'eu'),E('Plano de saúde','Saúde',620,'mensal','all','ambos'),
   E('Aluguel','Moradia',2400,'mensal','all','eu',{house:true}),E('Luz, água e internet','Moradia',480,'mensal','all','eu',{house:true}),E('Supermercado (parte das crianças)','Alimentação',900,'mensal','all','eu',{proof:false}),
   E('Material escolar','Educação',1100,'anual','all','eu'),E('Natação','Atividades extras',220,'mensal',a,'outro'),E('Roupas e calçados','Vestuário',1800,'anual','all','eu',{proof:false}),E('Óculos','Saúde',650,'unica',a,'eu',{date:'2026-08-15'})];
+  const ago=(n,day)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-n);d.setDate(Math.min(day,28));return ymd(d)},nowI=new Date().toISOString();
+  const G=(n,day,desc,cat,amount,childId,paid,o={})=>Object.assign({id:uid()+Math.random().toString(36).slice(2,5),date:ago(n,day),desc,cat,amount,childId,paid,proof:true,note:'',createdAt:nowI,updatedAt:nowI},o);
+  S.gastos=[G(0,3,'Dentista (restauração)','Saúde',380,a,'eu'),G(1,12,'Tênis para educação física','Vestuário',290,b,'eu',{proof:false}),G(1,20,'Passeio da escola','Educação',150,a,'outro'),
+  G(2,8,'Remédio (antibiótico)','Saúde',96,b,'eu'),G(3,15,'Presente de aniversário de colega','Festas e passeios',80,a,'eu',{proof:false}),G(4,2,'Uniforme escolar','Vestuário',420,'all','ambos'),G(5,22,'Consulta com oftalmologista','Saúde',350,a,'eu')];
   S.settings.residents=3;S.settings.iMe=6500;S.settings.iOther=0;S.settings.cash=800;S.settings.cashNote='Deposita até o dia 10';S.settings.nOther='Carlos';
   save();bindAll();render();
   toast('Exemplo carregado. Use “Apagar tudo” para começar do zero.');
@@ -1999,6 +2070,7 @@ function timeline(from,to){
     if(r.type==='comb')it.push({d:r.date,t:r.mTime||'',src:'Convívio',title:'Combinado',c:PC.INK,det:recDetail(r),note:r.note,at:r.createdAt})});
   if(o('dsOcor'))C.recs.filter(r=>r.type==='ocor'&&inR(r.date)).forEach(r=>it.push({d:r.date,t:r.oTime||'',src:'Ocorrência',title:'Ocorrência · '+(OCAT[r.oCat]||''),c:PC.ACC,det:recDetail(r),note:r.note,at:r.createdAt}));
   if(o('dsRel'))RL.eps.filter(e=>inR(e.date)).forEach(e=>it.push({d:e.date,t:e.time||'',src:'Relações',title:(RCL[e.cat]||'')+' · '+GRAV[e.grav],c:e.grav==='grave'?PC.ACC:e.grav==='moderado'?PC.AMB:PC.TEAL,det:[e.kids?'filhos presentes':'',e.test?'testemunhas: '+e.test:'',e.prova?'provas: '+e.prova:'',e.bo==='sim'?'BO registrado'+(e.boNum?' nº '+e.boNum:''):''].filter(Boolean).join(' · '),note:e.desc,at:e.createdAt}));
+  if(o('dsDesp'))S.gastos.filter(g=>inR(g.date)).forEach(g=>it.push({d:g.date,t:'',src:'Gastos',title:'Gasto · '+g.desc+' · '+fmt(g.amount),c:PC.INK,det:[g.cat,kidOf(g.childId),'pagou: '+(GPAID[g.paid]||''),g.proof?'':'sem comprovante'].filter(Boolean).join(' · '),note:g.note,at:g.createdAt}));
   if(o('dsPay')){S.pay.filter(p=>inR(p.date)).forEach(p=>it.push({d:p.date,t:'',src:'Pensão',title:'Pensão recebida · '+fmt(p.amount),c:PC.TEAL,det:`referente a ${ymLabel(p.ref)} · ${p.forma}${p.proof?'':' · sem comprovante'}`,note:p.note}));
     payMonths().filter(x=>inR(x.due)&&x.cls&&x.cls!=='s-ok'&&x.due<today()).forEach(x=>it.push({d:x.due,t:'',src:'Pensão',title:'Pensão de '+ymLabel(x.ym)+' · '+x.s,c:x.cls==='s-nao'?PC.ACC:PC.AMB,det:`devido ${fmt(x.dueVal)} · recebido ${fmt(x.paid)}`}))}
   if(o('dsPat')){P.bens.filter(b=>inR(b.data)).forEach(b=>it.push({d:b.data,t:'',src:'Patrimônio',title:'Compra · '+b.desc,c:PC.TEAL,det:bemFacts(b).slice(0,2).join(' · ')}));
@@ -2022,7 +2094,7 @@ function makeDossie(from,to){
   if(S.settings.nMe){o.T(o.M,o.y,'Elaborado por: '+S.settings.nMe,10,false,PC.MUT);o.y+=16}
   if(S.children.length){o.T(o.M,o.y,'Filhos: '+S.children.map(k=>k.name+(k.birth?' ('+age(k.birth)+')':'')).join(', '),10,false,PC.MUT);o.y+=16}
   o.head('Resumo');const rows=[];const no=S.settings.nOther||'Outro genitor';
-  if($('dsDesp').checked){const t=totals(),cb=contrib(t);rows.push(['Custo mensal estimado dos filhos',fmt(t.total)],[`   Pago por ${no} (pensão em dinheiro e in natura)`,`${fmt(cb.other)} (${Math.round(cb.pct*100)}%)`],['   Arcado por quem registra',fmt(cb.mine),1])}
+  if($('dsDesp').checked){const t=totals(),cb=contrib(t);rows.push(['Custo mensal estimado dos filhos',fmt(t.total)],[`   Pago por ${no} (pensão em dinheiro e in natura)`,`${fmt(cb.other)} (${Math.round(cb.pct*100)}%)`],['   Arcado por quem registra',fmt(cb.mine),1]);const gs=S.gastos.filter(g=>g.date>=from&&g.date<=to);if(gs.length)rows.push(['Gastos ocasionais lançados no período',`${fmt(gs.reduce((t,g)=>t+g.amount,0))} (${gs.length})`])}
   if($('dsPay').checked&&+S.settings.fixed>0&&S.settings.payStart){const ms=payMonths().filter(x=>x.due>=from&&x.due<=to),t=payTotals(ms);rows.push(['Pensão fixada por mês',fmt(S.settings.fixed)],['   Devido no período / recebido',`${fmt(t.due)} / ${fmt(t.paid)}`],['   Em aberto no período',fmt(t.open),t.open>0?1:0],['   Meses com atraso, pagamento parcial ou sem pagamento',t.late,t.late?1:0])}
   if($('dsConv').checked||$('dsOcor').checked){const st=cstats(from,to);if($('dsConv').checked)rows.push(['Convívios realizados / previstos pelo regime',`${st.done} / ${st.prev}`],['   Com atraso',st.atraso],['   Não realizados (sem aviso prévio)',`${st.nao} (${st.semAviso})`,st.nao?1:0],['   Contatos não atendidos ou negados',st.cNa+st.cNeg]);if($('dsOcor').checked)rows.push(['Ocorrências no convívio (com BO)',`${st.ocor.length} (${st.ocor.filter(r=>r.oBO==='sim').length})`,st.ocor.length?1:0])}
   if($('dsRel').checked){const eps=RL.eps.filter(e=>e.date>=from&&e.date<=to),mk=Object.keys(RL.marks).filter(k=>RBEH[k]);rows.push(['Comportamentos de risco marcados',mk.length,mk.some(k=>RGRAVE.includes(k))?1:0],['Episódios no período (graves)',`${eps.length} (${eps.filter(e=>e.grav==='grave').length})`,eps.some(e=>e.grav==='grave')?1:0])}
@@ -2058,7 +2130,7 @@ function persist(){
   try{writePlain();canStore=true}catch(e){canStore=false}
   $('storeWarn').hidden=canStore;$('priv').hidden=canStore;if(!canStore)$('priv').open=true;
 }
-function applyState(d){d=d||{};const dd=d.desp||{};S=Object.assign(blank(),dd);S.settings=Object.assign(blank().settings,dd.settings||{});['children','expenses','pay'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
+function applyState(d){d=d||{};const dd=d.desp||{};S=Object.assign(blank(),dd);S.settings=Object.assign(blank().settings,dd.settings||{});['children','expenses','gastos','pay'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
   cLoad(d.conv);rLoad(d.rel);pLoad(d.pat);bindAll();bindPay();cBind()}
 function renderAll(){setMod(curMod)}
 const okPin=p=>/^\d{4,8}$/.test(p);
@@ -2142,8 +2214,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.14';
+const APP_VERSION='1.15';
 const CHANGELOG=[
+  {v:'1.15',d:'2026-11-28',itens:['O módulo passa a se chamar Gastos dos filhos.','Nova aba Do mês: lance os gastos ocasionais e veja quanto foi gasto em cada mês, com gráfico dos últimos 12 meses e média mensal.','Novo PDF mês a mês na aba Relatório, para levar ao(à) advogado(a).','Novas categorias: Mesada, Celular e internet, Festas e passeios.']},
   {v:'1.14',d:'2026-11-28',itens:['Removido o quadro “Seus dados não saem deste celular” abaixo do resumo. Ele só aparece se o navegador não conseguir salvar os dados.']},
   {v:'1.13',d:'2026-11-28',itens:['Removido o aviso extra de privacidade abaixo do resumo. O aviso completo continua no botão LGPD, no topo, e no fim da página.']},
   {v:'1.12',d:'2026-11-28',itens:['A pergunta sobre aumentar a letra agora aparece no topo da tela.']},
@@ -2182,6 +2255,104 @@ const fsAskDone=()=>{SECS.fsAsk2=1;secSave();lgpdFirst()};
 $('fsHiYes').onclick=()=>{fsAskDone();$('fsBtn').click()};$('fsHiNo').onclick=fsAskDone;
 $('lgpdBtn').onclick=$('lgpdLink').onclick=()=>lgpdOpen();
 $('lgpdClose').onclick=()=>{lgpdAck();$('lgpdDlg').close()};
+/* ================= GASTOS DO MÊS ================= */
+/* Fixos (aba Fixos, valor mensal estimado) entram sozinhos em todo mês desde a data cadastrada.
+   Ocasionais = S.gastos do mês + despesas "única" com data naquele mês. Só somas simples. */
+const GPAID={eu:'eu',outro:'outro genitor',ambos:'dividido'};
+const ymOf=d=>String(d||'').slice(0,7);
+const ymNow=()=>today().slice(0,7);
+const ymAdd=(ym,n)=>{let [y,m]=ym.split('-').map(Number);m+=n;while(m>12){m-=12;y++}while(m<1){m+=12;y--}return y+'-'+String(m).padStart(2,'0')};
+const ymLong=ym=>{const [y,m]=ym.split('-');return MES[+m-1]+' de '+y};
+const shareOther=e=>e.paid==='outro'?1:e.paid==='ambos'?.5:0;
+const kidOf=id=>id==='all'?'Todos os filhos':kidName(id);
+function monthData(ym){
+  const fixos=S.expenses.filter(e=>e.freq!=='unica'&&(!e.date||ymOf(e.date)<=ym));
+  const occ=[...S.gastos.filter(g=>ymOf(g.date)===ym).map(g=>Object.assign({src:'g'},g)),...S.expenses.filter(e=>e.freq==='unica'&&ymOf(e.date)===ym).map(e=>Object.assign({src:'e'},e))].sort((a,b)=>b.date.localeCompare(a.date));
+  let fix=0,occT=0,other=0;
+  fixos.forEach(e=>{const m=monthly(e);fix+=m;other+=m*shareOther(e)});
+  occ.forEach(g=>{occT+=g.amount;other+=g.amount*shareOther(g)});
+  const pens=S.pay.filter(p=>p.ref===ym).reduce((t,p)=>t+(+p.amount||0),0);
+  return{ym,fixos,occ,fix,occT,total:fix+occT,other,pens};
+}
+const firstYm=()=>{const ds=[...S.gastos.map(g=>g.date),...S.expenses.filter(e=>e.freq==='unica').map(e=>e.date)].filter(Boolean).sort();return ds.length?ymOf(ds[0]):null};
+function periodStats(endYm,n){
+  const ms=[];for(let i=n-1;i>=0;i--)ms.push(monthData(ymAdd(endYm,-i)));
+  const f=firstYm(),used=f?ms.filter(x=>x.ym>=f):[];const base=used.length?used:[ms[ms.length-1]];
+  const sum=base.reduce((t,x)=>t+x.total,0);return{ms,base,avg:sum/base.length,sum};
+}
+let gmYm=ymNow();
+function renderMes(){
+  if(gmYm>ymNow())gmYm=ymNow();
+  const d=monthData(gmYm),no=S.settings.nOther||'outro genitor';
+  $('gmLabel').textContent=ymLong(gmYm);$('gmNext').disabled=gmYm>=ymNow();
+  $('gmTot').textContent=fmt(d.total);
+  $('gmKv').innerHTML=`<div class="kv"><span>Fixos (estimados, entram todo mês)</span><b>${fmt(d.fix)}</b></div><div class="kv"><span>Ocasionais (lançados no mês)</span><b>${fmt(d.occT)}</b></div><div class="kv"><span>Pago direto por ${h(no)}</span><b>${fmt(d.other)}</b></div>`+(d.pens?`<div class="kv"><span>Pensão recebida referente ao mês</span><b>${fmt(d.pens)}</b></div>`:'');
+  const row=g=>`<div class="item" data-gid="${h(g.id)}" data-src="${g.src}" tabindex="0" role="button"><div class="d"><div>${h(g.desc)}${g.proof?'':'<span class="tag n">sem comprovante</span>'}</div><div class="m">${dBR(g.date)} · ${h(g.cat)} · ${h(kidOf(g.childId))} · pagou: ${h(GPAID[g.paid]||'')}</div></div><div class="val">${fmt(g.amount)}</div></div>`;
+  $('gmList').innerHTML=d.occ.length?d.occ.map(row).join(''):`<div class="empty"><p>Nenhum gasto lançado em ${h(ymLong(gmYm))}.</p><p>Lance aqui o que não se repete todo mês: dentista, óculos, uniforme, passeio, presente de aniversário.</p></div>`;
+  $('gmFixCard').hidden=!d.fixos.length;
+  $('gmFixSum').innerHTML=`<span>Gastos fixos que entram neste mês (${d.fixos.length}): ${fmt(d.fix)}</span>`;
+  $('gmFix').innerHTML=d.fixos.map(e=>`<div class="kv"><span>${h(e.desc)} <span class="note">· ${h(e.cat)}</span></span><b>${fmt(monthly(e))}</b></div>`).join('')+'<p class="note">Para mudar um gasto fixo, use a aba Fixos.</p>';
+  const st=periodStats(ymNow(),12),mx=Math.max(...st.ms.map(x=>x.total),1),HH=118;
+  $('gmChart').innerHTML=st.ms.map(x=>{const ho=x.occT/mx*HH,hf=x.fix/mx*HH;return `<button type="button" data-ym="${x.ym}" aria-current="${x.ym===gmYm}" aria-label="${h(ymLong(x.ym))}: ${fmt(x.total)}"><span class="stk">${ho>0?`<i class="o" style="height:${ho.toFixed(1)}px"></i>`:''}${hf>0?`<i class="f" style="height:${hf.toFixed(1)}px"></i>`:''}</span><small>${MES[+x.ym.slice(5)-1].slice(0,3)}</small></button>`}).join('');
+  $('gmAvg').innerHTML=`Média mensal: <b>${fmt(st.avg)}</b> (${st.base.length} ${st.base.length===1?'mês':'meses'}${firstYm()?', desde o primeiro gasto lançado':''}). Toque numa barra para ver o mês.`;
+}
+const _renderG=render;render=function(){_renderG();renderMes()};
+$('gmPrev').onclick=()=>{gmYm=ymAdd(gmYm,-1);renderMes()};
+$('gmNext').onclick=()=>{if(gmYm<ymNow()){gmYm=ymAdd(gmYm,1);renderMes()}};
+$('gmChart').onclick=ev=>{const b=ev.target.closest('[data-ym]');if(b){gmYm=b.dataset.ym;renderMes()}};
+$('gCat').innerHTML=CATS.map(c=>`<option>${h(c)}</option>`).join('');
+let gEdit=null;
+function openGasto(g){
+  gEdit=g?g.id:null;$('gT').textContent=g?'Editar gasto':'Gasto do mês';$('gDel').hidden=!g;
+  $('gChild').innerHTML=`<option value="all">Todos os filhos</option>`+S.children.map(k=>`<option value="${h(k.id)}">${h(k.name)}</option>`).join('');
+  $('gAmt').value=g?g.amount.toLocaleString('pt-BR',{minimumFractionDigits:2}):'';
+  $('gDate').value=g?g.date:(gmYm===ymNow()?today():gmYm+'-01');
+  $('gDesc').value=g?g.desc:'';$('gCat').value=g?g.cat:'Saúde';
+  $('gChild').value=g&&(g.childId==='all'||S.children.some(k=>k.id===g.childId))?g.childId:(S.children.length===1?S.children[0].id:'all');
+  $('gPaid').value=g?g.paid:'eu';$('gProof').checked=g?!!g.proof:false;$('gNote').value=g?g.note||'':'';
+  $('gStamp').textContent=g&&g.createdAt?'Registrado em '+stampBR(g.createdAt)+(g.updatedAt&&g.updatedAt!==g.createdAt?' · editado em '+stampBR(g.updatedAt):''):'';
+  const dl=$('gDlg');dl.showModal();dl.scrollTop=0;
+}
+$('gAdd').onclick=()=>openGasto(null);
+$('gCancel').onclick=()=>$('gDlg').close();
+$('gAmt').oninput=()=>$('gAmt').setCustomValidity('');
+$('gForm').addEventListener('submit',ev=>{
+  ev.preventDefault();const amt=parse($('gAmt').value);
+  if(!amt){$('gAmt').setCustomValidity('Informe um valor maior que zero');$('gAmt').reportValidity();return}
+  const now=new Date().toISOString(),old=S.gastos.find(x=>x.id===gEdit);
+  const g={id:gEdit||uid(),date:$('gDate').value,desc:$('gDesc').value.trim(),cat:$('gCat').value,amount:amt,childId:$('gChild').value,paid:$('gPaid').value,proof:$('gProof').checked,note:$('gNote').value.trim(),createdAt:old&&old.createdAt?old.createdAt:now,updatedAt:now};
+  const i=S.gastos.findIndex(x=>x.id===g.id);if(i>=0)S.gastos[i]=g;else S.gastos.unshift(g);
+  gmYm=ymOf(g.date)>ymNow()?ymNow():ymOf(g.date);save();render();$('gDlg').close();toast(i>=0?'Gasto atualizado':'Gasto salvo neste aparelho');
+});
+$('gDel').onclick=()=>{const i=S.gastos.findIndex(x=>x.id===gEdit);if(i<0)return;const [r]=S.gastos.splice(i,1);save();render();$('gDlg').close();toast('Gasto excluído',()=>{S.gastos.splice(i,0,r);save();render()})};
+const gPick=ev=>{const it=ev.target.closest('.item');if(!it)return;if(it.dataset.src==='e'){const e=S.expenses.find(x=>x.id===it.dataset.gid);if(e)openExp(e)}else{const g=S.gastos.find(x=>x.id===it.dataset.gid);if(g)openGasto(g)}};
+$('gmList').onclick=gPick;$('gmList').onkeydown=ev=>{if(ev.key==='Enter')gPick(ev)};
+function makeMesPDF(n){
+  const end=ymNow(),st=periodStats(end,n),first=st.ms[0].ym,no=S.settings.nOther||'Outro genitor';
+  const o=PDFDoc(pdfName()+' · Gastos dos filhos mês a mês');
+  o.cover('Gastos dos filhos mês a mês',`Período: ${ymLong(first)} a ${ymLong(end)}  ·  Gerado em ${new Date().toLocaleDateString('pt-BR')}`,'Média mensal: '+fmt(st.avg));
+  if(S.settings.nMe){o.T(o.M,o.y,'Elaborado por: '+S.settings.nMe,10,false,PC.MUT);o.y+=16}
+  if(S.children.length){o.T(o.M,o.y,'Filhos: '+S.children.map(k=>k.name+(k.birth?' ('+age(k.birth)+')':'')).join(', '),10,false,PC.MUT);o.y+=16}
+  const occAll=st.ms.flatMap(x=>x.occ),sum=(a,k)=>a.reduce((t,x)=>t+x[k],0);
+  o.head('Resumo');
+  o.rows([['Média mensal dos gastos (fixos + ocasionais)',fmt(st.avg)],['   Meses considerados na média',String(st.base.length)+(firstYm()?' (desde o primeiro gasto lançado)':'')],
+    ['Gastos fixos estimados por mês (hoje)',fmt(st.ms[st.ms.length-1].fix)],['Gastos ocasionais no período',`${fmt(sum(occAll,'amount'))} (${occAll.length})`],
+    [`Pago direto por ${no} no período`,fmt(sum(st.ms,'other'))],['Pensão recebida no período (pelo mês de referência)',fmt(sum(st.ms,'pens'))]]);
+  o.head('Mês a mês');
+  const C=[o.M+250,o.M+325,o.M+400,o.M+468,o.W-o.M-4],HDR=['Fixos','Ocasionais','Total','Pago p/ outro','Pensão rec.'];
+  const line=(lab,vals,b,c)=>{o.need(18);o.T(o.M+4,o.y+12,lab,9.5,b,c||PC.INK);vals.forEach((v,i)=>o.T(C[i],o.y+12,v,9.5,b||i===2,c||PC.INK,'r'));o.y+=18;o.L(o.M,o.y,o.W-o.M)};
+  o.need(18);o.T(o.M+4,o.y+12,'Mês',8.5,true,PC.MUT);HDR.forEach((t,i)=>o.T(C[i],o.y+12,t,8.5,true,PC.MUT,'r'));o.y+=18;o.L(o.M,o.y,o.W-o.M,PC.TEAL,1);
+  st.ms.forEach(x=>line(ymLong(x.ym),[fmt(x.fix),fmt(x.occT),fmt(x.total),fmt(x.other),fmt(x.pens)]));
+  line('Total do período',[fmt(sum(st.ms,'fix')),fmt(sum(st.ms,'occT')),fmt(sum(st.ms,'total')),fmt(sum(st.ms,'other')),fmt(sum(st.ms,'pens'))],true,PC.TEAL);
+  const byCat={};occAll.forEach(g=>byCat[g.cat]=(byCat[g.cat]||0)+g.amount);
+  if(occAll.length){o.head('Ocasionais por categoria');o.rows(Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([c,v])=>[c,fmt(v)]))}
+  o.head('Gastos ocasionais lançados');
+  if(!occAll.length)o.para('Nenhum gasto ocasional lançado no período.',9.5,PC.MUT);
+  occAll.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(g=>o.entry(dBR(g.date),g.desc+' · '+fmt(g.amount),PC.INK,g.cat,[`${kidOf(g.childId)} · pagou: ${GPAID[g.paid]||''} · ${g.proof?'com comprovante':'sem comprovante'}`,g.note?'Obs.: '+g.note:''],g.createdAt?'Registrado em '+stampBR(g.createdAt):''));
+  o.need(60);o.y+=16;o.para('Valores informados pelo(a) próprio(a) usuário(a). Os gastos fixos são estimativas mensais (valor vezes frequência) e entram em todos os meses a partir da data cadastrada. São apenas somas simples, sem correção monetária, juros ou cálculo de pensão. Documento gerado apenas neste aparelho. Não substitui orientação jurídica.',8.5,PC.MUT);
+  return o.finish();
+}
+$('gmPdf').onclick=()=>{let u;try{u=makeMesPDF(+$('gmPer').value||12)}catch(e){toast('Não foi possível montar o PDF');return}offer(`gastos-mes-a-mes-${today()}.pdf`,u,'gmMsg')};
 /* ================= TAMANHO DO TEXTO ================= */
 const FS_NAMES={auto:'Automático','1':'Normal','1.15':'Grande','1.3':'Muito grande'};
 const fsShow=()=>{const f=SECS.fs||'1';$('fsNow').textContent=FS_NAMES[f]||'Normal';document.querySelectorAll('input[name=fs]').forEach(r=>r.checked=r.value===f)};

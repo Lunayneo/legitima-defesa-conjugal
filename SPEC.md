@@ -57,7 +57,7 @@ Um aplicativo web (PWA) para celular que ajuda pais e mães em separação, guar
 - **Compartilhar:** janela com a mensagem pronta e o link fixo `APP_URL`; botões "Enviar pelo WhatsApp" (`wa.me/?text=`), "Outros apps" (Web Share, quando existe) e "Copiar mensagem". Tem a classe `.credit`, então some no modo discreto. Avisa para pensar se o celular de quem recebe é visto por outra pessoa.
 - **Versão:** abaixo do rodapé, "Versão X · O que mudou" abre o histórico (`APP_VERSION` e `CHANGELOG` no JS). Fica visível também no modo discreto, por isso os textos do histórico não citam o nome do app nem do autor.
 - **Grade de módulos com ícones:** 3 colunas no celular, 6 no desktop. Todos sempre visíveis, sem rolagem lateral.
-  - Despesas e pensão (carteira) · Convívio (calendário) · **Relações de risco** (triângulo) · Patrimônio (casa) · Dossiê (documento) · **Configurações** (engrenagem; é o módulo de segurança e privacidade)
+  - Gastos dos filhos (carteira; antes "Despesas e pensão") · Convívio (calendário) · **Relações de risco** (triângulo) · Patrimônio (casa) · Dossiê (documento) · **Configurações** (engrenagem; é o módulo de segurança e privacidade)
   - Abaixo dos módulos, um botão em largura total **Livros de Lunay Costa na Amazon** (ícone de livro aberto) abre a coleção na Amazon em nova aba. Tem a classe `.credit`, então some no modo discreto.
   - Só Relações de risco fica em **alerta**: borda e fundo coral e um ponto coral que pulsa (sem pulsar quando o sistema pede menos movimento). Quando abertos, coral sólido.
 - Botões de ação (adicionar, gerar PDF, Salvar) ficam **à direita**, com ícone (+ para adicionar, documento com seta para relatório). Filtros ficam à esquerda. Nas janelas de cadastro: Excluir à esquerda, Cancelar e Salvar à direita.
@@ -92,9 +92,9 @@ Tipografia: títulos em Outfit 600/700; texto em Inter 16 px. Alvos de toque de 
 
 ## 4. Módulos
 
-### 4.1 Despesas e pensão
+### 4.1 Gastos dos filhos (antes "Despesas e pensão")
 
-**Abas:** Despesas · Filhos · Pensão · Relatório
+**Abas:** Fixos · Do mês · Filhos · Pensão · Relatório (5 colunas; em texto Grande/Muito grande ou tela ≤ 340 px, 3 + 2)
 
 **Despesa:** descrição, categoria, valor, frequência, filho (ou todos), quem paga hoje, data, "despesa da casa (rateio por morador)", "tenho comprovante", observação.
 
@@ -110,6 +110,10 @@ Tipografia: títulos em Outfit 600/700; texto em Inter 16 px. Alvos de toque de 
 - Contribuição do outro = pensão em dinheiro por mês + despesas pagas por ele (in natura) + metade das divididas.
 - Fica com quem registra = custo total − contribuição do outro.
 - Divisão por renda (opcional, só com as duas rendas): parte de cada um proporcional à renda líquida. Só com a própria renda: mostra a porcentagem dela que vai para os filhos.
+
+**Do mês (gastos reais):** navegação ‹ mês › (até o mês atual). Total do mês = **fixos** (valor mensal estimado de cada despesa não "única", contado em todo mês a partir da data dela, ou sempre se não tiver data) + **ocasionais** (`S.gastos` com data no mês + despesas "única" com data no mês). Mostra também quanto o outro genitor pagou direto (fixos e ocasionais com "outro" inteiro e "dividido" pela metade) e a pensão recebida com aquele mês de referência. Lista dos ocasionais (tocar edita), lista recolhida dos fixos, gráfico de barras dos últimos 12 meses (fixos em verde, ocasionais em âmbar; tocar numa barra abre o mês) e **média mensal** dos meses desde o primeiro gasto ocasional lançado (ou só o mês atual, se não houver). Lançamento: valor, data (hoje por padrão), o que foi, categoria, filho, quem pagou, comprovante, observação, `createdAt`/`updatedAt`. Categorias novas: Mesada, Celular e internet, Festas e passeios.
+
+**PDF mês a mês** (aba Relatório): últimos 6, 12 ou 24 meses; resumo (média, ocasionais, pago pelo outro, pensão recebida), tabela mês a mês (fixos, ocasionais, total, pago pelo outro, pensão), ocasionais por categoria e a lista dos ocasionais com "Registrado em…". Só somas simples.
 
 **Filhos:** nome e data de nascimento, com **edição** e remoção (remover apaga as despesas só daquele filho). Moradores da casa servem para o rateio.
 
@@ -234,6 +238,7 @@ Botão no topo com instruções para iPhone (Safari → Compartilhar → Adicion
 S = {
   children: [{ id, name, birth /*YYYY-MM-DD*/ }],
   expenses: [{ id, desc, cat, amount, freq, childId /*'all'|id*/, paid /*eu|outro|ambos*/, date, house, proof, note }],
+  gastos: [{ id, date, desc, cat, amount, childId, paid, proof, note, createdAt, updatedAt }],   // gastos do mês (ocasionais)
   pay: [{ id, date, amount, ref /*YYYY-MM*/, forma, proof, note }],
   settings: { residents, nMe, nOther, iMe, iOther, cash, cashNote, period, fixed, dueDay, payStart /*YYYY-MM*/ }
 }
