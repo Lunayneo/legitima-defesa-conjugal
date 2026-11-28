@@ -2039,8 +2039,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.3';
+const APP_VERSION='1.4';
 const CHANGELOG=[
+  {v:'1.4',d:'2026-11-28',itens:['Nova mensagem do botão Compartilhar, para quem está se separando, já se separou ou vive uma relação difícil, com ou sem filhos.']},
   {v:'1.3',d:'2026-11-28',itens:['O botão vermelho agora se chama Esconder.']},
   {v:'1.2',d:'2026-11-28',itens:['Botão Compartilhar, com envio pelo WhatsApp.','Número da versão e esta lista do que mudou, no fim da página.']},
   {v:'1.1',d:'2026-11-28',itens:['Botão dos livros do autor, abaixo dos módulos.']},
@@ -2050,7 +2051,7 @@ const APP_URL='https://lunayneo.github.io/legitima-defesa-conjugal/';
 $('verN').textContent=APP_VERSION;
 $('verBtn').onclick=()=>{$('verList').innerHTML=CHANGELOG.map(c=>'<li><b>Versão '+h(c.v)+' · '+dBR(c.d)+'</b><ul>'+c.itens.map(i=>'<li>'+h(i)+'</li>').join('')+'</ul></li>').join('');$('verDlg').showModal()};
 $('verClose').onclick=()=>$('verDlg').close();
-const shareMsg=()=>'Conheça o app Legítima Defesa Conjugal: ajuda pais e mães em separação a registrar despesas dos filhos, pensão, convívio e cuidados, e a gerar PDFs para levar ao(à) advogado(a). É gratuito e os dados ficam só no seu celular.\n'+APP_URL;
+const shareMsg=()=>'Conheça o app Legítima Defesa Conjugal. É para quem vive uma relação difícil, está se separando ou já se separou, com ou sem filhos. Ajuda a registrar fatos e situações de risco, pensão e despesas dos filhos, convívio e patrimônio, e gera PDFs para levar ao(à) advogado(a) ou à Defensoria. Traz também cuidados práticos e telefones de ajuda. É gratuito e os dados ficam só no seu celular.\n'+APP_URL;
 $('shareBtn').onclick=()=>{$('shText').textContent=shareMsg();$('shNative').hidden=!navigator.share;$('shDlg').showModal()};
 $('shWa').onclick=()=>{window.open('https://wa.me/?text='+encodeURIComponent(shareMsg()),'_blank','noopener')};
 $('shNative').onclick=async()=>{try{await navigator.share({title:'Legítima Defesa Conjugal',text:shareMsg().replace('\n'+APP_URL,''),url:APP_URL})}catch(e){}};
