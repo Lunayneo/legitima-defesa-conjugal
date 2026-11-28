@@ -62,7 +62,7 @@ Um aplicativo web (PWA) para celular que ajuda pais e mães em separação, guar
   - Só Relações de risco fica em **alerta**: borda e fundo coral e um ponto coral que pulsa (sem pulsar quando o sistema pede menos movimento). Quando abertos, coral sólido.
 - Botões de ação (adicionar, gerar PDF, Salvar) ficam **à direita**, com ícone (+ para adicionar, documento com seta para relatório). Filtros ficam à esquerda. Nas janelas de cadastro: Excluir à esquerda, Cancelar e Salvar à direita.
 - Abaixo da grade, o resumo do módulo: título, número principal e caixas de resumo.
-- Aviso de privacidade expansível: "Seus dados não saem deste celular".
+- Quadro "Seus dados não saem deste celular" (`#priv`): fica **escondido**; só aparece, aberto, quando o navegador não consegue salvar (`canStore` falso), para mostrar o alerta `#storeWarn`. Removido da tela normal na 1.14, a pedido do autor.
 - **LGPD:** botão pequeno "LGPD" (escudo com check) no cabeçalho e linha "Privacidade (LGPD)… Saiba mais" acima da versão, no fim da página (visível também no modo discreto). Ambos abrem a janela "Privacidade e LGPD": o que fica no aparelho (inclusive PDFs e backup), o que o app não faz, transparência (GitHub e Google Fonts veem só o endereço de internet; Amazon e WhatsApp têm regras próprias) e direitos na prática (Apagar tudo, Salvar backup).
 - **Aviso de LGPD:** não há aviso automático na primeira abertura (o cartão foi removido na 1.13, a pedido do autor). O aviso completo fica no botão **LGPD** do topo e no link "Saiba mais" do fim da página; tocar em Entendi grava a data em `ldc.sec.lgpdOk`, mostrada depois na janela.
 - Rodapé do autor: informa que os livros estão à venda na Amazon (com link) e aponta o botão da tela principal.

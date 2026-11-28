@@ -289,7 +289,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
 </header>
 
 <main class="wrap">
-  <details class="priv" id="priv">
+  <details class="priv" id="priv" hidden>
     <summary>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
       Seus dados não saem deste celular
@@ -1163,14 +1163,14 @@ function render(){
   <div class="kv"><span>${h(no)} paga hoje</span><b>${fmt(cb.other)}/mês</b></div>
   <div class="kv"><span>Parte da sua renda que vai para os filhos</span><b>${Math.round(cb.mine/me*100)}%</b></div>
   <p class="note">${cb.other<sh.vb-0.5?`${h(no)} contribui <b>${fmt(sh.vb-cb.other)}</b> por mês a menos do que a parte proporcional.`:`${h(no)} contribui o equivalente à parte proporcional ou mais.`}</p>`:'');
-  $('storeWarn').hidden=canStore;
+  $('storeWarn').hidden=canStore;$('priv').hidden=canStore;
 }
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('#tabsDesp button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#tabsDesp button').forEach(x=>x.setAttribute('aria-selected',x===b));
   document.querySelectorAll('#m-desp section.panel').forEach(p=>p.hidden=p.id!=='p-'+b.dataset.tab);
-  const pv=$('priv'),top=pv.getBoundingClientRect().bottom+scrollY;if(scrollY>top)scrollTo({top});
+  const top=document.querySelector('main').getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top});
 });
 $('lockBtn').onclick=()=>{$('priv').open=true;$('priv').scrollIntoView({behavior:'smooth',block:'center'})};
 $('fChild').onchange=$('fCat').onchange=render;
@@ -1363,7 +1363,7 @@ $('bkLoad').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if
 $('wipe').onclick=async()=>{if(!await ask('Apagar todos os dados?','Filhos, despesas, rendas e registros de convívio serão apagados deste aparelho. Isso não pode ser desfeito. Se quiser, salve um backup antes.','Apagar tudo'))return;
   S=blank();C=cBlank();try{localStorage.removeItem(KEY);localStorage.removeItem(CKEY)}catch(e){}bindAll();cBind();render();cRender();toast('Dados apagados deste aparelho')};
 
-if(!canStore)$('priv').open=true;
+if(!canStore){$('priv').hidden=false;$('priv').open=true}
 
 /* ================= MÓDULO: REGISTRO DE CONVÍVIO ================= */
 const CKEY='ldc.convivio.v1';
@@ -1681,7 +1681,7 @@ $('cvWipe').onclick=()=>$('wipe').onclick();
 document.querySelectorAll('#tabsConv button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#tabsConv button').forEach(x=>x.setAttribute('aria-selected',x===b));
   document.querySelectorAll('#m-conv section.panel').forEach(p=>p.hidden=p.id!=='c-'+b.dataset.tab);
-  const pv=$('priv'),top=pv.getBoundingClientRect().bottom+scrollY;if(scrollY>top)scrollTo({top});
+  const top=document.querySelector('main').getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top});
   if(b.dataset.tab==='cal')renderCal();
 });
 
@@ -1691,7 +1691,7 @@ function wireTabs(nav,mod,prefix,on){
   document.querySelectorAll('#'+nav+' button').forEach(b=>b.onclick=()=>{
     document.querySelectorAll('#'+nav+' button').forEach(x=>x.setAttribute('aria-selected',x===b));
     document.querySelectorAll('#'+mod+' section.panel').forEach(p=>p.hidden=p.id!==prefix+b.dataset.tab);
-    const pv=$('priv'),top=pv.getBoundingClientRect().bottom+scrollY;if(scrollY>top)scrollTo({top});
+    const top=document.querySelector('main').getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top});
     if(on)on(b.dataset.tab);
   });
 }
@@ -2051,12 +2051,12 @@ async function encSnap(){const iv=crypto.getRandomValues(new Uint8Array(12));con
 async function openVault(v,pin){const salt=ub64(v.salt),key=await deriveKey(pin,salt);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(v.iv)},key,ub64(v.ct));return{key,salt,data:JSON.parse(new TextDecoder().decode(pt))}}
 const PLAIN=[KEY,CKEY,RKEY,PKEY];
 function writePlain(){localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(CKEY,JSON.stringify(C));localStorage.setItem(RKEY,JSON.stringify(RL));localStorage.setItem(PKEY,JSON.stringify(P))}
-async function flushNow(){clearTimeout(pTimer);pTimer=null;if(!vKey||locked)return;try{localStorage.setItem(VKEY,JSON.stringify(await encSnap()));canStore=true}catch(e){canStore=false}$('storeWarn').hidden=canStore}
+async function flushNow(){clearTimeout(pTimer);pTimer=null;if(!vKey||locked)return;try{localStorage.setItem(VKEY,JSON.stringify(await encSnap()));canStore=true}catch(e){canStore=false}$('storeWarn').hidden=canStore;$('priv').hidden=canStore}
 function persist(){
   if(locked)return;
   if(vKey){clearTimeout(pTimer);pTimer=setTimeout(flushNow,200);return}
   try{writePlain();canStore=true}catch(e){canStore=false}
-  $('storeWarn').hidden=canStore;if(!canStore)$('priv').open=true;
+  $('storeWarn').hidden=canStore;$('priv').hidden=canStore;if(!canStore)$('priv').open=true;
 }
 function applyState(d){d=d||{};const dd=d.desp||{};S=Object.assign(blank(),dd);S.settings=Object.assign(blank().settings,dd.settings||{});['children','expenses','pay'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
   cLoad(d.conv);rLoad(d.rel);pLoad(d.pat);bindAll();bindPay();cBind()}
@@ -2142,8 +2142,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.13';
+const APP_VERSION='1.14';
 const CHANGELOG=[
+  {v:'1.14',d:'2026-11-28',itens:['Removido o quadro “Seus dados não saem deste celular” abaixo do resumo. Ele só aparece se o navegador não conseguir salvar os dados.']},
   {v:'1.13',d:'2026-11-28',itens:['Removido o aviso extra de privacidade abaixo do resumo. O aviso completo continua no botão LGPD, no topo, e no fim da página.']},
   {v:'1.12',d:'2026-11-28',itens:['A pergunta sobre aumentar a letra agora aparece no topo da tela.']},
   {v:'1.11',d:'2026-11-28',itens:['O app começa sempre com a letra no tamanho Normal e pergunta uma vez se você quer aumentar.']},
