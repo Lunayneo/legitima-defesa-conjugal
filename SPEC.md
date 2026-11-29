@@ -71,7 +71,11 @@ Um aplicativo web (PWA) para celular que ajuda pais e mães em separação, guar
 - Rodapé com o crédito do autor e o aviso de que o app não substitui orientação jurídica.
 - Em **modo discreto**, todo crédito ao autor some e o nome vira "Organizador familiar".
 
-### Identidade visual
+### Visual M3 (desde a 1.26)
+
+Grafite com um único destaque verde-água no escuro, e a versão clara correspondente. **Configurações → Aparência:** Automático (segue o celular), Escuro ou Claro (`ldc.sec.theme`, aplicado no `<head>` por `thApply`, que também ajusta o `theme-color`). Tokens: `--bg` #0F1413 / #F5F8F7, `--card` #18201F / #fff, `--ink` #F1F6F4 / #0F1614, `--muted` #A9BAB6 / #4B5B58, `--line` #2A3432 / #CBD6D3, destaque `--acc2` #6FD3BF / #0B6B5C, alerta `--al` #FF8A7A / #B42318. O topo deixa de ser a faixa verde: fundo do tema, nome do app, botão **⋯** (menu com Salvar no celular, Compartilhar o app, Dados só neste aparelho e Privacidade (LGPD)) e **AA**. Módulos com ícones de linha numa cor só; o aberto fica preenchido com o destaque (Sinais de perigo usa o coral). Abaixo dos módulos, o cartão discreto **Conheça seus direitos · Livros de Lunay Costa, especialista em Direito ›** (classe `.credit`). O resumo de cada módulo (título, número grande e quadros) fica **centralizado**; em Sinais de perigo o número é coral. A parte de baixo (abas e conteúdo) não mudou.
+
+### Identidade visual (anterior)
 
 | Token | Claro | Escuro |
 |---|---|---|
@@ -210,7 +214,7 @@ Uma prévia dos últimos 12 itens aparece na tela.
   - Tela de PIN: 5 erros → espera de 30 s.
   - "Esqueci o PIN": não há recuperação; só restaurar backup ou apagar tudo.
   - Trocar PIN (novo salt) e desativar PIN (pede o PIN atual e confirmação).
-- **Saída rápida (botão Esconder):** botão Esconder ou Esc duas vezes troca a tela por "Notas", uma tela comum de anotações com texto próprio guardado à parte. O link "voltar" ou duplo toque no título volta. Nas 3 primeiras vezes (`SECS.qxn`), aparece por 10 s a dica "Para voltar, toque em “voltar”, logo abaixo." Com PIN, o app volta bloqueado.
+- **Saída rápida (botão Esconder):** botão Esconder ou Esc duas vezes troca a tela por um **disfarce** escolhido em Configurações (`ldc.sec.disg`): **Calculadora** (padrão, faz contas de verdade; título da aba "Calculadora") ou **Notas** (texto próprio guardado à parte). Voltar da calculadora: **segurar o "=" por 2 segundos** ou digitar o **código opcional** (`ldc.sec.qcode`, 4 a 8 números) e tocar em "="; das Notas: "voltar" ou duplo toque no título. A dica de como voltar aparece nas 3 primeiras vezes por 10 s (`SECS.qxn`) ou sempre, se "Mostrar sempre a dica" estiver ligado (`SECS.qhint`). Botão "Testar agora" em Configurações. Com PIN, o app volta bloqueado.
 - **Modo discreto:** nome "Organizador familiar", sem créditos, título da aba "Organizador". Mostra um aviso honesto de que o histórico do navegador ainda revela o uso.
 - **Backup:** arquivo JSON com todos os módulos; criptografado quando há PIN. Ao restaurar um backup criptografado num aparelho sem PIN, o PIN do backup passa a valer.
 - **Apagar tudo:** remove todas as chaves, inclusive o cofre e as notas.

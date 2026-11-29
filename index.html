@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10544b">
+<meta name="theme-color" content="#0F1413">
 <meta name="description" content="Legítima Defesa Conjugal, de Lunay Costa: registros de despesas dos filhos, pensão, convivência, sinais de perigo e patrimônio. Os dados ficam só no aparelho.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -263,6 +263,58 @@ footer.about{margin:8px 0 24px;padding:16px;border-top:1px solid var(--line);col
 footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;font-size:13px}
 .inststeps{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}.inststeps h3{font-size:16px;margin:0}.inststeps ol{margin:6px 0 0;padding-left:20px}.inststeps li{margin:4px 0}
 @media(max-width:420px){.brand .app{font-size:16px}.top{gap:8px}}
+
+/* ===== M3: grafite com destaque verde-água (escuro) e versão clara ===== */
+:root{--bg:light-dark(#F5F8F7,#0F1413);--card:light-dark(#fff,#18201F);--ink:light-dark(#0F1614,#F1F6F4);--muted:light-dark(#4B5B58,#A9BAB6);--line:light-dark(#CBD6D3,#2A3432);
+--acc2:light-dark(#0B6B5C,#6FD3BF);--onacc2:light-dark(#fff,#0B1211);--al:light-dark(#B42318,#FF8A7A);--onal:light-dark(#fff,#1A0B08)}
+header.band{background:var(--bg);color:var(--ink);padding:12px 0 16px}
+.brand .app{font:700 17px/1.2 Outfit,Inter,sans-serif;color:var(--ink);opacity:1}
+.brand .by{color:var(--muted);opacity:1}
+.top{position:relative;flex-wrap:nowrap}
+.brandrow{gap:6px}
+.menubtn{flex:none;width:44px;height:44px;min-height:44px;border-radius:22px;border:1px solid transparent;background:transparent;color:var(--ink);padding:0;display:inline-flex;align-items:center;justify-content:center;margin-left:auto}
+.menubtn[aria-expanded=true]{background:var(--card);border-color:var(--line)}
+.fsbtn{background:transparent!important;border:1px solid var(--muted)!important;color:var(--ink)!important;border-radius:22px!important}
+.topbtns{position:absolute;top:52px;right:0;z-index:30;display:flex;flex-direction:column;align-items:stretch;gap:2px;width:250px;max-width:calc(100vw - 32px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.topbtns[hidden]{display:none}
+.topbtns .lock{background:transparent!important;border:0!important;color:var(--ink)!important;border-radius:10px;justify-content:flex-start;gap:12px;min-height:46px;padding:0 10px!important;font:500 15px Inter,sans-serif!important;letter-spacing:0!important;width:100%}
+.topbtns .lock svg{width:20px;height:20px;color:var(--muted);flex:none}
+.topbtns .lock:hover{background:var(--bg)!important}
+html[data-fsz] .topbtns{zoom:1}
+.mods button.mod{background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:13px;min-height:76px;border-radius:14px}
+.mods button.mod svg{color:var(--muted);width:27px;height:27px}
+.mods button.mod[aria-selected=true]{background:var(--acc2);border-color:var(--acc2);color:var(--onacc2);box-shadow:none}
+.mods button.mod[aria-selected=true] svg{color:var(--onacc2)}
+.mods button.mod.alerta{border:1.5px solid var(--al);color:var(--ink);background:var(--card)}
+.mods button.mod.alerta svg{color:var(--al)}
+.mods button.mod.alerta::after{display:none}
+.mods button.mod.alerta[aria-selected=true]{background:var(--al);border-color:var(--al);color:var(--onal)}
+.mods button.mod.alerta[aria-selected=true] svg{color:var(--onal)}
+.mods button.mod[data-n]::before{background:var(--acc2);color:var(--onacc2)}
+.mods button.mod[aria-selected=true][data-n]::before{background:var(--onacc2);color:var(--acc2)}
+.mods a.livros{justify-content:flex-start;text-align:left;gap:12px;min-height:56px;padding:8px 12px;border-radius:12px;background:transparent;border:1px solid var(--line);color:var(--ink);font:400 13px Inter,sans-serif}
+.mods a.livros:hover,.mods a.livros:focus-visible{background:var(--card)}
+.mods a.livros>svg{color:var(--acc2);flex:none}
+.mods a.livros .lv{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.mods a.livros .lv b{font:700 14px Outfit,Inter,sans-serif}.mods a.livros .lv small{color:var(--muted);font-size:12px}
+.mods a.livros .chev{color:var(--muted)}
+header.band h1{font-size:clamp(22px,5.5vw,28px);text-align:center;margin:18px 0 6px;color:var(--ink)}
+header.band .big{justify-content:center;text-align:center;gap:10px 28px}
+header.band .big .num{color:var(--acc2);font-size:clamp(36px,10vw,52px);font-weight:800}
+#h-rel .big .num{color:var(--al)}
+header.band .lbl{color:var(--muted);opacity:1}
+header.band .chips{justify-content:center}
+header.band .chip{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+#disg.calcmode{background:#000}
+.calc{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;max-width:420px;margin:0 auto;padding:0 18px calc(18px + env(safe-area-inset-bottom));color:#fff;font-family:-apple-system,system-ui,Inter,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cdisp{text-align:right;padding:0 6px 14px;overflow:hidden}.cexp{min-height:24px;color:#8E8E93;font-size:18px}
+.cval{font-size:clamp(48px,16vw,80px);font-weight:300;line-height:1.05;white-space:nowrap}
+.ckeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ckeys button{aspect-ratio:1;border-radius:50%;border:0;min-height:0;padding:0;font:400 clamp(24px,7vw,32px) -apple-system,system-ui,Inter,sans-serif;background:#333;color:#fff;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ckeys button.f{background:#A5A5A5;color:#000}.ckeys button.o{background:#E8A33D;color:#fff}
+.ckeys button.z{grid-column:span 2;aspect-ratio:auto;border-radius:999px;text-align:left;padding-left:28px}
+.ckeys button:active{filter:brightness(1.35)}.ckeys button.hold{box-shadow:0 0 0 4px #fff}
+.chint{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:#1C1C1E;color:#C7C7CC;font-size:14px;text-align:center}
 </style>
 <script>
 /* Tamanho do texto: aplicado cedo para a tela não "pular". Lê só a preferência não sensível ldc.sec.fs. */
@@ -280,6 +332,11 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
   };
   var f='1';try{f=JSON.parse(localStorage.getItem('ldc.sec')||'{}').fs||'1'}catch(x){}
   fsZoom(f);
+  /* Tema: '' = automático (igual ao celular), 'light' ou 'dark'. */
+  window.thApply=function(t){var r=document.documentElement;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;
+    var dk=t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?'#0F1413':'#F5F8F7'};
+  var th='';try{th=JSON.parse(localStorage.getItem('ldc.sec')||'{}').theme||''}catch(x){}
+  thApply(th);
 })();
 </script>
 </head>
@@ -288,15 +345,15 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
   <div class="wrap">
     <div class="fstop" id="fsHi" hidden role="status"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 9 5l5 14M5.8 14h6.4"/><path d="M15 19l3-8 3 8M15.9 16.5h4.2"/></svg><p><b>Quer a letra maior?</b></p><div class="fsbtns"><button type="button" class="pri" id="fsHiYes">Aumentar</button><button type="button" id="fsHiNo">Não, obrigado</button></div></div>
     <div class="top">
-      <div class="brandrow"><div class="brand"><span class="app">Legítima Defesa Conjugal</span><span class="by credit">por Lunay Costa, especialista em Direito</span></div><button class="lock fsbtn" id="fsBtn" type="button" aria-label="Tamanho do texto"><small>A</small>A</button></div>
-      <div class="topbtns">
+      <div class="brandrow"><div class="brand"><span class="app">Legítima Defesa Conjugal</span><span class="by credit">por Lunay Costa, especialista em Direito</span></div><button class="menubtn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="topMenu" aria-label="Mais opções"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><button class="lock fsbtn" id="fsBtn" type="button" aria-label="Tamanho do texto"><small>A</small>A</button></div>
+      <div class="topbtns" id="topMenu" hidden>
       <button class="lock inst" id="instBtn" type="button">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/><path d="M11 18h2"/></svg>
         Salvar no celular
       </button>
       <button class="lock credit" id="shareBtn" type="button">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
-        Compartilhar
+        Compartilhar o app
       </button>
       <button class="lock" id="lockBtn" type="button" aria-controls="priv">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
@@ -304,11 +361,11 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
       </button>
       <button class="lock lgpdbtn" id="lgpdBtn" type="button" aria-label="Privacidade e LGPD">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-        LGPD
+        Privacidade (LGPD)
       </button>
       </div>
     </div>
-    <nav class="mods" aria-label="Módulos"><button type="button" class="mod" data-mod="desp" aria-selected="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg><span>Gastos dos filhos</span></button><button type="button" class="mod" data-mod="conv" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg><span>Agenda de Convivência</span></button><button type="button" class="mod alerta" data-mod="rel" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span>Sinais de perigo</span></button><button type="button" class="mod" data-mod="pat" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Patrimônio</span></button><button type="button" class="mod" data-mod="dos" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/></svg><span>Dossiê</span></button><button type="button" class="mod" data-mod="seg" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Configurações</span></button><a class="livros credit" href="https://www.amazon.com.br/dp/B0H6T42QDC?binding=kindle_edition" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg><span>Livros de Lunay Costa na Amazon</span></a></nav>
+    <nav class="mods" aria-label="Módulos"><button type="button" class="mod" data-mod="desp" aria-selected="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg><span>Gastos dos filhos</span></button><button type="button" class="mod" data-mod="conv" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg><span>Agenda de Convivência</span></button><button type="button" class="mod alerta" data-mod="rel" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span>Sinais de perigo</span></button><button type="button" class="mod" data-mod="pat" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Patrimônio</span></button><button type="button" class="mod" data-mod="dos" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/></svg><span>Dossiê</span></button><button type="button" class="mod" data-mod="seg" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Configurações</span></button><a class="livros credit" href="https://www.amazon.com.br/dp/B0H6T42QDC?binding=kindle_edition" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg><span class="lv"><b>Conheça seus direitos</b><small>Livros de Lunay Costa, especialista em Direito</small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></nav>
     <div id="h-desp">
     <h1>Gastos dos filhos</h1>
     <div class="big">
@@ -832,6 +889,15 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
     <div class="acts"><button type="button" class="pri" id="fsOpen2">Mudar o tamanho do texto</button></div>
   </div>
   <div class="card">
+    <h2>Aparência</h2>
+    <p class="note">Automático segue o modo claro ou escuro do celular.</p>
+    <div class="fsopts" role="radiogroup" aria-label="Aparência">
+      <label class="fsopt"><input type="radio" name="theme" value=""><span><b>Automático</b><small>Igual ao celular</small></span></label>
+      <label class="fsopt"><input type="radio" name="theme" value="dark"><span><b>Escuro</b></span></label>
+      <label class="fsopt"><input type="radio" name="theme" value="light"><span><b>Claro</b></span></label>
+    </div>
+  </div>
+  <div class="card">
     <h2>Bloqueio com PIN</h2>
     <p class="note">Com o PIN ativo, todos os dados do app ficam <b>criptografados no aparelho</b> (AES-256). Sem o PIN ninguém consegue lê-los, nem você. Se esquecer o PIN, os dados não podem ser recuperados, só restaurados de um backup.</p>
     <div id="pinOff">
@@ -858,8 +924,15 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
   </div>
   <div class="card">
     <h2>Esconder o app</h2>
-    <p class="note">O botão vermelho <b>Esconder</b>, no canto da tela, ou a tecla Esc apertada duas vezes, troca o app na hora por uma tela comum de anotações. Para voltar, toque em “voltar”, embaixo das anotações, ou duas vezes no título “Notas”. Com o PIN ativo, o app fica bloqueado.</p>
+    <p class="note">O botão vermelho <b>Esconder</b> (ou a tecla Esc duas vezes, no computador) troca o app na hora por uma tela comum. Com o PIN ativo, ao voltar o app pede o PIN.</p>
+    <div class="g2">
+      <label>Disfarce<select id="qxDisg"><option value="calc">Calculadora</option><option value="notas">Notas</option></select></label>
+      <label>Código para voltar (opcional)<input id="qxCode" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="4 a 8 números"></label>
+    </div>
+    <p class="note" id="qxHow"></p>
+    <label class="chk"><input type="checkbox" id="qxHint"> Mostrar sempre a dica de como voltar</label>
     <label class="chk"><input type="checkbox" id="qxShow"> Mostrar o botão Esconder em todas as telas</label>
+    <div class="acts"><button type="button" id="qxTest">Testar agora</button></div>
   </div>
   <div class="card">
     <h2>Modo discreto</h2>
@@ -879,7 +952,7 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
 </div>
 
   <footer class="credit about">
-    <b>Legítima Defesa Conjugal</b> foi idealizado por <b>Lunay Costa</b>, especialista em Direito, autor dos livros <i>Onde Mulheres de Sucesso Caem</i> e <i>Onde Homens de Sucesso Caem</i>, <a href="https://www.amazon.com.br/dp/B0H6T42QDC?binding=kindle_edition" target="_blank" rel="noopener noreferrer">à venda na Amazon</a> (veja o botão “Livros de Lunay Costa na Amazon”, na tela principal).
+    <b>Legítima Defesa Conjugal</b> foi idealizado por <b>Lunay Costa</b>, especialista em Direito, autor dos livros <i>Onde Mulheres de Sucesso Caem</i> e <i>Onde Homens de Sucesso Caem</i>, <a href="https://www.amazon.com.br/dp/B0H6T42QDC?binding=kindle_edition" target="_blank" rel="noopener noreferrer">à venda na Amazon</a> (veja o cartão “Conheça seus direitos”, na tela principal).
     <span>O app organiza registros e cuidados práticos e não substitui orientação jurídica individual.</span>
   </footer>
   <p class="lgpdnote">Privacidade (LGPD): nenhum dado digitado aqui sai deste aparelho. Os PDFs e o backup são gerados e guardados no próprio aparelho. <button type="button" id="lgpdLink">Saiba mais</button></p>
@@ -1089,11 +1162,16 @@ footer.about b{color:var(--ink)}footer.about span{display:block;margin-top:6px;f
 </div>
 
 <div class="ovl" id="disg" hidden>
-  <div class="disgbox">
+  <div class="disgbox" id="disgNotas" hidden>
     <h1 id="disgT">Notas</h1>
     <textarea id="disgTxt" placeholder="Lista de compras, lembretes…"></textarea>
     <p class="dhint" id="disgHint" hidden>Para voltar, toque em “voltar”, logo abaixo.</p>
     <button type="button" class="dlink" id="disgBack">voltar</button>
+  </div>
+  <div class="calc" id="disgCalc" hidden>
+    <div class="cdisp"><div class="cexp" id="cExp"></div><div class="cval" id="cVal">0</div></div>
+    <div class="ckeys" id="cKeys"><button type="button" data-k="C" class="f">C</button><button type="button" data-k="±" class="f">±</button><button type="button" data-k="%" class="f">%</button><button type="button" data-k="÷" class="o">÷</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="×" class="o">×</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="−" class="o">−</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="+" class="o">+</button><button type="button" data-k="0" class="z">0</button><button type="button" data-k=",">,</button><button type="button" data-k="=" class="o">=</button></div>
+    <p class="chint" id="cHint" hidden>Para voltar ao app, segure o “=” por 2 segundos.</p>
   </div>
 </div>
 
@@ -2303,7 +2381,7 @@ function renderAll(){setMod(curMod)}
 const okPin=p=>/^\d{4,8}$/.test(p);
 function pinMsg(t){$('pinMsg').textContent=t;$('pinMsg').hidden=!t}
 function sRender(){
-  const on=!!vKey;$('pinOff').hidden=on;$('pinOnBox').hidden=!on;$('autoLock').value=String(SECS.auto);$('discreto').checked=SECS.discreto;$('qxShow').checked=SECS.qx;
+  const on=!!vKey;$('pinOff').hidden=on;$('pinOnBox').hidden=!on;$('autoLock').value=String(SECS.auto);$('discreto').checked=SECS.discreto;$('qxShow').checked=SECS.qx;$('qxDisg').value=SECS.disg||'calc';$('qxCode').value=SECS.qcode||'';$('qxHint').checked=!!SECS.qhint;qxHowTxt();document.querySelectorAll('input[name=theme]').forEach(r=>r.checked=r.value===(SECS.theme||''));
   $('sBig').textContent=on?'PIN ativo':'Sem PIN';$('sBigLbl').textContent=on?'dados criptografados neste aparelho':'qualquer pessoa com o celular desbloqueado pode abrir os dados';
   $('sChips').innerHTML=[['Botão Esconder',SECS.qx?'visível':'só pelo Esc'],['Modo discreto',SECS.discreto?'ligado':'desligado'],['Bloqueio automático',on?({0:'imediato',60:'1 min',300:'5 min'}[SECS.auto]||'1 min'):'—']].map(([l,v])=>`<div class="chip">${l}<b>${v}</b></div>`).join('');
 }
@@ -2319,6 +2397,18 @@ $('pinOffBtn').onclick=async()=>{const p=$('pin5').value;try{await openVault(JSO
   vKey=null;vSalt=null;try{writePlain();localStorage.removeItem(VKEY)}catch(e){}$('pin5').value='';pinMsg('');sRender();toast('PIN desativado')};
 $('autoLock').onchange=()=>{SECS.auto=+$('autoLock').value;secSave();sRender()};
 $('discreto').onchange=()=>{SECS.discreto=$('discreto').checked;secSave();applySec();sRender()};
+const qxHowTxt=()=>{$('qxHow').innerHTML=(SECS.disg||'calc')==='calc'?'Para voltar ao app: <b>segure o “=” por 2 segundos</b>'+(SECS.qcode?', ou digite o seu código e toque em “=”.':'.'):'Para voltar ao app: toque em “voltar”, embaixo das anotações, ou duas vezes no título “Notas”.'};
+$('qxDisg').onchange=()=>{SECS.disg=$('qxDisg').value;secSave();qxHowTxt()};
+$('qxCode').onchange=()=>{const v=$('qxCode').value.trim();if(v&&!/^\d{4,8}$/.test(v)){toast('O código precisa ter de 4 a 8 números');$('qxCode').value=SECS.qcode||'';return}SECS.qcode=v;secSave();qxHowTxt();toast(v?'Código salvo':'Código removido')};
+$('qxHint').onchange=()=>{SECS.qhint=$('qxHint').checked;secSave()};
+$('qxTest').onclick=()=>quickExit();
+document.querySelectorAll('input[name=theme]').forEach(r=>r.onchange=()=>{SECS.theme=r.value;secSave();thApply(r.value)});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>thApply(SECS.theme||''))}catch(e){}
+/* menu ⋯ */
+const menuSet=o=>{$('topMenu').hidden=!o;$('menuBtn').setAttribute('aria-expanded',String(o))};
+$('menuBtn').onclick=ev=>{ev.stopPropagation();menuSet($('topMenu').hidden)};
+$('topMenu').addEventListener('click',()=>menuSet(false));
+document.addEventListener('click',ev=>{if(!$('topMenu').hidden&&!ev.target.closest('#topMenu,#menuBtn'))menuSet(false)});
 $('qxShow').onchange=()=>{SECS.qx=$('qxShow').checked;secSave();applySec();sRender()};
 $('lockNowBtn').onclick=()=>lockNow();
 async function lockNow(){
@@ -2339,7 +2429,39 @@ let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();if(vKey&&SECS.auto===0)lockNow();else flushNow()}else if(vKey&&Date.now()-hiddenAt>SECS.auto*1000)lockNow()});
 window.addEventListener('pagehide',()=>{flushNow()});
 /* saída rápida */
-function quickExit(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());try{$('disgTxt').value=localStorage.getItem('ldc.notas')||''}catch(e){}$('disg').hidden=false;$('qx').hidden=true;$('updBar').hidden=true;window.scrollTo(0,0);SECS.qxn=(SECS.qxn||0)+1;secSave();clearTimeout(window._dh);$('disgHint').hidden=SECS.qxn>3;if(SECS.qxn<=3)window._dh=setTimeout(()=>$('disgHint').hidden=true,10000);if(vKey)lockNow()}
+function quickExit(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('topMenu').hidden=true;$('menuBtn').setAttribute('aria-expanded','false');
+  const calc=(SECS.disg||'calc')==='calc';$('disgNotas').hidden=calc;$('disgCalc').hidden=!calc;$('disg').classList.toggle('calcmode',calc);
+  if(calc)cReset();else{try{$('disgTxt').value=localStorage.getItem('ldc.notas')||''}catch(e){}}
+  $('disg').hidden=false;$('qx').hidden=true;$('updBar').hidden=true;window.scrollTo(0,0);try{document.title=calc?'Calculadora':'Notas'}catch(e){}
+  SECS.qxn=(SECS.qxn||0)+1;secSave();clearTimeout(window._dh);const show=!!SECS.qhint||SECS.qxn<=3,hint=calc?$('cHint'):$('disgHint');$('cHint').hidden=true;$('disgHint').hidden=true;hint.hidden=!show;
+  if(show&&!SECS.qhint)window._dh=setTimeout(()=>hint.hidden=true,10000);if(vKey)lockNow()}
+/* Calculadora de disfarce: faz contas de verdade. Voltar: segurar o "=" por 2 s, ou digitar o código e tocar em "=". */
+const CS={raw:'0',acc:null,op:null,fresh:true,typed:''},CSYM={'÷':'÷','×':'×','−':'−','+':'+'};
+const cNum=r=>parseFloat(String(r).replace(/\./g,'').replace(',','.'))||0;
+const cShow=n=>{if(!isFinite(n))return'Erro';const a=Math.abs(n);if(a>=1e12||(a>0&&a<1e-8))return n.toExponential(4).replace('.',',');return n.toLocaleString('pt-BR',{maximumFractionDigits:8})};
+const cRawShow=r=>{const [i,d]=r.split(',');const neg=i.startsWith('-'),ii=(neg?i.slice(1):i).replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (neg?'-':'')+ii+(d!==undefined?','+d:'')};
+const cCalc=(a,o,b)=>o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:o==='÷'?(b===0?NaN:a/b):b;
+function cDraw(){$('cVal').textContent=CS.fresh&&CS.res!==undefined?cShow(CS.res):cRawShow(CS.raw);const v=$('cVal');v.style.fontSize='';if(v.scrollWidth>v.clientWidth+2)v.style.fontSize='44px'}
+function cReset(){Object.assign(CS,{raw:'0',acc:null,op:null,fresh:true,typed:'',res:undefined});$('cExp').textContent='';cDraw()}
+const cCur=()=>CS.fresh&&CS.res!==undefined?CS.res:cNum(CS.raw);
+function cKey(k){
+  if(/^[0-9]$/.test(k)||k===','){if(k!==',')CS.typed+=k;if(CS.fresh){CS.raw=k===','?'0,':k;CS.fresh=false;CS.res=undefined}else{if(k===','&&CS.raw.includes(','))return;if(CS.raw.replace(/\D/g,'').length>=12)return;CS.raw=CS.raw==='0'&&k!==','?k:CS.raw+k}cDraw();return}
+  CS.typed='';
+  if(k==='C'){cReset();return}
+  if(k==='±'){const n=-cCur();CS.raw=String(n).replace('.',',');CS.res=undefined;CS.fresh=false;cDraw();return}
+  if(k==='%'){const n=cCur()/100;CS.res=n;CS.fresh=true;cDraw();return}
+  if(CSYM[k]){const cur=cCur();if(CS.op&&!CS.fresh){CS.acc=cCalc(CS.acc,CS.op,cur)}else if(CS.acc===null||!CS.op)CS.acc=cur;CS.op=k;CS.fresh=true;CS.res=CS.acc;$('cExp').textContent=cShow(CS.acc)+' '+k;cDraw();return}
+}
+function cEquals(){
+  if(SECS.qcode&&CS.typed===SECS.qcode){CS.typed='';disgBack();return}
+  CS.typed='';if(!CS.op)return;const b=cCur(),r=cCalc(CS.acc,CS.op,b);$('cExp').textContent=cShow(CS.acc)+' '+CS.op+' '+cShow(b)+' =';CS.acc=null;CS.op=null;CS.res=r;CS.fresh=true;cDraw();
+}
+let cHoldT=null,cHeld=false;
+const cEq=()=>$('cKeys').querySelector('[data-k="="]');
+$('cKeys').addEventListener('pointerdown',ev=>{const b=ev.target.closest('[data-k="="]');if(!b)return;cHeld=false;b.classList.add('hold');clearTimeout(cHoldT);cHoldT=setTimeout(()=>{cHeld=true;b.classList.remove('hold');cReset();disgBack()},2000)});
+['pointerup','pointercancel','pointerleave'].forEach(t=>$('cKeys').addEventListener(t,()=>{clearTimeout(cHoldT);const b=cEq();if(b)b.classList.remove('hold')}));
+$('cKeys').addEventListener('contextmenu',ev=>ev.preventDefault());
+$('cKeys').addEventListener('click',ev=>{const b=ev.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;if(k==='='){if(cHeld){cHeld=false;return}cEquals();return}cKey(k)});
 $('qx').onclick=quickExit;
 let escAt=0;document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;const n=Date.now();if(n-escAt<600&&$('disg').hidden)quickExit();escAt=n});
 $('disgTxt').oninput=()=>{try{localStorage.setItem('ldc.notas',$('disgTxt').value)}catch(e){}};
@@ -2381,8 +2503,9 @@ $('instCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location
 $('instNative').onclick=async()=>{if(!bip)return;try{bip.prompt();await bip.userChoice}catch(e){}bip=null;$('instDlg').close()};
 $('instDesk').onclick=async()=>{try{await deskApi.install.request()}catch(e){toast('Não foi possível instalar agora.')}};
 /* ================= VERSÃO E COMPARTILHAR ================= */
-const APP_VERSION='1.25';
+const APP_VERSION='1.26';
 const CHANGELOG=[
+  {v:'1.26',d:'2026-11-29',itens:['Visual novo, mais sóbrio e fácil de ler, com tema escuro e claro (Configurações → Aparência).','Salvar no celular, Compartilhar, Dados e LGPD ficam no menu ⋯, no topo.','O resumo de cada módulo fica centralizado.','O botão Esconder agora vira uma calculadora que funciona de verdade. Para voltar, segure o “=” por 2 segundos.']},
   {v:'1.25',d:'2026-11-28',itens:['Depois de apagar um registro, o app volta direto para o Diário.']},
   {v:'1.24',d:'2026-11-28',itens:['Agora dá para apagar um registro direto pelo dia no calendário e limpar registros antigos no fim do Histórico (anteriores a uma data, ou todos).']},
   {v:'1.23',d:'2026-11-28',itens:['Em dias passados, dá para registrar “Não ocorreu (sem aviso)” ou “Cancelado (com aviso)”, inclusive corrigindo um dia já registrado.']},

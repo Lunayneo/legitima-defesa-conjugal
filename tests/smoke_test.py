@@ -52,7 +52,10 @@ async def main():
         print('Primeira abertura')
         await pg.wait_for_timeout(300)
         assert await pg.is_hidden('#lgpdDlg'), 'a janela de LGPD não deve abrir sozinha'
+        await pg.click('#menuBtn')
+        assert await pg.is_visible('#topMenu'), 'o menu ⋯ não abriu'
         await pg.click('#lgpdBtn')
+        assert await pg.is_hidden('#topMenu'), 'o menu ⋯ não fechou'
         assert await pg.is_visible('#lgpdDlg'), 'o botão LGPD não abriu a janela'
         await pg.click('#lgpdClose')
         assert await pg.is_hidden('#lgpdDlg'), 'a janela de LGPD não fechou'
@@ -174,6 +177,32 @@ async def main():
         print('Dossiê')
         await pg.click('[data-mod=dos]')
         await save_download(pg, '#dsPdf', 'dossie.pdf')
+
+        print('Esconder (calculadora) e tema')
+        await pg.click('[data-mod=seg]')
+        await pg.check('input[name=theme][value=light]')
+        assert await pg.evaluate("document.documentElement.dataset.theme") == 'light', 'o tema claro não foi aplicado'
+        await pg.check('input[name=theme][value=dark]')
+        assert await pg.evaluate("document.documentElement.dataset.theme") == 'dark', 'o tema escuro não foi aplicado'
+        await pg.check('input[name=theme][value=""]')
+        await pg.click('#qx')
+        assert await pg.is_visible('#disgCalc'), 'a calculadora não apareceu'
+        for k in ['1', '2', '+', '3', '=']:
+            await pg.click(f'#cKeys [data-k="{k}"]')
+        assert (await pg.inner_text('#cVal')).strip() == '15', 'a calculadora não somou certo'
+        for k in ['8', '×', '2', ',', '5', '=']:
+            await pg.click(f'#cKeys [data-k="{k}"]')
+        assert (await pg.inner_text('#cVal')).strip() == '20', 'a calculadora não multiplicou certo'
+        await pg.dispatch_event('#cKeys [data-k="="]', 'pointerdown')
+        await pg.wait_for_timeout(2200)
+        await pg.dispatch_event('#cKeys [data-k="="]', 'pointerup')
+        assert await pg.is_hidden('#disg'), 'segurar o = não voltou ao app'
+        await pg.fill('#qxCode', '2580'); await pg.dispatch_event('#qxCode', 'change')
+        await pg.click('#qx')
+        for k in ['2', '5', '8', '0', '=']:
+            await pg.click(f'#cKeys [data-k="{k}"]')
+        assert await pg.is_hidden('#disg'), 'o código + = não voltou ao app'
+        print('  ok calculadora, código e tema')
 
         print('Configurações (PIN)')
         await pg.click('[data-mod=seg]')
